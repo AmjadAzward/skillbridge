@@ -132,14 +132,14 @@ export default function ProjectsPage() {
     <div className="space-y-8">
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-extrabold mb-2">Practice projects</h1>
+          <h1 className="heading mb-2">Practice projects</h1>
           <p className="text-muted-foreground">
             {plan
               ? "Projects matching more of your target skills appear first."
               : "Choose a brief and build a project for your portfolio."}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="grid gap-2 sm:flex sm:items-center sm:gap-3">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
@@ -148,14 +148,14 @@ export default function ProjectsPage() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search projects..."
-              className="bg-secondary/50 border border-border/50 rounded-xl pl-10 pr-4 py-2 text-sm outline-none w-full sm:w-56 focus:border-primary/50 transition-all"
+              className="bg-secondary/50 border border-border/50 rounded-xl pl-10 pr-4 min-h-11 py-2 text-base sm:text-sm outline-none w-full sm:w-56 focus:border-primary/50 transition-all"
             />
           </div>
           <select
             aria-label="Difficulty"
             value={difficulty}
             onChange={(event) => setDifficulty(event.target.value)}
-            className="rounded-xl border bg-background p-2 text-sm"
+            className="min-h-11 rounded-xl border bg-background p-2 text-base sm:text-sm"
           >
             <option value="">All levels</option>
             {Array.from(new Set(projects.map((p) => p.difficulty))).map((level) => (
@@ -200,7 +200,7 @@ export default function ProjectsPage() {
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-[10px] font-semibold bg-primary/5 text-primary px-2 py-1 rounded-md"
+                  className="text-xs font-semibold bg-primary/5 text-primary px-2 py-1 rounded-md"
                 >
                   {tag}
                 </span>

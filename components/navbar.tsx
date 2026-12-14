@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BrainCircuit, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { BrainCircuit, CircleUser, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { useHasMounted } from "@/lib/hooks";
@@ -84,10 +84,11 @@ function Navigation({ pathname }: { pathname: string }) {
     </a>
   ));
   const buttonStyle =
-    "flex size-10 cursor-pointer items-center justify-center rounded-full hover:bg-secondary";
-  const linkStyle =
-    "flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-secondary aria-[current=page]:bg-primary/10 aria-[current=page]:text-primary";
+    "flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-secondary";
+  const itemStyle =
+    "flex items-center rounded-xl py-3 hover:bg-secondary aria-[current=page]:bg-primary/10 aria-[current=page]:text-primary";
 
+  const linkStyle = itemStyle + " gap-3 px-3";
   return (
     <header ref={header} className="sticky top-0 z-50 border-b bg-background print:hidden">
       <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
@@ -117,7 +118,7 @@ function Navigation({ pathname }: { pathname: string }) {
                 </Link>
               ))}
         </nav>
-        <div className="flex items-center sm:gap-1">
+        <div className="flex items-center shrink-0 sm:gap-1">
           <button
             className={buttonStyle}
             aria-label="Find a page"
@@ -133,13 +134,16 @@ function Navigation({ pathname }: { pathname: string }) {
           >
             {dark ? <Sun size={20} /> : <Moon size={20} />}
           </button>
-          <Link className="hidden sm:inline-block text-sm font-semibold px-1" href="/login">
+          <Link
+            className="hidden min-h-11 items-center sm:inline-flex text-sm font-semibold px-1"
+            href="/login"
+          >
             Account
           </Link>
           {home && (
             <Link
               href="/dashboard"
-              className="ml-3 hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white lg:block"
+              className="ml-3 hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white xl:block"
             >
               Dashboard
             </Link>
@@ -158,7 +162,7 @@ function Navigation({ pathname }: { pathname: string }) {
           <nav
             aria-label={panel === "menu" ? "Mobile navigation" : "Page search"}
             id="mobile-nav"
-            className="absolute inset-x-2 top-full mt-1 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-2xl border bg-background p-3 text-sm font-medium shadow-xl sm:left-auto sm:w-96"
+            className="absolute inset-x-2 top-full mt-1 max-h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-2xl border bg-background p-3 text-sm font-medium shadow-xl sm:left-auto sm:w-96"
           >
             {panel === "search" && (
               <input
@@ -172,23 +176,31 @@ function Navigation({ pathname }: { pathname: string }) {
               />
             )}
             {home && panel === "menu" && <div className="mb-2 grid border-b pb-2">{sectionLinks}</div>}
-            {panel === "menu" && (
-              <Link href="/login" onClick={() => setPanel(null)} className={linkStyle}>
-                Account
-              </Link>
-            )}
-            {matches.map(({ icon: Icon, href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                onClick={() => setPanel(null)}
-                aria-current={pathname === href ? "page" : undefined}
-                className={linkStyle}
-              >
-                <Icon size={19} />
-                {label}
-              </Link>
-            ))}
+            <div className={panel === "menu" ? "grid grid-cols-2 gap-1" : "grid"}>
+              {matches.map(({ icon: Icon, href, label, shortLabel }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setPanel(null)}
+                  aria-current={pathname === href ? "page" : undefined}
+                  aria-label={label}
+                  className={panel === "menu" ? itemStyle + " gap-2 px-2 min-h-12" : linkStyle}
+                >
+                  <Icon className="shrink-0" size={18} />
+                  {panel === "menu" ? shortLabel : label}
+                </Link>
+              ))}
+              {panel === "menu" && (
+                <Link
+                  href="/login"
+                  onClick={() => setPanel(null)}
+                  className="flex min-h-12 items-center gap-2 rounded-xl px-2 hover:bg-secondary"
+                >
+                  <CircleUser size={18} />
+                  Account
+                </Link>
+              )}
+            </div>
             {!matches.length && <p className="p-3 text-muted-foreground">No pages found</p>}
           </nav>
         )}

@@ -50,7 +50,7 @@ export default function Practice() {
           value={answer}
           onChange={(e) => setAnswer(e.target.value)}
         />
-        <div className="flex flex-wrap gap-3">
+        <div className="grid gap-2 sm:flex sm:flex-wrap sm:gap-3">
           <button className="action" onClick={() => setReview(!review)}>
             {review ? "Hide checklist" : "Review my answer"}
           </button>
@@ -88,7 +88,7 @@ export default function Practice() {
               "I explained my contribution and why I chose it.",
               "I gave evidence of the outcome or a lesson learned.",
             ].map((item) => (
-              <label key={item} className="flex items-center gap-3">
+              <label key={item} className="flex min-h-11 items-center gap-3">
                 <input type="checkbox" />
                 {item}
               </label>

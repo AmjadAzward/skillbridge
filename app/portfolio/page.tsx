@@ -35,7 +35,7 @@ export default function Portfolio() {
           Only include information you want to share. Publishing is optional. Review the preview before using
           Print → Save as PDF.
         </p>
-        <div className="flex flex-wrap gap-3">
+        <div className="grid gap-2 min-[370px]:grid-cols-2 sm:flex sm:flex-wrap sm:gap-3">
           <button className="action" onClick={() => setEdit(!edit)}>
             {edit ? "Done" : "Edit portfolio"}
           </button>

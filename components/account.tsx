@@ -148,7 +148,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       ) : (
         <>
           {!skip && pathname !== "/login" && (
-            <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-end gap-3 px-5 pt-4 text-sm print:hidden">
+            <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 pt-1 text-sm sm:justify-end sm:gap-3 sm:px-6 sm:pt-3 print:hidden">
               {account ? (
                 <>
                   <span role="status" className="hint">
@@ -157,9 +157,12 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
                   {status && status !== "Saving…" && <button onClick={flush}>Retry save</button>}
                 </>
               ) : (
-                <span className="hint">Guest · saved on this device</span>
+                <span className="hint">
+                  <span className="sm:hidden">Guest · on device</span>
+                  <span className="hidden sm:inline">Guest · saved on this device</span>
+                </span>
               )}
-              <Link className="font-semibold text-primary" href="/login">
+              <Link className="inline-flex items-center min-h-11 font-semibold text-primary" href="/login">
                 {account ? "My account" : "Sign in or register"}
               </Link>
             </div>

@@ -4,45 +4,47 @@ import { BrainCircuit, ArrowRight, Zap, Target, BarChart3 } from "lucide-react";
 export default function LandingPage() {
   return (
     <>
-      <section className="px-4 md:px-8 pt-20 pb-32 max-w-7xl mx-auto text-center relative">
+      <section className="px-4 md:px-8 pt-10 pb-14 sm:pt-16 lg:pt-20 lg:pb-32 max-w-7xl mx-auto text-center relative">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] -z-10 animate-pulse"></div>
 
         <div className="inline-flex items-center gap-2 bg-secondary/50 px-4 py-2 rounded-full border mb-8 animate-in">
           <Zap className="w-4 h-4 text-primary" />
-          <span className="text-sm font-medium">Start as a guest or sync across devices</span>
+          <span className="text-xs min-[390px]:text-sm font-medium">
+            Start as a guest or sync across devices
+          </span>
         </div>
 
         <h1
-          className="text-4xl sm:text-5xl xl:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1] animate-in"
+          className="text-[clamp(2rem,9vw,2.6rem)] text-balance sm:text-5xl xl:text-7xl font-extrabold tracking-tight mb-5 sm:mb-8 leading-[1.1] animate-in"
           style={{ animationDelay: "0.1s" }}
         >
           Turn a job description into <br />
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-600 to-indigo-600">
-            a weekly learning plan
+            a weekly learning&nbsp;plan
           </span>
         </h1>
 
         <p
-          className="text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed animate-in"
+          className="text-base sm:text-xl text-balance text-muted-foreground max-w-3xl mx-auto mb-7 sm:mb-10 leading-relaxed animate-in"
           style={{ animationDelay: "0.2s" }}
         >
           Pick a role, check the skills you already have and get exercises that fit your week.
         </p>
 
         <div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-in"
+          className="flex flex-col sm:flex-row mx-auto max-w-sm sm:max-w-none items-stretch justify-center gap-3 animate-in"
           style={{ animationDelay: "0.3s" }}
         >
           <Link
             href="/analyzer"
-            className="bg-primary text-white px-4 sm:px-8 py-4 rounded-2xl text-base sm:text-lg font-bold hover:scale-105 transition-all shadow-xl shadow-primary/30 flex items-center gap-2 group"
+            className="bg-primary text-white px-4 sm:px-8 py-4 rounded-2xl text-base sm:text-lg font-bold hover:scale-105 transition-all shadow-xl shadow-primary/30 flex items-center justify-center gap-2 group"
           >
             Build my plan
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Link>
           <Link
             href="/trends"
-            className="glass px-4 sm:px-8 py-4 rounded-2xl text-base sm:text-lg font-bold hover:bg-secondary/50 transition-all"
+            className="border hover:border-primary/40 px-4 sm:px-8 py-4 rounded-2xl text-base sm:text-lg font-bold hover:bg-secondary/50 transition-all"
           >
             Explore remote jobs
           </Link>
@@ -50,16 +52,18 @@ export default function LandingPage() {
       </section>
 
       {/* Feature Section */}
-      <section id="features" className="scroll-mt-16 px-4 sm:px-8 py-32 bg-secondary/30">
+      <section id="features" className="scroll-mt-16 px-4 sm:px-8 py-12 md:py-24 lg:py-32 bg-secondary/30">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">From a job posting to a portfolio</h2>
+          <div className="text-center mb-7 sm:mb-16">
+            <h2 className="text-2xl text-balance sm:text-4xl font-bold mb-4">
+              From a job posting to a portfolio
+            </h2>
             <p className="text-muted-foreground text-lg">
               Choose your goal, practice a skill and keep evidence of your work.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-4 lg:gap-8">
             {[
               {
                 icon: BrainCircuit,
@@ -78,7 +82,10 @@ export default function LandingPage() {
                 description: "See openings ranked by your skills and compare job descriptions side by side.",
               },
             ].map((feature, i) => (
-              <div key={i} className="glass p-8 rounded-3xl hover:border-primary/50 transition-all group">
+              <div
+                key={i}
+                className="glass p-5 lg:p-8 rounded-3xl hover:border-primary/50 transition-all group"
+              >
                 <div className="bg-primary/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                   <feature.icon className="w-8 h-8 text-primary" />
                 </div>
@@ -89,9 +96,9 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-      <section id="how-it-works" className="scroll-mt-16 mx-auto max-w-7xl px-4 sm:px-8 py-24">
-        <h2 className="mb-12 text-center text-3xl sm:text-4xl font-bold">How it works</h2>
-        <div className="grid gap-8 md:grid-cols-3">
+      <section id="how-it-works" className="scroll-mt-16 mx-auto max-w-7xl px-4 sm:px-8 py-12 md:py-24">
+        <h2 className="mb-12 text-center text-2xl text-balance sm:text-4xl font-bold">How it works</h2>
+        <div className="grid gap-4 lg:gap-8 md:grid-cols-3">
           {[
             [
               "/analyzer",
@@ -126,7 +133,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="resources" className="scroll-mt-16 bg-secondary/30 py-20 px-5">
+      <section id="resources" className="scroll-mt-16 bg-secondary/30 py-12 md:py-20 px-5">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold mb-8">Learning resources</h2>
           <div className="grid gap-5 md:grid-cols-3">

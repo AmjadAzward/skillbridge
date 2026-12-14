@@ -44,24 +44,27 @@ export default function RootLayout({
                 </div>
                 <nav
                   aria-label="Footer"
-                  className="flex flex-wrap gap-x-6 gap-y-4 text-sm font-medium text-muted-foreground"
+                  className="grid grid-cols-2 gap-x-5 sm:flex sm:flex-wrap sm:gap-y-2 text-sm font-medium text-muted-foreground"
                 >
-                  <Link className="hover:text-primary" href="/#how-it-works">
+                  <Link
+                    className="inline-flex min-h-11 items-center hover:text-primary"
+                    href="/#how-it-works"
+                  >
                     How it works
                   </Link>
-                  <Link className="hover:text-primary" href="/dashboard">
+                  <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/dashboard">
                     Dashboard
                   </Link>
-                  <Link className="hover:text-primary" href="/projects">
+                  <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/projects">
                     Projects
                   </Link>
-                  <Link className="hover:text-primary" href="/portfolio">
+                  <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/portfolio">
                     Portfolio
                   </Link>
-                  <Link className="hover:text-primary" href="/login">
+                  <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/login">
                     Account
                   </Link>
-                  <Link className="hover:text-primary" href="/settings">
+                  <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/settings">
                     Settings
                   </Link>
                 </nav>

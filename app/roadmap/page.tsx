@@ -17,7 +17,7 @@ export default function Roadmap() {
         Weeks start when you begin the plan. Split longer exercises across sessions. Tick an exercise once you
         can demonstrate the result.
       </p>
-      <div className="flex flex-wrap gap-3 print:hidden">
+      <div className="grid grid-cols-2 gap-2 max-sm:[&>button]:col-span-2 sm:flex sm:flex-wrap sm:gap-3 print:hidden">
         <Link href="/dashboard" className="action">
           See progress
         </Link>
@@ -63,7 +63,7 @@ export default function Roadmap() {
             />
           </label>
           <p className="hidden whitespace-pre-wrap print:block">{plan.notes[skill]}</p>
-          <label className="flex cursor-pointer items-center gap-3 font-semibold">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">
             <input
               className="size-5 accent-primary"
               type="checkbox"

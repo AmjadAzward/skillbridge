@@ -63,7 +63,27 @@ function Editor() {
           Start with a role, then adjust the suggested skills to match your goal.
         </p>
       </div>
-      <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
+      <nav
+        aria-label="Plan sections"
+        className="grid grid-cols-3 gap-1 rounded-2xl bg-secondary p-1 text-center text-sm font-medium lg:hidden"
+      >
+        <a className="flex min-h-11 items-center justify-center rounded-xl hover:bg-background" href="#known">
+          My skills
+        </a>
+        <a
+          className="flex min-h-11 items-center justify-center rounded-xl hover:bg-background"
+          href="#targets"
+        >
+          Targets
+        </a>
+        <a
+          className="flex min-h-11 items-center justify-center rounded-xl bg-background text-primary shadow-sm"
+          href="#preview"
+        >
+          Preview ↓
+        </a>
+      </nav>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0 space-y-5">
           <section className="panel grid gap-4 sm:grid-cols-[2fr_1fr]">
             <label className="font-semibold">
@@ -166,7 +186,11 @@ function Editor() {
               ],
             ] as const
           ).map(([title, items, set, help]) => (
-            <fieldset key={title} className="panel min-w-0">
+            <fieldset
+              key={title}
+              id={title === "Skills I know" ? "known" : "targets"}
+              className="panel min-w-0 scroll-mt-20"
+            >
               <legend className="sr-only">{title}</legend>
               <h2 className="text-xl font-bold">{title}</h2>
               <p className="hint mt-1 mb-4">{help}</p>
@@ -179,14 +203,14 @@ function Editor() {
                     aria-pressed={items.includes(skill)}
                     onClick={() => set(toggle(items, skill))}
                   >
-                    {items.includes(skill) && <Check size={14} />}
+                    <Check size={14} className={items.includes(skill) ? "" : "invisible"} />
                     {skill}
                   </button>
                 ))}
               </div>
               <button
                 type="button"
-                className="mt-4 text-sm font-semibold text-primary"
+                className="mt-3 min-h-11 text-sm font-semibold text-primary"
                 onClick={() => set(title === "Target skills" ? paths[role] : [])}
               >
                 {title === "Target skills" ? "Restore role suggestions" : "Clear known skills"}
@@ -194,7 +218,7 @@ function Editor() {
             </fieldset>
           ))}
         </div>
-        <aside className="panel h-fit space-y-5 lg:sticky lg:top-24">
+        <aside id="preview" className="panel scroll-mt-20 h-fit space-y-5 lg:sticky lg:top-24">
           <p className="eyebrow">Plan preview</p>
           <h2 className="text-2xl font-bold">{role}</h2>
           <p>

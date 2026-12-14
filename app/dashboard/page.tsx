@@ -12,7 +12,7 @@ export default function Dashboard() {
   const remaining = pending.reduce((sum, t) => sum + t.hours, 0);
   const covered = plan.targets.filter((s) => plan.known.includes(s) || plan.done.includes(s));
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow mb-3">My dashboard</p>
@@ -22,7 +22,7 @@ export default function Dashboard() {
           Edit my plan
         </Link>
       </div>
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="grid grid-cols-2 gap-2 sm:gap-4 sm:grid-cols-3">
         {[
           {
             icon: CheckCircle,
@@ -36,14 +36,19 @@ export default function Dashboard() {
             value: remaining ? "~" + Math.ceil(remaining / plan.hours) + " weeks" : "Ready for a project",
           },
         ].map(({ icon: Icon, title, value }) => (
-          <div className="panel" key={title}>
-            <Icon className="mb-4 text-primary" />
-            <p className="hint">{title}</p>
-            <p className="mt-1 text-2xl font-bold">{value}</p>
+          <div
+            className="panel group max-sm:p-3 max-sm:last:col-span-2 max-sm:last:flex max-sm:last:flex-wrap max-sm:last:items-center max-sm:last:gap-2"
+            key={title}
+          >
+            <Icon className="mb-2 size-5 text-primary sm:mb-4 sm:size-6 max-sm:group-last:mb-0" />
+            <p className="hint max-sm:text-xs max-sm:min-h-10 max-sm:group-last:min-h-0">{title}</p>
+            <p className="mt-1 text-xl font-bold sm:text-2xl max-sm:ml-auto max-sm:group-last:mt-0">
+              {value}
+            </p>
           </div>
         ))}
       </section>
-      <section className="rounded-3xl bg-gradient-to-br from-violet-800 to-indigo-700 p-6 text-white sm:p-9">
+      <section className="rounded-3xl bg-gradient-to-br from-violet-800 to-indigo-700 p-5 text-white sm:p-9">
         <p className="text-sm font-medium text-violet-100">
           {next ? "Next exercise · " + next.hours + " hours" : "Project practice"}
         </p>
