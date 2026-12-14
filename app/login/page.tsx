@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Script from "next/script";
@@ -38,12 +39,14 @@ export default function Login() {
   }, [loaded]);
   return (
     <div className="panel mx-auto max-w-lg space-y-5">
-      <h1 className="heading">{account ? "My account" : register ? "Create account" : "Sign in"}</h1>
+      <h1 className="heading">
+        <T v={account ? "My account" : register ? "Create account" : "Sign in"} />
+      </h1>
       {!enabled ? (
         <p>
           Cloud accounts are unavailable here.{" "}
           <Link href="/dashboard" className="text-primary">
-            Continue as guest
+            <T v={"Continue as guest"} />
           </Link>
         </p>
       ) : account ? (
@@ -56,14 +59,14 @@ export default function Login() {
           <p role="status">{status || "Saved to cloud"}</p>
           <div className="flex flex-wrap gap-3">
             <Link href="/dashboard" className="action">
-              Dashboard
+              <T v={"Dashboard"} />
             </Link>
             <button
               className="secondary-action"
               disabled={busy || !!status}
               onClick={() => run({ action: "logout" }, "/")}
             >
-              Sign out
+              <T v={"Sign out"} />
             </button>
           </div>
           <button
@@ -127,7 +130,7 @@ export default function Login() {
             }}
           >
             <label className="block font-semibold">
-              Email
+              <T v={"Email"} />
               <input
                 required
                 className="field"
@@ -138,7 +141,7 @@ export default function Login() {
               />
             </label>
             <label className="block font-semibold">
-              Password
+              <T v={"Password"} />
               <input
                 className="field"
                 required
@@ -151,7 +154,7 @@ export default function Login() {
               />
             </label>
             <button className="action w-full" disabled={busy}>
-              {busy ? "Please wait…" : register ? "Create account" : "Sign in"}
+              <T v={busy ? "Please wait…" : register ? "Create account" : "Sign in"} />
             </button>
           </form>
           <button
@@ -161,7 +164,7 @@ export default function Login() {
               setRegister(!register);
             }}
           >
-            {register ? "Already registered? Sign in" : "New here? Create account"}
+            <T v={register ? "Already registered? Sign in" : "New here? Create account"} />
           </button>
           {client && (
             <>

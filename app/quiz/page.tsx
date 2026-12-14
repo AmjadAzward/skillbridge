@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 import { useState } from "react";
 import Link from "next/link";
 import { useWorkspaceValue } from "@/components/account";
@@ -35,7 +36,9 @@ export default function Quiz() {
   }
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <h1 className="heading">Skill quizzes</h1>
+      <h1 className="heading">
+        <T v={"Skill quizzes"} />
+      </h1>
       <p className="hint">
         Five practice questions per role. Select an answer to see the explanation. Only finished attempts
         count toward your progress.

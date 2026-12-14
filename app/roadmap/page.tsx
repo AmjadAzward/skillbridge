@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 import { day, type Activity } from "@/lib/tools";
 import { useWorkspaceValue } from "@/components/account";
 import { guides } from "@/lib/resources";
@@ -15,7 +16,9 @@ export default function Roadmap() {
       <p className="eyebrow">
         {plan.role} · {plan.hours} hours per week
       </p>
-      <h1 className="heading">Your practice roadmap</h1>
+      <h1 className="heading">
+        <T v={"Your practice roadmap"} />
+      </h1>
       <p className="hint">
         Weeks start when you begin the plan. Split longer exercises across sessions. Tick an exercise once you
         can demonstrate the result.
@@ -31,7 +34,7 @@ export default function Roadmap() {
           Analytics
         </Link>
         <button className="secondary-action" onClick={() => window.print()}>
-          Print / Save PDF
+          <T v={"Print / Save PDF"} />
         </button>
       </div>
       {tasks.map(({ skill, task, hours, week, complete }, index) => (

@@ -1,3 +1,5 @@
+import { T } from "@/components/language";
+import { Language } from "@/components/language";
 import { InstallProvider } from "@/components/install";
 import { AccountProvider } from "@/components/account";
 import { PlanProvider } from "@/components/plan";
@@ -13,6 +15,13 @@ import { cn } from "@/lib/utils";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://skillbridge-amjad.vercel.app"),
+  openGraph: {
+    title: "SkillBridge | Personal learning planner",
+    description: "Build a résumé, practice job skills and track applications.",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
   title: "SkillBridge | Personal learning planner",
   description: "Compare your skills with a job description and create a weekly practice plan.",
 };
@@ -44,6 +53,7 @@ export default function RootLayout({
                       © {new Date().getFullYear()} SkillBridge
                     </p>
                   </div>
+                  <Language />
                   <nav
                     aria-label="Footer"
                     className="grid grid-cols-2 gap-x-5 sm:flex sm:flex-wrap sm:gap-y-2 text-sm font-medium text-muted-foreground"
@@ -52,25 +62,31 @@ export default function RootLayout({
                       className="inline-flex min-h-11 items-center hover:text-primary"
                       href="/#how-it-works"
                     >
-                      How it works
+                      <T v={"How it works"} />
                     </Link>
                     <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/dashboard">
-                      Dashboard
+                      <T v={"Dashboard"} />
                     </Link>
                     <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/projects">
-                      Projects
+                      <T v={"Projects"} />
                     </Link>
                     <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/portfolio">
-                      Portfolio
+                      <T v={"Portfolio"} />
                     </Link>
                     <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/login">
-                      Account
+                      <T v={"Account"} />
                     </Link>
                     <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/install">
-                      Install app
+                      <T v={"Install app"} />
                     </Link>
                     <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/settings">
-                      Settings
+                      <T v={"Settings"} />
+                    </Link>
+                    <Link href="/privacy">
+                      <T v={"Privacy"} />
+                    </Link>
+                    <Link href="/feedback">
+                      <T v={"Feedback"} />
                     </Link>
                   </nav>
                 </div>

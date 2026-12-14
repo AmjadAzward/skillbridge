@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 import { useState } from "react";
 import Link from "next/link";
 import { useWorkspaceValue } from "@/components/account";
@@ -9,8 +10,9 @@ export default function Applications() {
   const [filter, setFilter] = useState("");
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
-  const due = (a: Application) =>
+  const follow = (a: Application) =>
     a.followUp && a.followUp <= day() && !["Rejected", "Withdrawn"].includes(a.stage);
+  const due = (a: Application) => follow(a) || (a.stage === "Saved" && a.deadline && a.deadline <= day());
   const results = items.filter(
     (a) =>
       (!filter || (filter === "Due" ? due(a) : a.stage === filter)) &&
@@ -29,22 +31,24 @@ export default function Applications() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="eyebrow mb-2">Job search</p>
-          <h1 className="heading">Application tracker</h1>
+          <h1 className="heading">
+            <T v={"Application tracker"} />
+          </h1>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/trends" className="secondary-action">
-            Find jobs
+            <T v={"Find jobs"} />
           </Link>
           {!draft && (
             <button className="action" disabled={items.length >= 100} onClick={() => edit(newApplication())}>
-              Add application
+              <T v={"Add application"} />
             </button>
           )}
         </div>
       </div>
       <p className="hint">
-        {items.length} of 100 records · {items.filter(due).length} follow-ups due. Dates are reminders here
-        only.
+        {items.length} of 100 records · {items.filter(due).length} records due. Dashboard reminders include
+        overdue items and the next seven days.
       </p>
       {draft && (
         <form
@@ -73,7 +77,7 @@ export default function Applications() {
         >
           {(["company", "title", "url"] as const).map((key) => (
             <label key={key} className="font-semibold">
-              {key === "company" ? "Company" : key === "title" ? "Job title" : "Job link (optional)"}
+              <T v={key === "company" ? "Company" : key === "title" ? "Job title" : "Job link (optional)"} />
               <input
                 className="field"
                 type={key === "url" ? "url" : "text"}
@@ -85,7 +89,7 @@ export default function Applications() {
             </label>
           ))}
           <label className="font-semibold">
-            Stage
+            <T v={"Stage"} />
             <select
               className="field"
               value={draft.stage}
@@ -97,7 +101,16 @@ export default function Applications() {
             </select>
           </label>
           <label className="min-w-0 font-semibold">
-            Follow-up date
+            <T v={"Application deadline"} />
+            <input
+              className="field"
+              type="date"
+              value={draft.deadline ?? ""}
+              onChange={(e) => setDraft({ ...draft, deadline: e.target.value })}
+            />
+          </label>
+          <label className="min-w-0 font-semibold">
+            <T v={"Follow-up date"} />
             <input
               type="date"
               className="field"
@@ -106,7 +119,7 @@ export default function Applications() {
             />
           </label>
           <label className="font-semibold sm:col-span-2">
-            Private notes
+            <T v={"Private notes"} />
             <textarea
               className="field"
               rows={3}
@@ -117,9 +130,11 @@ export default function Applications() {
           </label>
           {error && <p role="alert">{error}</p>}
           <div className="flex flex-wrap gap-2 sm:col-span-2">
-            <button className="action">Save application</button>
+            <button className="action">
+              <T v="Save application" />
+            </button>
             <button type="button" className="secondary-action" onClick={() => setDraft(null)}>
-              Cancel
+              <T v={"Cancel"} />
             </button>
           </div>
         </form>
@@ -140,7 +155,7 @@ export default function Applications() {
           onChange={(e) => setFilter(e.target.value)}
         >
           <option value="">All stages</option>
-          <option value="Due">Follow-ups due</option>
+          <option value="Due">Due now</option>
           {stages.map((s) => (
             <option key={s}>{s}</option>
           ))}
@@ -174,11 +189,18 @@ export default function Applications() {
           </div>
           <p className="hint">
             Updated {a.updated}
+            {a.deadline && (
+              <span>
+                {" "}
+                · Apply by {a.deadline}
+                {a.stage === "Saved" && a.deadline <= day() ? " (due)" : ""}
+              </span>
+            )}
             {a.followUp && (
-              <span className={due(a) ? "font-semibold text-primary" : ""}>
+              <span className={follow(a) ? "font-semibold text-primary" : ""}>
                 {" "}
                 · Follow up {a.followUp}
-                {due(a) ? " (due)" : ""}
+                {follow(a) ? " (due)" : ""}
               </span>
             )}
           </p>
@@ -190,7 +212,7 @@ export default function Applications() {
               </a>
             )}
             <button disabled={!!draft} className="secondary-action" onClick={() => edit(a)}>
-              Edit
+              <T v={"Edit"} />
             </button>
             <button
               disabled={!!draft}
@@ -199,7 +221,7 @@ export default function Applications() {
                 if (confirm("Remove this application?")) save(items.filter((item) => item.id !== a.id));
               }}
             >
-              Delete
+              <T v={"Delete"} />
             </button>
           </div>
         </article>

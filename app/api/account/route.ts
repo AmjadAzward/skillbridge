@@ -63,6 +63,24 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { action } = body;
+    if (action === "feedback") {
+      const { message, category } = body;
+      if (
+        !["Bug", "Idea", "Other"].includes(category) ||
+        typeof message !== "string" ||
+        message.trim().length < 10 ||
+        message.length > 1500
+      )
+        return fail("Choose a category and enter 10–1500 characters.");
+      if (!process.env.DATABASE_URL) return fail("Feedback requires the hosted site.", 503);
+      const ip = req.headers.get("x-vercel-forwarded-for") ?? req.headers.get("x-real-ip") ?? "local";
+      if (await limited("feedback:" + ip, 5)) return fail("Please try again in 10 minutes.", 429);
+      const row = await sql<{ id: string }>(
+        "insert into skillbridge.feedback(category,message) values ($1,$2) returning id",
+        [category, message.trim()],
+      );
+      return row ? json({ id: row.id }) : fail("Please try again.", 503);
+    }
     if (action === "logout") {
       await sql("delete from skillbridge.sessions where digest=$1 or expires<now()", [token(req)]);
       const res = json({ ok: true });

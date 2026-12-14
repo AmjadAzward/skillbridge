@@ -12,6 +12,7 @@ const statements = [
  expires timestamptz not null default now()+interval '14 days'
  )`,
   "create table if not exists skillbridge.limits (key text primary key, attempts int not null, expires timestamptz not null)",
+  "create table if not exists skillbridge.feedback (id uuid primary key default gen_random_uuid(), category text not null, message text not null, created_at timestamptz not null default now())",
   "revoke all on schema skillbridge from public",
   "revoke all on all tables in schema skillbridge from public",
 ];

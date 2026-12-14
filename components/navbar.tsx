@@ -1,4 +1,5 @@
 "use client";
+import { T, Language, useLanguage } from "@/components/language";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -34,6 +35,10 @@ export function Navbar() {
 
 function Navigation({ pathname }: { pathname: string }) {
   const home = pathname === "/";
+  const { lang, t } = useLanguage();
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   const { resolvedTheme, setTheme } = useTheme();
   const dark = useHasMounted() && resolvedTheme === "dark";
   const [panel, setPanel] = useState<"menu" | "tools" | "search" | null>(null);
@@ -49,7 +54,9 @@ function Navigation({ pathname }: { pathname: string }) {
     panel === "tools"
       ? careerTools
       : [...menuItems, ...careerTools].filter((item) =>
-          normalize(item.label + " " + item.shortLabel).includes(normalize(query.trim())),
+          normalize(
+            item.label + " " + item.shortLabel + " " + t(item.shortLabel) + " " + t(item.label),
+          ).includes(normalize(query.trim())),
         );
 
   function toggle(kind: "menu" | "tools" | "search", button: HTMLButtonElement) {
@@ -90,7 +97,7 @@ function Navigation({ pathname }: { pathname: string }) {
       onClick={() => setPanel(null)}
       className="rounded-lg px-3 py-3 hover:bg-secondary hover:text-primary"
     >
-      {label}
+      {t(label)}
     </a>
   ));
   const buttonStyle =
@@ -112,7 +119,7 @@ function Navigation({ pathname }: { pathname: string }) {
         </Link>
         <nav
           aria-label="Main navigation"
-          className="hidden items-center text-sm font-medium xl:flex xl:gap-1"
+          className={lang === "en" ? "hidden items-center text-sm font-medium xl:flex xl:gap-1" : "hidden"}
         >
           {home
             ? sectionLinks
@@ -136,7 +143,7 @@ function Navigation({ pathname }: { pathname: string }) {
               (careerTools.some((item) => item.href === pathname) ? " text-primary bg-primary/10" : "")
             }
           >
-            Tools ▾
+            {t("Tools")} ▾
           </button>
         </nav>
         <div className="flex items-center shrink-0 sm:gap-1">
@@ -159,18 +166,18 @@ function Navigation({ pathname }: { pathname: string }) {
             className="hidden min-h-11 items-center sm:inline-flex text-sm font-semibold px-1"
             href="/login"
           >
-            Account
+            <T v={"Account"} />
           </Link>
           {home && (
             <Link
               href="/dashboard"
               className="ml-3 hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white xl:block"
             >
-              Dashboard
+              <T v={"Dashboard"} />
             </Link>
           )}
           <button
-            className={buttonStyle + " xl:hidden"}
+            className={buttonStyle + (lang === "en" ? " xl:hidden" : "")}
             aria-label={panel === "menu" ? "Close menu" : "Open menu"}
             aria-expanded={panel === "menu"}
             aria-controls="mobile-nav"
@@ -198,6 +205,7 @@ function Navigation({ pathname }: { pathname: string }) {
                 className="mb-2 w-full rounded-xl border bg-secondary/50 p-3 text-base"
               />
             )}
+            {panel === "menu" && <Language />}
             {home && panel === "menu" && <div className="mb-2 grid border-b pb-2">{sectionLinks}</div>}
             <div className={panel === "menu" ? "grid grid-cols-2 gap-1" : "grid"}>
               {matches.map(({ icon: Icon, href, label, shortLabel }) => (
@@ -206,11 +214,13 @@ function Navigation({ pathname }: { pathname: string }) {
                   href={href}
                   onClick={() => setPanel(null)}
                   aria-current={pathname === href ? "page" : undefined}
-                  aria-label={label}
-                  className={panel === "menu" ? itemStyle + " gap-2 px-2 min-h-12" : linkStyle}
+                  aria-label={t(panel === "menu" && lang !== "en" ? shortLabel : label)}
+                  className={
+                    panel === "menu" ? itemStyle + " gap-2 px-2 min-h-12 [overflow-wrap:anywhere]" : linkStyle
+                  }
                 >
                   <Icon className="shrink-0" size={18} />
-                  {panel === "menu" ? shortLabel : label}
+                  {t(panel === "menu" ? shortLabel : label)}
                 </Link>
               ))}
               {panel === "menu" && (
@@ -220,7 +230,7 @@ function Navigation({ pathname }: { pathname: string }) {
                   className="flex min-h-12 items-center gap-2 rounded-xl px-2 hover:bg-secondary"
                 >
                   <CircleUser size={18} />
-                  Account
+                  <T v={"Account"} />
                 </Link>
               )}
             </div>

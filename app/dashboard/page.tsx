@@ -1,4 +1,6 @@
 "use client";
+import { T } from "@/components/language";
+import { Daily } from "@/components/daily";
 import Link from "next/link";
 import { ToolLinks } from "@/components/tool-links";
 import { Start, usePlan } from "@/components/plan";
@@ -9,6 +11,7 @@ export default function Dashboard() {
   if (!plan)
     return (
       <div className="space-y-6">
+        <Daily />
         <Start />
         <ToolLinks />
       </div>
@@ -22,13 +25,16 @@ export default function Dashboard() {
     <div className="space-y-4 sm:space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow mb-3">My dashboard</p>
+          <p className="eyebrow mb-3">
+            <T v={"My dashboard"} />
+          </p>
           <h1 className="heading">{plan.role}</h1>
         </div>
         <Link href="/analyzer" className="secondary-action">
-          Edit my plan
+          <T v={"Edit my plan"} />
         </Link>
       </div>
+      <Daily />
       <section className="grid grid-cols-2 gap-2 sm:gap-4 sm:grid-cols-3">
         {[
           {

@@ -156,3 +156,8 @@
   #resume-preview { font-size: 11pt; line-height: 1.4; }
   #resume-preview h2, #resume-preview h3 { break-after: avoid; }
 }
+#resume-preview[data-style="Editorial"] {font-family: Georgia,serif;}
+#resume-preview[data-style="Editorial"] > :is(h2,p) {text-align:center;color:#701a45}
+#resume-preview[data-style="Editorial"] h3 {border-bottom:1px solid #701a45;color:#701a45;letter-spacing:.12em}
+#resume-preview[data-style="Technical"] h2 {color:#075985;border-left:5px solid;padding-left:12px}
+#resume-preview[data-style="Technical"] h3 {font-family:monospace;color:#075985;border-top:2px solid;padding-top:6px}

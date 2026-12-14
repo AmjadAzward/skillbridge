@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 import { usePlan } from "@/components/plan";
 import { useState } from "react";
 
@@ -132,7 +133,9 @@ export default function ProjectsPage() {
     <div className="space-y-8">
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
         <div>
-          <h1 className="heading mb-2">Practice projects</h1>
+          <h1 className="heading mb-2">
+            <T v={"Practice projects"} />
+          </h1>
           <p className="text-muted-foreground">
             {plan
               ? "Projects matching more of your target skills appear first."

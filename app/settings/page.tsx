@@ -1,4 +1,5 @@
 "use client";
+import { T, Language } from "@/components/language";
 
 import Link from "next/link";
 import { useAccount } from "@/components/account";
@@ -12,7 +13,10 @@ export default function SettingsPage() {
   const mounted = useHasMounted();
   return (
     <>
-      <h1 className="text-3xl font-bold">Settings</h1>
+      <h1 className="text-3xl font-bold">
+        <T v={"Settings"} />
+      </h1>
+      <Language />
       <fieldset className="mt-8 max-w-xl rounded-3xl border p-6">
         <legend className="px-2 text-lg font-bold">Appearance</legend>
         <p className="mb-5 text-sm text-muted-foreground">Your theme is saved in this browser.</p>
@@ -68,7 +72,7 @@ export default function SettingsPage() {
             window.location.reload();
           }}
         >
-          Delete guest data
+          <T v={"Delete guest data"} />
         </button>
       </section>
     </>

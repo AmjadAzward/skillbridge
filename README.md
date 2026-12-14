@@ -16,6 +16,8 @@ SkillBridge turns a target role, a list of skills and a weekly time budget into 
 
 [![Example dashboard showing completed exercises, remaining practice time and the next task](docs/dashboard.png)](https://skillbridge-amjad.vercel.app/dashboard)
 
+[Guided setup](https://skillbridge-amjad.vercel.app/profile) saves a private display name, avatar colour, goal, role, skills and weekly hours. The dashboard offers daily challenges and tracks consecutive days. Switch common controls between English, Sinhala and Tamil on the home page or in Settings. Some content remains in English.
+
 ## Build a plan
 
 1. [Choose a role](https://skillbridge-amjad.vercel.app/analyzer). Read a text PDF up to 5 MB and 12 pages, paste a résumé excerpt or pick skills manually. Review suggested keywords before saving.
@@ -28,8 +30,8 @@ SkillBridge turns a target role, a list of skills and a weekly time budget into 
 
 | Tool | What you can do |
 | --- | --- |
-| [Résumé builder](https://skillbridge-amjad.vercel.app/resume) | Import details into empty fields, edit your draft and choose Print / Save PDF. |
-| [Application tracker](https://skillbridge-amjad.vercel.app/applications) | Save jobs from the feed or add your own. Track up to 100 jobs, add notes and filter follow-ups due today or earlier. Reminders appear in the tracker only. |
+| [Résumé builder](https://skillbridge-amjad.vercel.app/resume) | Choose Classic, Editorial or Technical. Check headings and job keywords, then export a PDF. The ATS checklist cannot predict hiring outcomes. |
+| [Application tracker](https://skillbridge-amjad.vercel.app/applications) | Save jobs from the feed or add your own. Track up to 100 jobs, add notes and filter follow-ups due today or earlier. The dashboard shows overdue and upcoming reminders for seven days. Application deadlines apply to saved jobs. No emails are sent. |
 | [Skill quizzes](https://skillbridge-amjad.vercel.app/quiz) | Try five questions per role, check explanations and revisit missed topics. |
 | [Progress](https://skillbridge-amjad.vercel.app/progress) | Review six weeks of dated exercise completions, your last 100 completed quizzes and current application stages. |
 | [Install app](https://skillbridge-amjad.vercel.app/install) | Add the planner to your home screen. Opening the workspace requires an internet connection. Offline navigation shows a reconnect page. |
@@ -52,6 +54,10 @@ npm run dev
 ```
 
 Open [localhost:3000](http://localhost:3000). Run `npm test` to check planning, assessment content, activity dates and workspace validation. To check the production version, stop the development server and run `npm run lint`, `npm run build` and `npm start`.
+
+## Feedback and privacy
+
+Read the [privacy notice](https://skillbridge-amjad.vercel.app/privacy). [Feedback](https://skillbridge-amjad.vercel.app/feedback) requires the database. Owners can review submissions in the private Neon SQL console with `SELECT id, created_at, category, message FROM skillbridge.feedback ORDER BY created_at DESC LIMIT 50`. There is no public inbox.
 
 ## Deploy
 

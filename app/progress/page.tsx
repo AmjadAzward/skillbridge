@@ -1,8 +1,9 @@
 "use client";
+import { T } from "@/components/language";
 import Link from "next/link";
 import { useWorkspaceValue } from "@/components/account";
 import { usePlan } from "@/components/plan";
-import { stages, weeklyActivity, type Activity, type Attempt, type Application } from "@/lib/tools";
+import { streak, stages, weeklyActivity, type Activity, type Attempt, type Application } from "@/lib/tools";
 import { schedule } from "@/lib/career";
 function Bar({ label, value, total }: { label: string; value: number; total: number }) {
   return (
@@ -21,6 +22,7 @@ function Bar({ label, value, total }: { label: string; value: number; total: num
   );
 }
 export default function Progress() {
+  const [days] = useWorkspaceValue<string[]>("challengeDays", []);
   const [plan] = usePlan();
   const [attempts] = useWorkspaceValue<Attempt[]>("attempts", []);
   const [jobs] = useWorkspaceValue<Application[]>("applications", []);
@@ -34,7 +36,13 @@ export default function Progress() {
     : null;
   return (
     <div className="space-y-6">
-      <h1 className="heading">My progress</h1>
+      <h1 className="heading">
+        <T v={"My progress"} />
+      </h1>
+      <p>
+        Daily challenges · {days.length} completed · {streak(days).current} day streak · Best{" "}
+        {streak(days).best}
+      </p>
       <div className="grid gap-3 sm:grid-cols-3">
         {[
           ["Current plan", plan ? completed.length + " / " + tasks.length + " exercises" : "No plan yet"],

@@ -9,6 +9,7 @@ export type Application = {
   url: string;
   stage: Stage;
   updated: string;
+  deadline?: string;
   followUp: string;
   notes: string;
 };
@@ -26,8 +27,22 @@ export const resumeLabels = {
 export type Resume = Partial<Record<keyof typeof resumeLabels, string>>;
 export type Attempt = { role: Role; date: string; score: number; missed: Skill[] };
 export type Activity = Partial<Record<Skill, string>>;
-export const privateKeys = ["resume", "applications", "attempts", "completedOn"] as const;
+export const privateKeys = [
+  "resume",
+  "applications",
+  "attempts",
+  "completedOn",
+  "learner",
+  "challengeDays",
+  "resumeStyle",
+] as const;
+export const styles = ["Classic", "Editorial", "Technical"] as const;
+export const accents = ["#4338ca", "#047857", "#be185d", "#0369a1"];
+export type Learner = { name: string; goal: string; color: string };
 export type PrivateData = {
+  learner?: Learner;
+  challengeDays?: string[];
+  resumeStyle?: (typeof styles)[number];
   resume?: Resume;
   applications?: Application[];
   attempts?: Attempt[];
@@ -75,6 +90,24 @@ export function weeklyActivity(dates: string[], today = new Date()) {
   });
 }
 export function validTools(data: PrivateData, skills: readonly string[], roles: readonly string[]) {
+  const { learner: l, challengeDays: d, resumeStyle: r } = data;
+  if (
+    l !== undefined &&
+    (!l ||
+      Object.keys(l).length !== 3 ||
+      typeof l.name !== "string" ||
+      l.name.length > 60 ||
+      typeof l.goal !== "string" ||
+      l.goal.length > 200 ||
+      !accents.includes(l.color))
+  )
+    return false;
+  if (
+    d !== undefined &&
+    (!Array.isArray(d) || d.length > 20000 || !d.every(isDay) || new Set(d).size !== d.length)
+  )
+    return false;
+  if (r !== undefined && !styles.includes(r)) return false;
   const { applications, resume, attempts, completedOn } = data;
   if (
     resume !== undefined &&
@@ -95,7 +128,8 @@ export function validTools(data: PrivateData, skills: readonly string[], roles: 
           a &&
           typeof a === "object" &&
           !Array.isArray(a) &&
-          Object.keys(a).length === 8 &&
+          Object.keys(a).length === (Object.hasOwn(a, "deadline") ? 9 : 8) &&
+          (a.deadline === undefined || a.deadline === "" || isDay(a.deadline)) &&
           [a.id, a.company, a.title, a.url, a.notes].every((s) => typeof s === "string") &&
           a.id.length <= 64 &&
           a.company.trim() &&
@@ -140,4 +174,27 @@ export function validTools(data: PrivateData, skills: readonly string[], roles: 
       Object.entries(completedOn).every(([s, d]) => skills.includes(s) && isDay(d)),
     )
   );
+}
+export function streak(dates: string[], today = day()) {
+  const days = [...new Set(dates.filter((d) => d <= today))].sort();
+  let run = 0,
+    best = 0,
+    last = -Infinity;
+  for (const date of days) {
+    const n = Date.parse(date) / 86400000;
+    run = n === last + 1 ? run + 1 : 1;
+    best = Math.max(best, run);
+    last = n;
+  }
+  return { current: Date.parse(today) / 86400000 - last <= 1 ? run : 0, best };
+}
+export function reminders(items: Application[], today = day()) {
+  const until = new Date(Date.parse(today) + 7 * 86400000).toISOString().slice(0, 10);
+  return items
+    .flatMap((a) => [
+      { date: a.stage === "Saved" ? a.deadline || "" : "", task: "Apply by", a },
+      { date: ["Rejected", "Withdrawn"].includes(a.stage) ? "" : a.followUp, task: "Follow up", a },
+    ])
+    .filter((r) => r.date && r.date <= until)
+    .sort((a, b) => a.date.localeCompare(b.date));
 }

@@ -1,4 +1,6 @@
 "use client";
+import { T } from "@/components/language";
+import { Ats } from "@/components/ats";
 import { Coach } from "@/components/coach";
 import { PdfReader } from "@/components/pdf";
 import { useState } from "react";
@@ -58,7 +60,9 @@ function Editor() {
     >
       <div>
         <p className="eyebrow mb-3">Skill analyzer</p>
-        <h1 className="heading">Build your learning plan</h1>
+        <h1 className="heading">
+          <T v="Build your learning plan" />
+        </h1>
         <p className="mt-3 text-muted-foreground">
           Start with a role, then adjust the suggested skills to match your goal.
         </p>
@@ -87,7 +91,7 @@ function Editor() {
         <div className="min-w-0 space-y-5">
           <section className="panel grid gap-4 sm:grid-cols-[2fr_1fr]">
             <label className="font-semibold">
-              Target role
+              <T v={"Target role"} />
               <select
                 className="field"
                 value={role}
@@ -104,7 +108,7 @@ function Editor() {
               </select>
             </label>
             <label className="font-semibold">
-              Hours per week
+              <T v={"Hours per week"} />
               <input
                 className="field"
                 type="number"
@@ -143,7 +147,7 @@ function Editor() {
                 />
               </label>
               <label className="font-semibold">
-                Job description
+                <T v={"Job description"} />
                 <textarea
                   autoComplete="off"
                   spellCheck={false}
@@ -162,12 +166,13 @@ function Editor() {
               className="secondary-action disabled:opacity-50"
               onClick={scan}
             >
-              Add detected skills
+              <T v={"Add detected skills"} />
             </button>
             <p className="hint" role="status">
               {message ||
                 "Keyword matching can miss skills or pick up mentions you haven’t practiced. Review the results before saving."}
             </p>
+            <Ats text={resume} posting={posting} />
             <Coach role={role} resume={resume} posting={posting} />
           </section>
           {(
@@ -243,7 +248,7 @@ function Editor() {
           </p>
           <p className="hint">Estimates cover the full exercise list. You can change your pace anytime.</p>
           <button className="action w-full" disabled={!targets.length}>
-            {plan ? "Update my plan" : "Create my plan"} →
+            <T v={plan ? "Update my plan" : "Create my plan"} /> →
           </button>
         </aside>
       </div>

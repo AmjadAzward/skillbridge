@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 import { useState } from "react";
 import { usePlan } from "@/components/plan";
 import { useWorkspaceValue } from "@/components/account";
@@ -30,7 +31,9 @@ export default function Portfolio() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="space-y-4 print:hidden">
-        <h1 className="heading">My portfolio</h1>
+        <h1 className="heading">
+          <T v={"My portfolio"} />
+        </h1>
         <p className="hint">
           Only include information you want to share. Publishing is optional. Review the preview before using
           Print → Save as PDF.
@@ -40,7 +43,7 @@ export default function Portfolio() {
             {edit ? "Done" : "Edit portfolio"}
           </button>
           <button className="secondary-action" disabled={empty} onClick={() => window.print()}>
-            Print / Save PDF
+            <T v={"Print / Save PDF"} />
           </button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 "use client";
+import { T } from "./language";
 import { createContext, useContext, useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -121,7 +122,8 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       document.removeEventListener("visibilitychange", save);
     };
   }, [status, flush]);
-  const skip = pathname === "/" || pathname.startsWith("/p/");
+  const skip =
+    pathname === "/privacy" || pathname === "/feedback" || pathname === "/" || pathname.startsWith("/p/");
   const store = {
     account,
     status,
@@ -164,7 +166,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
                 </span>
               )}
               <Link className="inline-flex items-center min-h-11 font-semibold text-primary" href="/login">
-                {account ? "My account" : "Sign in or register"}
+                <T v={account ? "My account" : "Sign in or register"} />
               </Link>
             </div>
           )}

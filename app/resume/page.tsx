@@ -1,9 +1,11 @@
 "use client";
+import { T } from "@/components/language";
 import { useState } from "react";
 import { Download, FileText } from "lucide-react";
 import { useWorkspaceValue, guestData, useAccount } from "@/components/account";
 import { usePlan } from "@/components/plan";
-import { type Resume, resumeLabels } from "@/lib/tools";
+import { Ats } from "@/components/ats";
+import { styles, type Resume, resumeLabels } from "@/lib/tools";
 import Link from "next/link";
 const keys = Object.keys(resumeLabels) as (keyof Resume)[];
 const hints: Resume = {
@@ -19,6 +21,7 @@ const hints: Resume = {
   certificates: "Certificate · Issuer · Year",
 };
 export default function ResumeBuilder() {
+  const [style, choose] = useWorkspaceValue<(typeof styles)[number]>("resumeStyle", "Classic");
   const [resume, save] = useWorkspaceValue<Resume>("resume", {});
   const [plan] = usePlan();
   const { account } = useAccount();
@@ -50,8 +53,12 @@ export default function ResumeBuilder() {
   return (
     <div className="space-y-6 print:space-y-0">
       <div className="space-y-3 print:hidden">
-        <p className="eyebrow">Career tools</p>
-        <h1 className="heading">Résumé builder</h1>
+        <p className="eyebrow">
+          <T v={"Career tools"} />
+        </p>
+        <h1 className="heading">
+          <T v={"Résumé builder"} />
+        </h1>
         <p className="hint">
           Your draft is private. Use a single-column layout with standard headings and selectable text. Blank
           sections are omitted.
@@ -59,7 +66,7 @@ export default function ResumeBuilder() {
         <div className="flex flex-wrap gap-2">
           <button className="action" disabled={!filled} onClick={() => window.print()}>
             <Download size={18} />
-            Print / Save PDF
+            <T v="Print / Save PDF" />
           </button>
           <button className="secondary-action" onClick={importDetails}>
             Import plan & portfolio
@@ -74,9 +81,22 @@ export default function ResumeBuilder() {
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] print:block">
         <section className="panel min-w-0 space-y-4 print:hidden">
+          <label>
+            <T v={"Template"} />
+            <select className="field" value={style} onChange={(e) => choose(e.target.value as typeof style)}>
+              {styles.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </label>
+          <Ats
+            text={keys
+              .map((k, i) => (resume[k]?.trim() ? (i >= 3 ? resumeLabels[k] + "\n" : "") + resume[k] : ""))
+              .join("\n")}
+          />
           {keys.map((key, i) => (
             <label key={key} className="block text-sm font-semibold">
-              {resumeLabels[key]}
+              <T v={resumeLabels[key]} />
               <textarea
                 className="field"
                 rows={i < 2 ? 1 : key === "experience" ? 7 : key === "projects" ? 5 : 3}
@@ -104,12 +124,13 @@ export default function ResumeBuilder() {
                 }
               }}
             >
-              Clear draft
+              <T v={"Clear draft"} />
             </button>
           </div>
         </section>
         <article
           id="resume-preview"
+          data-style={style}
           className="scroll-mt-20 min-w-0 whitespace-pre-wrap rounded-2xl border bg-white p-5 text-sm leading-relaxed text-slate-900 shadow-sm sm:p-10 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto print:static print:max-h-none print:overflow-visible print:border-0 print:p-0 print:shadow-none"
         >
           {!filled && (
@@ -121,7 +142,10 @@ export default function ResumeBuilder() {
           <h2 className="text-3xl font-bold tracking-tight">{resume.name}</h2>
           <p className="mt-1 text-lg font-medium">{resume.title}</p>
           <p className="mt-1">{resume.contact}</p>
-          {keys.slice(3).map(
+          {(style === "Technical"
+            ? keys.slice(3).sort((a, b) => Number(b === "skills") - Number(a === "skills"))
+            : keys.slice(3)
+          ).map(
             (key) =>
               resume[key]?.trim() && (
                 <section className="mt-5" key={key}>

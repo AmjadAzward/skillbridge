@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 import { Coach } from "@/components/coach";
 import { useState } from "react";
 import { usePlan } from "@/components/plan";
@@ -32,7 +33,9 @@ export default function Practice() {
   const question = followUp || baseQuestion;
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="heading">Interview practice</h1>
+      <h1 className="heading">
+        <T v={"Interview practice"} />
+      </h1>
       <p className="hint">
         {plan?.role ?? "General practice"} · Answer in your own words. Drafts are discarded when you change
         questions or leave this page.

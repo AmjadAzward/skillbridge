@@ -19,6 +19,8 @@ export const careerTools = [
   { icon: ClipboardList, label: "Application tracker", shortLabel: "Tracker", href: "/applications" },
   { icon: GraduationCap, label: "Skill quizzes", shortLabel: "Quizzes", href: "/quiz" },
   { icon: ChartColumn, label: "Progress analytics", shortLabel: "Progress", href: "/progress" },
+  { icon: UserCircle, label: "My profile", shortLabel: "Profile", href: "/profile" },
+  { icon: MessageSquare, label: "Feedback", shortLabel: "Feedback", href: "/feedback" },
   { icon: Smartphone, label: "Install app", shortLabel: "Install", href: "/install" },
 ];
 export const menuItems = [

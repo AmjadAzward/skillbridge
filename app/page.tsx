@@ -1,3 +1,4 @@
+import { T, Language } from "@/components/language";
 import { ToolLinks } from "@/components/tool-links";
 import Link from "next/link";
 import { BrainCircuit, ArrowRight, Zap, Target, BarChart3 } from "lucide-react";
@@ -5,23 +6,26 @@ import { BrainCircuit, ArrowRight, Zap, Target, BarChart3 } from "lucide-react";
 export default function LandingPage() {
   return (
     <>
-      <section className="px-4 md:px-8 pt-10 pb-14 sm:pt-16 lg:pt-20 lg:pb-32 max-w-7xl mx-auto text-center relative">
+      <section className="[overflow-wrap:anywhere] px-4 md:px-8 pt-10 pb-14 sm:pt-16 lg:pt-20 lg:pb-32 max-w-7xl mx-auto text-center relative">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] -z-10 animate-pulse"></div>
 
-        <div className="inline-flex items-center gap-2 bg-secondary/50 px-4 py-2 rounded-full border mb-8 animate-in">
-          <Zap className="w-4 h-4 text-primary" />
-          <span className="text-xs min-[390px]:text-sm font-medium">
-            Start as a guest or sync across devices
-          </span>
+        <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
+          <Language />
+          <div className="inline-flex items-center gap-2 bg-secondary/50 px-4 py-2 rounded-full border animate-in">
+            <Zap className="w-4 h-4 text-primary" />
+            <span className="text-xs min-[390px]:text-sm font-medium">
+              <T v={"Start as a guest or sync across devices"} />
+            </span>
+          </div>
         </div>
 
         <h1
           className="text-[clamp(2rem,9vw,2.6rem)] text-balance sm:text-5xl xl:text-7xl font-extrabold tracking-tight mb-5 sm:mb-8 leading-[1.1] animate-in"
           style={{ animationDelay: "0.1s" }}
         >
-          Turn a job description into <br />
+          <T v={"Turn a job description into"} /> <br />
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-600 to-indigo-600">
-            a weekly learning&nbsp;plan
+            <T v={"a weekly learning plan"} />
           </span>
         </h1>
 
@@ -29,25 +33,28 @@ export default function LandingPage() {
           className="text-base sm:text-xl text-balance text-muted-foreground max-w-3xl mx-auto mb-7 sm:mb-10 leading-relaxed animate-in"
           style={{ animationDelay: "0.2s" }}
         >
-          Pick a role, check the skills you already have and get exercises that fit your week.
+          <T v={"Pick a role, check the skills you already have and get exercises that fit your week."} />
         </p>
 
         <div
-          className="flex flex-col sm:flex-row mx-auto max-w-sm sm:max-w-none items-stretch justify-center gap-3 animate-in"
+          className="flex flex-col sm:flex-row sm:flex-wrap mx-auto max-w-sm sm:max-w-none items-stretch justify-center gap-3 animate-in"
           style={{ animationDelay: "0.3s" }}
         >
           <Link
             href="/analyzer"
             className="bg-primary text-white px-4 sm:px-8 py-4 rounded-2xl text-base sm:text-lg font-bold hover:scale-105 transition-all shadow-xl shadow-primary/30 flex items-center justify-center gap-2 group"
           >
-            Build my plan
+            <T v={"Build my plan"} />
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </Link>
+          <Link className="secondary-action" href="/profile">
+            <T v={"Guided setup"} />
           </Link>
           <Link
             href="/trends"
             className="border hover:border-primary/40 px-4 sm:px-8 py-4 rounded-2xl text-base sm:text-lg font-bold hover:bg-secondary/50 transition-all"
           >
-            Explore remote jobs
+            <T v={"Explore remote jobs"} />
           </Link>
         </div>
       </section>
@@ -100,7 +107,9 @@ export default function LandingPage() {
         </div>
       </section>
       <section id="how-it-works" className="scroll-mt-16 mx-auto max-w-7xl px-4 sm:px-8 py-12 md:py-24">
-        <h2 className="mb-12 text-center text-2xl text-balance sm:text-4xl font-bold">How it works</h2>
+        <h2 className="mb-12 text-center text-2xl text-balance sm:text-4xl font-bold">
+          <T v={"How it works"} />
+        </h2>
         <div className="grid gap-4 lg:gap-8 md:grid-cols-3">
           {[
             [
@@ -138,7 +147,9 @@ export default function LandingPage() {
 
       <section id="resources" className="scroll-mt-16 bg-secondary/30 py-12 md:py-20 px-5">
         <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl font-bold mb-8">Learning resources</h2>
+          <h2 className="text-3xl font-bold mb-8">
+            <T v={"Learning resources"} />
+          </h2>
           <div className="grid gap-5 md:grid-cols-3">
             <Link className="panel hover:border-primary" href="/roadmap">
               <h3 className="text-xl font-bold">Study by skill</h3>
