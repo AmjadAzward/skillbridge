@@ -22,7 +22,7 @@ SkillBridge is a career planning prototype. Explore a sample developer’s progr
 2. Explore the [learning roadmap](https://skillbridge-amjad.vercel.app/roadmap) and [project market](https://skillbridge-amjad.vercel.app/projects).
 3. View the [sample portfolio](https://skillbridge-amjad.vercel.app/portfolio).
 
-Use **Collapse menu** to keep just the icons visible. On small screens, **Expand menu** shows their labels. Use **Find a page** to search by name.
+Use the top navigation to switch pages. On smaller screens, tap **Open menu**. Choose **Find a page** to search by name.
 
 [Market Trends](https://skillbridge-amjad.vercel.app/trends) and [Mentors](https://skillbridge-amjad.vercel.app/mentors) use fictional examples. The demo requires no account. Your roadmap progress, portfolio edits and [theme](https://skillbridge-amjad.vercel.app/settings) stay in this browser.
 

@@ -1,69 +1,190 @@
 "use client";
 
 import Link from "next/link";
-import { Moon, Sun, Search } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { BrainCircuit, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useHasMounted } from "@/lib/hooks";
 import { menuItems } from "./menu";
 
+const sections = [
+  ["#features", "Features"],
+  ["#how-it-works", "How it works"],
+  ["#testimonials", "Success Stories"],
+];
+
+export function PageContent({ children }: { children: React.ReactNode }) {
+  const home = usePathname() === "/";
+  return (
+    <main
+      className={
+        home ? "flex-1" : "mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 xl:p-8 [overflow-wrap:anywhere]"
+      }
+    >
+      {children}
+    </main>
+  );
+}
+
 export function Navbar() {
+  const pathname = usePathname();
+  return <Navigation key={pathname} pathname={pathname} />;
+}
+
+function Navigation({ pathname }: { pathname: string }) {
+  const home = pathname === "/";
   const { resolvedTheme, setTheme } = useTheme();
   const dark = useHasMounted() && resolvedTheme === "dark";
+  const [panel, setPanel] = useState<"menu" | "search" | null>(null);
   const [query, setQuery] = useState("");
+  const header = useRef<HTMLElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
   const matches = menuItems.filter((item) => item.label.toLowerCase().includes(query.trim().toLowerCase()));
 
+  function toggle(kind: "menu" | "search", button: HTMLButtonElement) {
+    opener.current = button;
+    setQuery("");
+    setPanel(panel === kind ? null : kind);
+  }
+
+  useEffect(() => {
+    if (!panel) return;
+    function dismiss(event: Event) {
+      if (!header.current?.contains(event.target as Node)) setPanel(null);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setPanel(null);
+        opener.current?.focus();
+      }
+    }
+    const desktop = matchMedia("(min-width: 1024px)");
+    const close = () => setPanel(null);
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [panel]);
+
+  const sectionLinks = sections.map(([href, label]) => (
+    <a
+      key={href}
+      href={href}
+      onClick={() => setPanel(null)}
+      className="rounded-lg px-3 py-3 hover:bg-secondary hover:text-primary"
+    >
+      {label}
+    </a>
+  ));
+  const buttonStyle =
+    "flex size-10 cursor-pointer items-center justify-center rounded-full hover:bg-secondary";
+  const linkStyle =
+    "flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-secondary aria-[current=page]:bg-primary/10 aria-[current=page]:text-primary";
+
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-background px-3 sm:gap-5 sm:px-8 print:hidden">
-      <div
-        className="relative mr-auto min-w-0 max-w-sm flex-1"
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setQuery("");
-        }}
-      >
-        <Search className="absolute left-3 top-3 size-4 text-muted-foreground" />
-        <input
-          type="search"
-          aria-label="Find a page"
-          placeholder="Find a page"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") setQuery("");
-          }}
-          className="h-10 w-full rounded-full border bg-secondary/50 pl-9 pr-2 text-sm"
-        />
-        {query.trim() && (
-          <div className="absolute mt-2 w-full rounded-xl border bg-background p-2 text-sm shadow-lg">
-            {matches.length
-              ? matches.map((item) => (
-                  <Link
-                    href={item.href}
-                    key={item.href}
-                    onClick={() => setQuery("")}
-                    className="block rounded-lg p-2 hover:bg-secondary"
-                  >
-                    {item.label}
-                  </Link>
-                ))
-              : "No pages found"}
-          </div>
+    <header ref={header} className="sticky top-0 z-50 border-b bg-background print:hidden">
+      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
+        <Link
+          href="/"
+          onClick={() => setPanel(null)}
+          className="flex items-center gap-2 font-bold tracking-tight sm:text-lg"
+        >
+          <BrainCircuit className="size-9 rounded-xl bg-primary p-1.5 text-white" />
+          SkillBridge
+        </Link>
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center text-sm font-medium lg:flex xl:gap-1"
+        >
+          {home
+            ? sectionLinks
+            : menuItems.slice(1).map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={item.href === pathname ? "page" : undefined}
+                  className={linkStyle + " lg:px-2 xl:px-3"}
+                  onClick={() => setPanel(null)}
+                >
+                  {item.shortLabel}
+                </Link>
+              ))}
+        </nav>
+        <div className="flex items-center sm:gap-1">
+          <button
+            className={buttonStyle}
+            aria-label="Find a page"
+            aria-expanded={panel === "search"}
+            onClick={(event) => toggle("search", event.currentTarget)}
+          >
+            <Search size={19} />
+          </button>
+          <button
+            className={buttonStyle}
+            aria-label="Toggle theme"
+            onClick={() => setTheme(dark ? "light" : "dark")}
+          >
+            {dark ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+          {home && (
+            <Link
+              href="/dashboard"
+              className="ml-3 hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white lg:block"
+            >
+              Open Demo
+            </Link>
+          )}
+          <button
+            className={buttonStyle + " lg:hidden"}
+            aria-label={panel === "menu" ? "Close menu" : "Open menu"}
+            aria-expanded={panel === "menu"}
+            aria-controls="mobile-nav"
+            onClick={(event) => toggle("menu", event.currentTarget)}
+          >
+            {panel === "menu" ? <X /> : <Menu />}
+          </button>
+        </div>
+        {panel && (
+          <nav
+            aria-label={panel === "menu" ? "Mobile navigation" : "Page search"}
+            id="mobile-nav"
+            className="absolute inset-x-2 top-full mt-1 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-2xl border bg-background p-3 text-sm font-medium shadow-xl sm:left-auto sm:w-96"
+          >
+            {panel === "search" && (
+              <input
+                type="search"
+                aria-label="Search pages"
+                autoFocus
+                placeholder="Find a page"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                className="mb-2 w-full rounded-xl border bg-secondary/50 p-3 text-base"
+              />
+            )}
+            {home && panel === "menu" && <div className="mb-2 grid border-b pb-2">{sectionLinks}</div>}
+            {matches.map(({ icon: Icon, href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setPanel(null)}
+                aria-current={pathname === href ? "page" : undefined}
+                className={linkStyle}
+              >
+                <Icon size={19} />
+                {label}
+              </Link>
+            ))}
+            {!matches.length && <p className="p-3 text-muted-foreground">No pages found</p>}
+          </nav>
         )}
       </div>
-      <button
-        aria-label="Toggle theme"
-        onClick={() => setTheme(dark ? "light" : "dark")}
-        className="rounded-full p-2 hover:bg-secondary"
-      >
-        {dark ? <Sun size={20} /> : <Moon size={20} />}
-      </button>
-      <Link
-        href="/portfolio"
-        aria-label="Open portfolio"
-        className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white"
-      >
-        AJ
-      </Link>
     </header>
   );
 }
