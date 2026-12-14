@@ -18,11 +18,13 @@ SkillBridge is a career planning prototype. Explore a sample developer’s progr
 
 ## Try the demo
 
-1. Open the [résumé analyzer](https://skillbridge-amjad.vercel.app/analyzer) and click the upload area. The demo shows a sample report without reading or uploading a file.
+1. Open the [résumé analyzer](https://skillbridge-amjad.vercel.app/analyzer) and choose **Run sample analysis**. The demo shows a sample report without reading or uploading a file.
 2. Explore the [learning roadmap](https://skillbridge-amjad.vercel.app/roadmap) and [project market](https://skillbridge-amjad.vercel.app/projects).
 3. View the [sample portfolio](https://skillbridge-amjad.vercel.app/portfolio).
 
-The demo uses preset data. Sign-in, market trends, mentors and settings are unfinished.
+Use **Collapse menu** to keep just the icons visible. On small screens, **Expand menu** shows their labels. Use **Find a page** to search by name.
+
+[Market Trends](https://skillbridge-amjad.vercel.app/trends) and [Mentors](https://skillbridge-amjad.vercel.app/mentors) use fictional examples. The demo requires no account. Your roadmap progress, portfolio edits and [theme](https://skillbridge-amjad.vercel.app/settings) stay in this browser.
 
 ## Run locally
 

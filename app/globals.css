@@ -90,3 +90,16 @@
 .dark .glass {
   @apply bg-black/20 backdrop-blur-md border border-white/10;
 }
+
+@media (max-width: 640px) {
+  main .glass {
+    padding: 1rem;
+    border-radius: 1.25rem;
+  }
+}
+
+@media print {
+  main .glass {
+    break-inside: avoid;
+  }
+}
