@@ -7,6 +7,9 @@ export default function InstallPage() {
       <h1 className="heading">Add SkillBridge to your home screen</h1>
       <p>Open your dashboard in its own window, with quick access to your roadmap, résumé and job tracker.</p>
       <InstallButton />
+      <a className="secondary-action" href="/offline-study">
+        Open offline lessons
+      </a>
       <section className="panel space-y-4">
         <h2 className="text-lg font-bold">iPhone or iPad</h2>
         <p>

@@ -35,11 +35,17 @@ export const privateKeys = [
   "learner",
   "challengeDays",
   "resumeStyle",
+  "studyDays",
+  "letter",
+  "solved",
 ] as const;
 export const styles = ["Classic", "Editorial", "Technical"] as const;
 export const accents = ["#4338ca", "#047857", "#be185d", "#0369a1"];
 export type Learner = { name: string; goal: string; color: string };
 export type PrivateData = {
+  studyDays?: number[];
+  letter?: string;
+  solved?: number[];
   learner?: Learner;
   challengeDays?: string[];
   resumeStyle?: (typeof styles)[number];
@@ -108,6 +114,20 @@ export function validTools(data: PrivateData, skills: readonly string[], roles: 
   )
     return false;
   if (r !== undefined && !styles.includes(r)) return false;
+  if (data.letter !== undefined && (typeof data.letter !== "string" || data.letter.length > 12000))
+    return false;
+  for (const [arr, max] of [
+    [data.studyDays, 6],
+    [data.solved, 5],
+  ] as const) {
+    if (
+      arr !== undefined &&
+      (!Array.isArray(arr) ||
+        new Set(arr).size !== arr.length ||
+        !arr.every((x) => Number.isInteger(x) && x >= 0 && x <= max))
+    )
+      return false;
+  }
   const { applications, resume, attempts, completedOn } = data;
   if (
     resume !== undefined &&

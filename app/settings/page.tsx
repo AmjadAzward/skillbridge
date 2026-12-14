@@ -57,6 +57,7 @@ export default function SettingsPage() {
             )
               return;
             for (const key of [
+              "lessonBookmarks",
               ...privateKeys,
               "skillbridge.plan.v1",
               "skillbridge.steps",

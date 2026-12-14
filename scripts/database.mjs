@@ -13,6 +13,11 @@ const statements = [
  )`,
   "create table if not exists skillbridge.limits (key text primary key, attempts int not null, expires timestamptz not null)",
   "create table if not exists skillbridge.feedback (id uuid primary key default gen_random_uuid(), category text not null, message text not null, created_at timestamptz not null default now())",
+  "alter table skillbridge.sessions add column if not exists privileged boolean not null default false",
+  "alter table skillbridge.members add column if not exists verified_at timestamptz",
+  "alter table skillbridge.feedback add column if not exists resolved boolean not null default false",
+  "create table if not exists skillbridge.email_tokens (digest text primary key,member uuid references skillbridge.members(id) on delete cascade,purpose text not null,expires timestamptz not null,unique(member,purpose))",
+  "create table if not exists skillbridge.used_proofs (digest text primary key,expires timestamptz not null)",
   "revoke all on schema skillbridge from public",
   "revoke all on all tables in schema skillbridge from public",
 ];

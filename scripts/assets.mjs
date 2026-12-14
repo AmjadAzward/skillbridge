@@ -22,3 +22,4 @@ await sharp("app/icon.svg", { density: 1152 })
   .flatten({ background: "#7c3aed" })
   .png()
   .toFile("public/runtime/maskable.png");
+copyFileSync("node_modules/@jitl/quickjs-wasmfile-release-sync/dist/emscripten-module.wasm","public/runtime/practice.wasm");

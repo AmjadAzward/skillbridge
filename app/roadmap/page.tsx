@@ -26,6 +26,12 @@ export default function Roadmap() {
         )}
       </p>
       <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 print:hidden">
+        <Link className="secondary-action" href="/timetable">
+          Weekly timetable
+        </Link>
+        <a className="secondary-action" href="/offline-study">
+          Offline lessons
+        </a>
         <Link href="/dashboard" className="action">
           {t("See progress")}
         </Link>

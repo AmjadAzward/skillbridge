@@ -1,4 +1,5 @@
 "use client";
+import { jobMatch } from "@/lib/study";
 import { Jobs } from "@/components/jobs";
 import { useState } from "react";
 import { detect, skills } from "@/lib/career";
@@ -43,6 +44,17 @@ export default function Compare() {
         <h2 className="text-xl font-bold">
           {posts.length} postings · {counts.length} recognized skills
         </h2>
+        {plan &&
+          posts.map((skills, i) => {
+            const score = jobMatch(skills, [...plan.known, ...plan.done]);
+            return (
+              <p key={i}>
+                Job {i + 1} ·{" "}
+                {score.percent === null ? "No recognized skills" : score.percent + "% skill match"}
+                {score.missing.length > 0 && " · Gaps: " + score.missing.join(", ")}
+              </p>
+            );
+          })}
         {!counts.length && (
           <p className="hint">Try including specific tools or skills such as SQL, Figma or React.</p>
         )}

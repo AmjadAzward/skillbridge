@@ -3,6 +3,22 @@ import learning from "@/lib/learning.json";
 import { useSyncExternalStore } from "react";
 const entries = new Map(
   `
+Cover letter|අයදුම් ලිපිය|விண்ணப்பக் கடிதம்
+Letter|ලිපිය|கடிதம்
+Weekly timetable|සතිපතා කාලසටහන|வார அட்டவணை
+Timetable|කාලසටහන|அட்டவணை
+Coding challenges|කේත අභියෝග|நிரலாக்க சவால்கள்
+Coding|කේතනය|நிரலாக்கம்
+Certificates|සහතික|சான்றிதழ்கள்
+Offline lessons|නොබැඳි පාඩම්|இணையமில்லா பாடங்கள்
+Offline|නොබැඳි|இணையமின்றி
+Monday|සඳුදා|திங்கள்
+Tuesday|අඟහරුවාදා|செவ்வாய்
+Wednesday|බදාදා|புதன்
+Thursday|බ්‍රහස්පතින්දා|வியாழன்
+Friday|සිකුරාදා|வெள்ளி
+Saturday|සෙනසුරාදා|சனி
+Sunday|ඉරිදා|ஞாயிறு
 My account|මගේ ගිණුම|என் கணக்கு
 Sign in or register|පිවිසෙන්න හෝ ලියාපදිංචි වන්න|உள்நுழையவும் அல்லது பதிவு செய்யவும்
 New here? Create account|නව ගිණුමක් සාදන්න|புதிய கணக்கை உருவாக்குங்கள்

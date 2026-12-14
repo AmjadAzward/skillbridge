@@ -16,7 +16,7 @@ export function ToolLinks() {
         </Link>
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {careerTools.slice(0, 4).map(({ icon: Icon, href, label }) => (
+        {careerTools.slice(0, 8).map(({ icon: Icon, href, label }) => (
           <Link
             key={href}
             href={href}

@@ -52,6 +52,17 @@ export default function Login() {
       ) : account ? (
         <>
           <p>{account.email}</p>
+          <p>{account.verified ? "Verified email" : "Email not yet verified"}</p>
+          {account.provider === "email" && !account.verified && (
+            <a className="secondary-action" href="/recover#verify">
+              Verify email
+            </a>
+          )}
+          {account.admin && (
+            <Link className="action" href="/admin">
+              Admin dashboard
+            </Link>
+          )}
           <p className="hint">
             Your plan, résumé, portfolio, applications and quiz results sync automatically. Reload on another
             device to see saved changes. Guest data stays separate.
@@ -111,8 +122,8 @@ export default function Login() {
       ) : (
         <>
           <p className="hint">
-            Sync your plan across devices. Guest work stays separate until you choose to import it. Email is a
-            login ID. Email verification and password recovery are unavailable.
+            Sync your plan across devices. Guest work stays separate until you choose to import it. Password
+            and Google sign-ins keep separate workspaces.
           </p>
           <form
             className="space-y-4"
@@ -166,6 +177,11 @@ export default function Login() {
           >
             <T v={register ? "Already registered? Sign in" : "New here? Create account"} />
           </button>
+          {!register && (
+            <Link className="block font-semibold text-primary" href="/recover">
+              Forgot password?
+            </Link>
+          )}
           {client && (
             <>
               <Script src="https://accounts.google.com/gsi/client" onReady={() => setLoaded(true)} />

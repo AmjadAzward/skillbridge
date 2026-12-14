@@ -24,6 +24,20 @@ export default function Privacy() {
         the account. Sign out on shared devices. Account deletion removes the account, synced work and hosted
         portfolio from the active database. Clear local copies separately.
       </p>
+      <p>
+        Google sign-in uses Google Identity Services. A matching Gmail or Google Workspace account can confirm
+        ownership for password recovery. When email links are enabled, Resend processes the destination and
+        message. SkillBridge stores a hash of each single-use link, which expires after 20 minutes.
+      </p>
+      <p>
+        The designated administrator can view account addresses, sign-in methods, registration dates, session
+        status and feedback, and end sessions. The dashboard omits private workspace content.
+      </p>
+      <p>
+        Offline lessons cache public exercises and hints. Bookmarks stay on this device. Your cover letter,
+        selected days and solved challenge numbers follow your workspace storage choice. Practice code runs in
+        the browser. Save downloaded certificates privately.
+      </p>
       <h2>Documents and sharing</h2>
       <p>
         PDF extraction and résumé checks run in your browser. The optional local coach downloads model files

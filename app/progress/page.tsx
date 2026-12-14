@@ -43,6 +43,9 @@ export default function Progress() {
         Daily challenges · {days.length} completed · {streak(days).current} day streak · Best{" "}
         {streak(days).best}
       </p>
+      <Link className="secondary-action" href="/certificates">
+        View certificates
+      </Link>
       <div className="grid gap-3 sm:grid-cols-3">
         {[
           ["Current plan", plan ? completed.length + " / " + tasks.length + " exercises" : "No plan yet"],

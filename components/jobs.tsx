@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useWorkspaceValue } from "./account";
 import { newApplication, type Application } from "@/lib/tools";
 import { usePlan } from "./plan";
+import { jobMatch } from "@/lib/study";
 import type { Skill } from "@/lib/career";
 type Job = { title: string; company: string; url: string; location: string; date: string; skills: Skill[] };
 export function Jobs() {
@@ -21,8 +22,8 @@ export function Jobs() {
       })
       .catch(() => setFailed(true));
   }, []);
-  const matches = (job: Job) =>
-    job.skills.filter((skill) => plan?.known.includes(skill) || plan?.done.includes(skill));
+  const match = (job: Job) => jobMatch(job.skills, plan ? [...plan.known, ...plan.done] : []);
+  const matches = (job: Job) => match(job).matched;
   const results = (jobs ?? [])
     .filter((j) =>
       [j.title, j.company, j.location, ...j.skills]
@@ -30,7 +31,9 @@ export function Jobs() {
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
     )
-    .sort((a, b) => matches(b).length - matches(a).length);
+    .sort(
+      (a, b) => (match(b).percent ?? -1) - (match(a).percent ?? -1) || matches(b).length - matches(a).length,
+    );
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap justify-between gap-3">
@@ -81,6 +84,24 @@ export function Jobs() {
             {job.company} · {job.location} · {job.date}
           </p>
           <h2 className="text-xl font-bold">{job.title}</h2>
+          {plan && job.skills.length > 0 ? (
+            <div className="rounded-xl bg-primary/5 p-3">
+              <strong className="text-primary">{match(job).percent}% skill match</strong> ·{" "}
+              {matches(job).length}/{job.skills.length} known or practiced
+              <div className="my-2 h-2 rounded-full bg-secondary">
+                <div className="h-2 rounded-full bg-primary" style={{ width: match(job).percent + "%" }} />
+              </div>
+              {match(job).missing.length > 0 && (
+                <p className="hint">Gaps · {match(job).missing.join(", ")}</p>
+              )}
+            </div>
+          ) : !plan ? (
+            <Link className="hint underline" href="/profile">
+              Set up your skills to see a match percentage
+            </Link>
+          ) : (
+            <p className="hint">No recognized skills to compare.</p>
+          )}
           {job.skills.length > 0 && <p className="hint">Detected skills · {job.skills.join(", ")}</p>}
           {matches(job).length > 0 && (
             <p className="text-sm font-medium">Your matches · {matches(job).join(", ")}</p>

@@ -13,6 +13,9 @@ export const profile = {
 export type Snapshot = Partial<Record<keyof typeof profile, string>>;
 export type Workspace = Snapshot & PrivateData & { [planKey]?: Plan | null };
 export type Account = {
+  admin: boolean;
+  provider: string;
+  verified: boolean;
   id: string;
   email: string;
   revision: number;

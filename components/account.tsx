@@ -25,6 +25,7 @@ export async function request(body?: Record<string, unknown>) {
 }
 type Store = {
   account: Account | null;
+  mailReady: boolean;
   enabled: boolean;
   status: string;
   change: (key: string, value: unknown) => void;
@@ -49,6 +50,7 @@ export function guestData() {
 
 export function AccountProvider({ children }: { children: React.ReactNode }) {
   const [account, setAccount] = useState<Account | null>(null);
+  const [mailReady, setMailReady] = useState(false);
   const [phase, setPhase] = useState("loading");
   const [status, setStatus] = useState("");
   const pathname = usePathname();
@@ -58,8 +60,9 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let active = true;
     request()
-      .then(({ account, enabled }) => {
+      .then(({ account, enabled, mailReady }) => {
         if (active) {
+          setMailReady(!!mailReady);
           latest.current = account;
           setAccount(account);
           setPhase(enabled ? "ready" : "offline");
@@ -127,6 +130,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   const store = {
     account,
     status,
+    mailReady,
     enabled: phase === "ready",
     replace,
     change: (key: string, value: unknown) => replace({ ...latest.current?.workspace, [key]: value }),
