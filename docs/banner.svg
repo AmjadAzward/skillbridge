@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 220" width="1080" height="220">
+<defs><linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#21114c"/><stop offset=".63" stop-color="#6528cf"/><stop offset="1" stop-color="#1861bf"/></linearGradient></defs>
+<rect width="1080" height="220" rx="22" fill="url(#bg)"/>
+<g font-family="Verdana, sans-serif" fill="white"><text x="56" y="105" font-weight="bold" font-size="68">SkillBridge</text><text x="60" y="154" font-size="24">Explore skill gaps and plan your next project.</text></g>
+<path d="M660 220V176L762 106 853 136 965 52 1080 78V220" fill="#fff" opacity=".1"/>
+<path d="M660 176L762 106 853 136 965 52 1080 78" stroke="#79f5e2" stroke-width="6" fill="none"/>
+<g fill="white" stroke="#288eaf" stroke-width="5"><circle cx="762" cy="106" r="11"/><circle cx="853" cy="136" r="11"/><circle cx="965" cy="52" r="11"/></g>
+</svg>
