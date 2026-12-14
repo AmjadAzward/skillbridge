@@ -1,10 +1,20 @@
 "use client";
-import { T } from "@/components/language";
+import { T, useLanguage } from "@/components/language";
 import { useState } from "react";
 import Link from "next/link";
 import { useWorkspaceValue } from "@/components/account";
-import { newApplication, day, stages, webLink, type Application, type Stage } from "@/lib/tools";
+import {
+  applicationDates,
+  calendar,
+  newApplication,
+  day,
+  stages,
+  webLink,
+  type Application,
+  type Stage,
+} from "@/lib/tools";
 export default function Applications() {
+  const { t } = useLanguage();
   const [items, save] = useWorkspaceValue<Application[]>("applications", []);
   const [draft, setDraft] = useState<Application | null>(null);
   const [filter, setFilter] = useState("");
@@ -50,6 +60,36 @@ export default function Applications() {
         {items.length} of 100 records · {items.filter(due).length} records due. Dashboard reminders include
         overdue items and the next seven days.
       </p>
+      {applicationDates(items).some((r) => r.date >= day()) && (
+        <section className="panel space-y-3">
+          <h2 className="font-bold">{t("Calendar reminders")}</h2>
+          <p className="hint">
+            {t(
+              "Import the file into your calendar and enable alerts. Changes here do not update imported events.",
+            )}
+          </p>
+          <p className="hint">
+            {t(
+              "Includes company and job titles. Alerts are set for 9 am local time on the day before and the day of each upcoming deadline or follow-up.",
+            )}
+          </p>
+          <button
+            className="secondary-action"
+            onClick={() => {
+              const url = URL.createObjectURL(
+                new Blob([calendar(items, new Date(), t)], { type: "text/calendar;charset=utf-8" }),
+              );
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = "skillbridge-reminders.ics";
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 30000);
+            }}
+          >
+            {t("Download calendar")}
+          </button>
+        </section>
+      )}
       {draft && (
         <form
           className="panel grid gap-4 sm:grid-cols-2"

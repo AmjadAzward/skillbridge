@@ -31,6 +31,10 @@ export default function Privacy() {
         snapshot of portfolio fields, including contact details you enter. Anyone with the link can read and
         copy it. Unpublishing disables the link but cannot recall copies.
       </p>
+      <p>
+        Calendar downloads include company names, job titles and reminder dates. Importing one shares those
+        details with your chosen calendar provider. Remove imported events separately.
+      </p>
       <h2>Hosting and feedback</h2>
       <p>
         Vercel serves the site and processes request information such as IP addresses. Hashed identifiers help

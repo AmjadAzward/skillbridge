@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/components/language";
+import { T, useLanguage } from "@/components/language";
 import { usePlan } from "@/components/plan";
 import { useState } from "react";
 
@@ -114,6 +114,7 @@ const projects = [
 ];
 
 export default function ProjectsPage() {
+  const { t } = useLanguage();
   const [plan] = usePlan();
   const match = (project: (typeof projects)[number]) =>
     plan?.targets.filter((skill) => project.tags.includes(skill)).length ?? 0;
@@ -123,7 +124,14 @@ export default function ProjectsPage() {
     .filter(
       (project) =>
         (!difficulty || project.difficulty === difficulty) &&
-        [project.title, project.category, project.description, ...project.tags]
+        [
+          t(project.title),
+          t(project.description),
+          project.title,
+          project.category,
+          project.description,
+          ...project.tags,
+        ]
           .join(" ")
           .toLowerCase()
           .includes(query.trim().toLowerCase()),
@@ -137,9 +145,11 @@ export default function ProjectsPage() {
             <T v={"Practice projects"} />
           </h1>
           <p className="text-muted-foreground">
-            {plan
-              ? "Projects matching more of your target skills appear first."
-              : "Choose a brief and build a project for your portfolio."}
+            {t(
+              plan
+                ? "Projects matching more of your target skills appear first."
+                : "Choose a brief and build a project for your portfolio.",
+            )}
           </p>
         </div>
         <div className="grid gap-2 sm:flex sm:items-center sm:gap-3">
@@ -150,7 +160,7 @@ export default function ProjectsPage() {
               aria-label="Search projects"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search projects..."
+              placeholder={t("Search projects...")}
               className="bg-secondary/50 border border-border/50 rounded-xl pl-10 pr-4 min-h-11 py-2 text-base sm:text-sm outline-none w-full sm:w-56 focus:border-primary/50 transition-all"
             />
           </div>
@@ -160,15 +170,17 @@ export default function ProjectsPage() {
             onChange={(event) => setDifficulty(event.target.value)}
             className="min-h-11 rounded-xl border bg-background p-2 text-base sm:text-sm"
           >
-            <option value="">All levels</option>
+            <option value="">{t("All levels")}</option>
             {Array.from(new Set(projects.map((p) => p.difficulty))).map((level) => (
-              <option key={level}>{level}</option>
+              <option value={level} key={level}>
+                {t(level)}
+              </option>
             ))}
           </select>
         </div>
       </div>
 
-      {!results.length && <p role="status">No matching projects. Try another skill or difficulty.</p>}
+      {!results.length && <p role="status">{t("No matching projects. Try another skill or difficulty.")}</p>}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {results.map((project) => (
           <div
@@ -190,14 +202,14 @@ export default function ProjectsPage() {
                 {project.category === "Mobile" && <Smartphone className="w-6 h-6 text-green-500" />}
               </div>
               <span className="text-[10px] font-bold uppercase tracking-widest bg-secondary px-3 py-1.5 rounded-full border">
-                {project.difficulty}
+                {t(project.difficulty)}
               </span>
             </div>
 
             <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
-              {project.title}
+              {t(project.title)}
             </h3>
-            <p className="text-sm text-muted-foreground mb-6 leading-relaxed">{project.description}</p>
+            <p className="text-sm text-muted-foreground mb-6 leading-relaxed">{t(project.description)}</p>
 
             <div className="flex flex-wrap gap-2 mb-8">
               {project.tags.map((tag) => (
@@ -213,17 +225,19 @@ export default function ProjectsPage() {
             <div className="flex items-center justify-between flex-wrap gap-2 border-t pt-6">
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                  {match(project) ? match(project) + " target skills" : project.category}
+                  {match(project) ? match(project) + " " + t("target skills") : project.category}
                 </div>
-                <div className="text-xs font-medium text-muted-foreground">{project.duration}</div>
+                <div className="text-xs font-medium text-muted-foreground">{t(project.duration)}</div>
               </div>
               <details className="w-full">
                 <summary className="flex cursor-pointer items-center justify-between text-sm font-bold text-primary">
-                  Project brief <ChevronDown size={16} />
+                  {t("Project brief")} <ChevronDown size={16} />
                 </summary>
                 <p className="mt-3 text-sm">
-                  Build a working prototype using {project.tags.join(", ")}. Include setup instructions, a
-                  demo of the main workflow and one test case.
+                  {t(
+                    "Build a working prototype. Include setup instructions, a demo of the main workflow and one test case.",
+                  )}{" "}
+                  {project.tags.join(", ")}
                 </p>
               </details>
             </div>

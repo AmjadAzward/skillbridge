@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/components/language";
+import { T, useLanguage } from "@/components/language";
 import { Daily } from "@/components/daily";
 import Link from "next/link";
 import { ToolLinks } from "@/components/tool-links";
@@ -7,6 +7,7 @@ import { Start, usePlan } from "@/components/plan";
 import { schedule } from "@/lib/career";
 import { ArrowRight, CalendarDays, Clock, CheckCircle } from "lucide-react";
 export default function Dashboard() {
+  const { t } = useLanguage();
   const [plan] = usePlan();
   if (!plan)
     return (
@@ -42,47 +43,49 @@ export default function Dashboard() {
             title: "Exercises completed",
             value: tasks.length - pending.length + " / " + tasks.length,
           },
-          { icon: Clock, title: "Practice remaining", value: remaining + " hours" },
+          { icon: Clock, title: "Practice remaining", value: remaining + " " + t("hours") },
           {
             icon: CalendarDays,
-            title: "At " + plan.hours + " hours per week",
-            value: remaining ? "~" + Math.ceil(remaining / plan.hours) + " weeks" : "Ready for a project",
+            title: plan.hours + " " + t("hours per week"),
+            value: remaining
+              ? "~" + Math.ceil(remaining / plan.hours) + " " + t("weeks")
+              : "Ready for a project",
           },
         ].map(({ icon: Icon, title, value }) => (
           <div
             className="panel group max-sm:p-3 max-sm:last:col-span-2 max-sm:last:flex max-sm:last:flex-wrap max-sm:last:items-center max-sm:last:gap-2"
-            key={title}
+            key={t(title)}
           >
             <Icon className="mb-2 size-5 text-primary sm:mb-4 sm:size-6 max-sm:group-last:mb-0" />
-            <p className="hint max-sm:text-xs max-sm:min-h-10 max-sm:group-last:min-h-0">{title}</p>
+            <p className="hint max-sm:text-xs max-sm:min-h-10 max-sm:group-last:min-h-0">{t(title)}</p>
             <p className="mt-1 text-xl font-bold sm:text-2xl max-sm:ml-auto max-sm:group-last:mt-0">
-              {value}
+              {t(value)}
             </p>
           </div>
         ))}
       </section>
       <section className="rounded-3xl bg-gradient-to-br from-violet-800 to-indigo-700 p-5 text-white sm:p-9">
         <p className="text-sm font-medium text-violet-100">
-          {next ? "Next exercise · " + next.hours + " hours" : "Project practice"}
+          {next ? t("Next exercise ·") + " " + next.hours + " " + t("hours") : t("Project practice")}
         </p>
-        <h2 className="mt-3 text-3xl font-bold">{next?.skill ?? "Put your skills to work"}</h2>
+        <h2 className="mt-3 text-3xl font-bold">{next?.skill ?? t("Put your skills to work")}</h2>
         <p className="my-5 max-w-2xl leading-relaxed">
-          {next?.task ?? "Choose a project, build a working version and add the result to your portfolio."}
+          {t(next?.task ?? "Choose a project, build a working version and add the result to your portfolio.")}
         </p>
         <Link
           className="inline-flex items-center gap-3 rounded-xl bg-white px-5 py-3 font-bold text-violet-800"
           href={next ? "/roadmap#task-" + tasks.indexOf(next) : "/projects"}
         >
-          {next ? "Open exercise" : "Choose a project"}
+          {t(next ? "Open exercise" : "Choose a project")}
           <ArrowRight size={18} />
         </Link>
       </section>
       <ToolLinks />
       <div className="grid gap-5 md:grid-cols-2">
         <section className="panel space-y-4">
-          <h2 className="text-xl font-bold">Skill coverage</h2>
+          <h2 className="text-xl font-bold">{t("Skill coverage")}</h2>
           <p>
-            {covered.length} of {plan.targets.length} known or practiced
+            {covered.length} {t("of")} {plan.targets.length} {t("known or practiced")}
           </p>
           <div className="h-3 overflow-hidden rounded-full bg-secondary">
             <div
@@ -91,30 +94,31 @@ export default function Dashboard() {
             />
           </div>
           <p className="hint">
-            Based on your selections and completed exercises. This does not measure job readiness.
+            {t("Based on your selections and completed exercises. This does not measure job readiness.")}
           </p>
           <Link href="/roadmap" className="inline-block font-semibold text-primary">
-            View full roadmap →
+            {t("View full roadmap →")}
           </Link>
         </section>
         <section className="panel space-y-4">
-          <h2 className="text-xl font-bold">Build your portfolio</h2>
+          <h2 className="text-xl font-bold">{t("Build your portfolio")}</h2>
           <p className="hint">
-            Save a short explanation of what you built and how you tested it in each exercise. Import those
-            notes into a printable portfolio.
+            {t(
+              "Save a short explanation of what you built and how you tested it in each exercise. Import those notes into a printable portfolio.",
+            )}
           </p>
           <div className="flex flex-wrap gap-3">
             <Link className="secondary-action" href="/portfolio">
-              My portfolio
+              {t("My portfolio")}
             </Link>
             <Link className="secondary-action" href="/projects">
-              Find projects
+              {t("Find projects")}
             </Link>
           </div>
         </section>
       </div>
       <p className="hint">
-        Print your roadmap to keep a copy or share a finished portfolio from My portfolio.
+        {t("Print your roadmap to keep a copy or share a finished portfolio from My portfolio.")}
       </p>
     </div>
   );

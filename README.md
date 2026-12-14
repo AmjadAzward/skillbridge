@@ -16,7 +16,7 @@ SkillBridge turns a target role, a list of skills and a weekly time budget into 
 
 [![Example dashboard showing completed exercises, remaining practice time and the next task](docs/dashboard.png)](https://skillbridge-amjad.vercel.app/dashboard)
 
-[Guided setup](https://skillbridge-amjad.vercel.app/profile) saves a private display name, avatar colour, goal, role, skills and weekly hours. The dashboard offers daily challenges and tracks consecutive days. Switch common controls between English, Sinhala and Tamil on the home page or in Settings. Some content remains in English.
+[Guided setup](https://skillbridge-amjad.vercel.app/profile) saves a private display name, avatar colour, goal, role, skills and weekly hours. The dashboard offers daily challenges and tracks consecutive days. Switch common controls between English, Sinhala and Tamil on the home page or in Settings. Sinhala and Tamil practice exercises, hints, projects, interview prompts and quizzes use bundled machine translations. Code and technical names retain their original spelling. Third-party resources and generated coaching may be in English.
 
 ## Build a plan
 
@@ -30,8 +30,8 @@ SkillBridge turns a target role, a list of skills and a weekly time budget into 
 
 | Tool | What you can do |
 | --- | --- |
-| [Résumé builder](https://skillbridge-amjad.vercel.app/resume) | Choose Classic, Editorial or Technical. Check headings and job keywords, then export a PDF. The ATS checklist cannot predict hiring outcomes. |
-| [Application tracker](https://skillbridge-amjad.vercel.app/applications) | Save jobs from the feed or add your own. Track up to 100 jobs, add notes and filter follow-ups due today or earlier. The dashboard shows overdue and upcoming reminders for seven days. Application deadlines apply to saved jobs. No emails are sent. |
+| [Résumé builder](https://skillbridge-amjad.vercel.app/resume) | Choose Classic, Editorial or Technical. Check headings and job keywords, then export a PDF. Review the percentage of recognized job skills matched and example lines containing English action verbs. This checklist cannot predict hiring outcomes. |
+| [Application tracker](https://skillbridge-amjad.vercel.app/applications) | Save jobs from the feed or add your own. Track up to 100 jobs, add notes and filter follow-ups due today or earlier. The dashboard shows overdue and upcoming reminders for seven days. Application deadlines apply to saved jobs. Download the calendar file and import it into a private calendar for alerts outside the app. It includes job titles and companies. Check that your calendar honors imported alerts. Replacing or deleting a job does not update an imported copy. |
 | [Skill quizzes](https://skillbridge-amjad.vercel.app/quiz) | Try five questions per role, check explanations and revisit missed topics. |
 | [Progress](https://skillbridge-amjad.vercel.app/progress) | Review six weeks of dated exercise completions, your last 100 completed quizzes and current application stages. |
 | [Install app](https://skillbridge-amjad.vercel.app/install) | Add the planner to your home screen. Opening the workspace requires an internet connection. Offline navigation shows a reconnect page. |
@@ -64,5 +64,5 @@ Read the [privacy notice](https://skillbridge-amjad.vercel.app/privacy). [Feedba
 Use the default Next.js settings. The build copies the browser workers and WebAssembly runtime into `public/runtime/`.
 
 - For accounts, set the server-only `DATABASE_URL` to a Neon Postgres connection string. Run `node --env-file=.env.local scripts/database.mjs` with that URL in the ignored file to initialize the private schema. Use separate databases for development and production.
-- For optional Google login, create a Google Identity Services web client and authorize the exact site origin. Set `NEXT_PUBLIC_GOOGLE_CLIENT_ID` and rebuild. Google and email credentials create separate identities. Never put a client secret in a public variable.
+- For optional Google login, create a Google Identity Services web client and authorize the JavaScript origin `https://skillbridge-amjad.vercel.app` in [Google Cloud](https://console.cloud.google.com/auth/clients). Set `NEXT_PUBLIC_GOOGLE_CLIENT_ID` and rebuild. Google and email credentials create separate identities. Never put a client secret in a public variable.
 - Deploy to Vercel over HTTPS. The connected production project deploys pushes to `main`. Local database testing uses HTTP on localhost.

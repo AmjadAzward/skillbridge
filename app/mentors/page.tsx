@@ -1,18 +1,19 @@
 "use client";
-import { T } from "@/components/language";
+import { T, useLanguage } from "@/components/language";
 import { Coach } from "@/components/coach";
 import { useState } from "react";
 import { usePlan } from "@/components/plan";
 import { catalog } from "@/lib/career";
 import Link from "next/link";
 export default function Practice() {
+  const { t } = useLanguage();
   const [plan] = usePlan();
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState("");
   const [followUp, setFollowUp] = useState("");
   const [review, setReview] = useState(false);
   const questions = (plan?.targets ?? []).map((skill) => [
-    "Explain a decision you made using " + skill + ". What alternatives did you consider?",
+    skill + " · " + t("Explain a decision you made using this skill. What alternatives did you consider?"),
     catalog[skill][1],
   ]);
   questions.push(
@@ -30,32 +31,32 @@ export default function Practice() {
     ],
   );
   const [baseQuestion, hint] = questions[index];
-  const question = followUp || baseQuestion;
+  const question = followUp || t(baseQuestion);
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <h1 className="heading">
         <T v={"Interview practice"} />
       </h1>
       <p className="hint">
-        {plan?.role ?? "General practice"} · Answer in your own words. Drafts are discarded when you change
-        questions or leave this page.
+        {plan?.role ?? t("General practice")}{" "}
+        {t("· Answer in your own words. Drafts are discarded when you change questions or leave this page.")}
       </p>
       <section className="panel space-y-5">
         <p className="eyebrow">
-          Question {index + 1} of {questions.length}
+          {t("Question")} {index + 1} {t("of")} {questions.length}
         </p>
         <h2 className="text-2xl font-bold">{question}</h2>
         <textarea
           className="field"
           rows={6}
           aria-label="Your answer"
-          placeholder="What was the situation? What did you do? What changed?"
+          placeholder={t("What was the situation? What did you do? What changed?")}
           value={answer}
           onChange={(e) => setAnswer(e.target.value)}
         />
         <div className="grid gap-2 sm:flex sm:flex-wrap sm:gap-3">
           <button className="action" onClick={() => setReview(!review)}>
-            {review ? "Hide checklist" : "Review my answer"}
+            {t(review ? "Hide checklist" : "Review my answer")}
           </button>
           <button
             className="secondary-action"
@@ -66,7 +67,7 @@ export default function Practice() {
               setIndex((index + 1) % questions.length);
             }}
           >
-            Next question →
+            {t("Next question →")}
           </button>
         </div>
         <Coach
@@ -84,7 +85,7 @@ export default function Practice() {
         {review && (
           <div className="space-y-3 rounded-xl bg-secondary p-4">
             <h3 className="font-bold">
-              Self-review · {answer.trim().split(/\s+/).filter(Boolean).length} words
+              {t("Self-review ·")} {answer.trim().split(/\s+/).filter(Boolean).length} {t("words")}
             </h3>
             {[
               "I described a specific situation.",
@@ -93,15 +94,17 @@ export default function Practice() {
             ].map((item) => (
               <label key={item} className="flex min-h-11 items-center gap-3">
                 <input type="checkbox" />
-                {item}
+                {t(item)}
               </label>
             ))}
-            <p className="hint">Practice idea — {hint}</p>
+            <p className="hint">
+              {t("Practice idea —")} {t(hint)}
+            </p>
           </div>
         )}
       </section>
       <Link className="secondary-action" href="/portfolio">
-        Review my portfolio
+        {t("Review my portfolio")}
       </Link>
     </div>
   );

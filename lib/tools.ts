@@ -188,13 +188,70 @@ export function streak(dates: string[], today = day()) {
   }
   return { current: Date.parse(today) / 86400000 - last <= 1 ? run : 0, best };
 }
-export function reminders(items: Application[], today = day()) {
-  const until = new Date(Date.parse(today) + 7 * 86400000).toISOString().slice(0, 10);
+export function applicationDates(items: Application[]) {
   return items
     .flatMap((a) => [
       { date: a.stage === "Saved" ? a.deadline || "" : "", task: "Apply by", a },
       { date: ["Rejected", "Withdrawn"].includes(a.stage) ? "" : a.followUp, task: "Follow up", a },
     ])
-    .filter((r) => r.date && r.date <= until)
+    .filter((r) => isDay(r.date))
     .sort((a, b) => a.date.localeCompare(b.date));
+}
+export function reminders(items: Application[], today = day()) {
+  const until = new Date(Date.parse(today) + 7 * 86400000).toISOString().slice(0, 10);
+  return applicationDates(items).filter((r) => r.date <= until);
+}
+function calendarText(s: string) {
+  return s.replace(/[\r\n\u0000-\u001f]+/g, " ").replace(/[\\;,]/g, "\\$&");
+}
+function fold(line: string) {
+  const encoder = new TextEncoder();
+  let bytes = 0,
+    result = "";
+  for (const char of line) {
+    const length = encoder.encode(char).length;
+    if (bytes + length > 75) {
+      result += "\r\n ";
+      bytes = 1;
+    }
+    result += char;
+    bytes += length;
+  }
+  return result;
+}
+export function calendar(items: Application[], now = new Date(), translate = (s: string) => s) {
+  const stamp = now.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//SkillBridge//Applications//EN",
+    "CALSCALE:GREGORIAN",
+  ];
+  for (const { date, task, a } of applicationDates(items)) {
+    if (date < day(now)) continue;
+    const title = calendarText(translate(task) + " · " + a.company + " · " + a.title);
+    lines.push(
+      "BEGIN:VEVENT",
+      "UID:" +
+        calendarText(a.id) +
+        "-" +
+        (task === "Apply by" ? "deadline" : "followup") +
+        "@skillbridge-amjad.vercel.app",
+      "DTSTAMP:" + stamp,
+      "DTSTART:" + date.replaceAll("-", "") + "T090000",
+      "DURATION:PT15M",
+      "SUMMARY:" + title,
+      "CLASS:PRIVATE",
+    );
+    for (const trigger of ["-P1D", "PT0S"])
+      lines.push(
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        "TRIGGER:" + trigger,
+        "DESCRIPTION:" + title,
+        "END:VALARM",
+      );
+    lines.push("END:VEVENT");
+  }
+  return [...lines, "END:VCALENDAR", ""].map(fold).join("\r\n");
 }

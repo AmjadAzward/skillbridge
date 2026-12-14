@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/components/language";
+import { T, useLanguage } from "@/components/language";
 import { useState } from "react";
 import Link from "next/link";
 import { useWorkspaceValue } from "@/components/account";
@@ -9,6 +9,7 @@ import { day, type Attempt } from "@/lib/tools";
 import { questions } from "@/lib/questions";
 import { guides } from "@/lib/resources";
 export default function Quiz() {
+  const { t } = useLanguage();
   const [plan] = usePlan();
   const [role, setRole] = useState<Role>(plan?.role ?? roles[0]);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -40,11 +41,12 @@ export default function Quiz() {
         <T v={"Skill quizzes"} />
       </h1>
       <p className="hint">
-        Five practice questions per role. Select an answer to see the explanation. Only finished attempts
-        count toward your progress.
+        {t(
+          "Five practice questions per role. Select an answer to see the explanation. Only finished attempts count toward your progress.",
+        )}
       </p>
       <label className="block font-semibold">
-        Quiz role
+        {t("Quiz role")}
         <select
           className="field"
           value={role}
@@ -61,7 +63,7 @@ export default function Quiz() {
       {index < quiz.length ? (
         <section className="panel space-y-5" key={role + index}>
           <p className="eyebrow">
-            Question {index + 1} of {quiz.length} · {quiz[index][0]}
+            {t("Question")} {index + 1} {t("of")} {quiz.length} · {quiz[index][0]}
           </p>
           <div className="flex gap-2">
             {quiz.map((q, i) => (
@@ -80,7 +82,7 @@ export default function Quiz() {
               />
             ))}
           </div>
-          <h2 className="text-xl font-bold">{quiz[index][1]}</h2>
+          <h2 className="text-xl font-bold">{t(quiz[index][1])}</h2>
           <div className="grid gap-3">
             {quiz[index][2].map((option, i) => (
               <button
@@ -96,7 +98,7 @@ export default function Quiz() {
                       : "")
                 }
               >
-                {option}
+                {t(option)}
               </button>
             ))}
           </div>
@@ -104,55 +106,55 @@ export default function Quiz() {
             <div role="status" className="space-y-3">
               <strong>
                 {selected === quiz[index][3]
-                  ? "Correct"
-                  : "Correct answer — " + quiz[index][2][quiz[index][3]]}
+                  ? t("Correct")
+                  : t("Correct answer") + " — " + t(quiz[index][2][quiz[index][3]])}
               </strong>
-              <p>{quiz[index][4]}</p>
+              <p>{t(quiz[index][4])}</p>
               <button className="action" onClick={advance}>
-                {index === quiz.length - 1 ? "Finish quiz" : "Next question"}
+                {t(index === quiz.length - 1 ? "Finish quiz" : "Next question")}
               </button>
             </div>
           )}
         </section>
       ) : (
         <section className="panel space-y-4">
-          <p className="eyebrow">Quiz complete</p>
+          <p className="eyebrow">{t("Quiz complete")}</p>
           <h2 className="text-3xl font-bold">
-            {quiz.length - missed.length} / {quiz.length} correct
+            {quiz.length - missed.length} / {quiz.length} {t("correct")}
           </h2>
           {missed.length ? (
             <>
-              <p>Review these topics before your next attempt.</p>
+              <p>{t("Review these topics before your next attempt.")}</p>
               {missed.map(([skill, q, options, right], i) => (
                 <div key={i} className="border-t pt-4">
-                  <p className="font-medium">{q}</p>
-                  <p className="my-2">{options[right]}</p>
+                  <p className="font-medium">{t(q)}</p>
+                  <p className="my-2">{t(options[right])}</p>
                   <a
                     className="font-semibold text-primary"
                     href={guides[skill][1]}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {guides[skill][0]} ↗
+                    {t(guides[skill][0])} ↗
                   </a>
                 </div>
               ))}
             </>
           ) : (
-            <p>Try a practice project to apply these skills.</p>
+            <p>{t("Try a practice project to apply these skills.")}</p>
           )}
           <div className="flex flex-wrap gap-3">
             <button className="secondary-action" onClick={reset}>
-              Retake quiz
+              {t("Retake quiz")}
             </button>
             <Link className="action" href="/projects">
-              Find projects
+              {t("Find projects")}
             </Link>
           </div>
         </section>
       )}
       <Link className="inline-block font-semibold text-primary" href="/progress">
-        View progress and quiz history →
+        {t("View progress and quiz history →")}
       </Link>
     </div>
   );

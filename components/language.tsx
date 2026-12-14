@@ -1,4 +1,5 @@
 "use client";
+import learning from "@/lib/learning.json";
 import { useSyncExternalStore } from "react";
 const entries = new Map(
   `
@@ -119,6 +120,7 @@ Delete guest data|අමුත්තාගේ දත්ත මකන්න|வ�
       return [key, values];
     }),
 );
+for (const [key, pair] of Object.entries(learning)) if (!entries.has(key)) entries.set(key, pair);
 function read() {
   try {
     return localStorage.getItem("language") || "en";
@@ -132,7 +134,7 @@ function subscribe(fn: () => void) {
 }
 export function useLanguage() {
   const lang = useSyncExternalStore(subscribe, read, () => "en");
-  const t = (key: string) => entries.get(key)?.[lang === "si" ? 0 : lang === "ta" ? 1 : 2] ?? key;
+  const t = (key: string) => entries.get(key.trim())?.[lang === "si" ? 0 : lang === "ta" ? 1 : 2] ?? key;
   return { lang, t };
 }
 export function T({ v }: { v: string }) {
