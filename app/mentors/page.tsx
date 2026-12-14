@@ -1,63 +1,89 @@
 "use client";
-
 import { useState } from "react";
-
-const mentors = [
-  [
-    "Maya Silva",
-    "Frontend",
-    "React and accessible interfaces",
-    "Bring a component and walk through how someone uses it with a keyboard.",
-  ],
-  [
-    "Ravi Fernando",
-    "Backend",
-    "Node.js and databases",
-    "Sketch how an order moves through your API. Identify what happens when a request is repeated.",
-  ],
-  [
-    "Nina Lee",
-    "Design",
-    "Product design and portfolios",
-    "Choose a project and show how user feedback changed one design decision.",
-  ],
-];
-
-export default function MentorsPage() {
-  const [topic, setTopic] = useState("All");
+import { usePlan } from "@/components/plan";
+import { catalog } from "@/lib/career";
+import Link from "next/link";
+export default function Practice() {
+  const [plan] = usePlan();
+  const [index, setIndex] = useState(0);
+  const [answer, setAnswer] = useState("");
+  const [review, setReview] = useState(false);
+  const questions = (plan?.targets ?? []).map((skill) => [
+    "Explain a decision you made using " + skill + ". What alternatives did you consider?",
+    catalog[skill][1],
+  ]);
+  questions.push(
+    [
+      "Describe a problem you solved when the first approach failed.",
+      "Explain what failed, how you tested your assumptions and what changed.",
+    ],
+    [
+      "How would you explain your latest project to a nontechnical teammate?",
+      "Name the intended user, their problem and one observable improvement.",
+    ],
+    [
+      "Tell me about a time you changed your mind after receiving feedback.",
+      "Describe the feedback, the change you made and what you learned.",
+    ],
+  );
+  const [question, hint] = questions[index];
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Mentors</h1>
-      <p className="text-muted-foreground">
-        Explore sample mentor profiles and practice prompts. Live sessions are unavailable in this demo.
+    <div className="mx-auto max-w-3xl space-y-6">
+      <h1 className="heading">Interview practice</h1>
+      <p className="hint">
+        {plan?.role ?? "General practice"} · Answer in your own words. Drafts are discarded when you change
+        questions or leave this page.
       </p>
-      <div className="flex flex-wrap gap-2">
-        {["All", ...mentors.map((m) => m[1])].map((area) => (
-          <button
-            key={area}
-            aria-pressed={topic === area}
-            onClick={() => setTopic(area)}
-            className="rounded-full border px-4 py-2 text-sm aria-pressed:bg-primary aria-pressed:text-white"
-          >
-            {area}
+      <section className="panel space-y-5">
+        <p className="eyebrow">
+          Question {index + 1} of {questions.length}
+        </p>
+        <h2 className="text-2xl font-bold">{question}</h2>
+        <textarea
+          className="field"
+          rows={6}
+          aria-label="Your answer"
+          placeholder="What was the situation? What did you do? What changed?"
+          value={answer}
+          onChange={(e) => setAnswer(e.target.value)}
+        />
+        <div className="flex flex-wrap gap-3">
+          <button className="action" onClick={() => setReview(!review)}>
+            {review ? "Hide checklist" : "Review my answer"}
           </button>
-        ))}
-      </div>
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {mentors
-          .filter((m) => topic === "All" || m[1] === topic)
-          .map(([name, area, skills, prompt]) => (
-            <article key={name} className="rounded-3xl border p-6">
-              <span className="font-semibold text-primary">{area}</span>
-              <h2 className="mt-4 text-xl font-bold">{name}</h2>
-              <p className="my-3 text-muted-foreground">{skills}</p>
-              <details className="border-t pt-4">
-                <summary className="cursor-pointer font-medium">Practice prompt</summary>
-                <p className="mt-3">{prompt}</p>
-              </details>
-            </article>
-          ))}
-      </div>
+          <button
+            className="secondary-action"
+            onClick={() => {
+              setAnswer("");
+              setReview(false);
+              setIndex((index + 1) % questions.length);
+            }}
+          >
+            Next question →
+          </button>
+        </div>
+        {review && (
+          <div className="space-y-3 rounded-xl bg-secondary p-4">
+            <h3 className="font-bold">
+              Self-review · {answer.trim().split(/\s+/).filter(Boolean).length} words
+            </h3>
+            {[
+              "I described a specific situation.",
+              "I explained my contribution and why I chose it.",
+              "I gave evidence of the outcome or a lesson learned.",
+            ].map((item) => (
+              <label key={item} className="flex items-center gap-3">
+                <input type="checkbox" />
+                {item}
+              </label>
+            ))}
+            <p className="hint">Practice idea — {hint}</p>
+          </div>
+        )}
+      </section>
+      <Link className="secondary-action" href="/portfolio">
+        Review portfolio examples
+      </Link>
     </div>
   );
 }

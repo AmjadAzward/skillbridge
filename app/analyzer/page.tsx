@@ -1,198 +1,224 @@
 "use client";
-import Link from "next/link";
-
 import { useState } from "react";
-import { Upload, BrainCircuit, CheckCircle2, AlertCircle, ArrowRight, ShieldCheck } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useRouter } from "next/navigation";
+import { Check } from "lucide-react";
+import { usePlan } from "@/components/plan";
+import { useHasMounted } from "@/lib/hooks";
+import { catalog, detect, paths, roles, skills, toggle, type Role, type Skill } from "@/lib/career";
 
-export default function AnalyzerPage() {
-  const [isUploading, setIsUploading] = useState(false);
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [result, setResult] = useState<null | {
-    score: number;
-    readiness: string;
-    matchedSkills: string[];
-    missingSkills: { name: string; importance: string; resources: string }[];
-    recommendation: string;
-  }>(null);
+export default function Analyzer() {
+  const [plan] = usePlan();
+  const mounted = useHasMounted();
+  return mounted ? <Editor key={plan?.role} /> : null;
+}
 
-  const handleUpload = () => {
-    setIsUploading(true);
-    // Simulate upload
-    setTimeout(() => {
-      setIsUploading(false);
-      setIsAnalyzing(true);
-      // Simulate AI analysis
-      setTimeout(() => {
-        setIsAnalyzing(false);
-        setResult({
-          score: 68,
-          readiness: "Intermediate",
-          matchedSkills: ["React", "JavaScript", "Tailwind CSS", "Node.js", "Git"],
-          missingSkills: [
-            { name: "System Design", importance: "High", resources: "5 courses available" },
-            { name: "Docker/Kubernetes", importance: "Medium", resources: "3 workshops available" },
-            { name: "Redis Caching", importance: "Low", resources: "2 tutorials available" },
-          ],
-          recommendation:
-            "Focus on distributed systems and containerization to unlock Senior Role opportunities.",
-        });
-      }, 2000);
-    }, 1500);
-  };
-
+function Editor() {
+  const [plan, save] = usePlan();
+  const router = useRouter();
+  const [role, setRole] = useState<Role>(plan?.role ?? roles[0]);
+  const [hours, setHours] = useState(String(plan?.hours ?? 5));
+  const [known, setKnown] = useState<Skill[]>(plan?.known ?? []);
+  const [targets, setTargets] = useState<Skill[]>(plan?.targets ?? paths[role]);
+  const [resume, setResume] = useState("");
+  const [posting, setPosting] = useState("");
+  const [message, setMessage] = useState("");
+  const missing = targets.filter((s) => !known.includes(s));
+  const total = missing.reduce((n, s) => n + catalog[s][0], 0);
+  function scan() {
+    const found = detect(resume);
+    const requested = detect(posting);
+    setKnown([...new Set([...known, ...found])]);
+    setTargets([...new Set([...targets, ...requested])]);
+    setMessage(
+      "Added matches to your selections. Résumé: " +
+        (found.join(", ") || "no matches") +
+        ". Job: " +
+        (requested.join(", ") || "no matches") +
+        ". Review each selection below.",
+    );
+  }
   return (
-    <div className="space-y-8 max-w-4xl mx-auto">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">AI Resume Skill-Gap Analyzer</h1>
-        <p className="text-muted-foreground text-lg">
-          Click below to explore a sample industry-readiness report.
+    <form
+      className="space-y-6"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (!targets.length) return;
+        save({
+          role,
+          hours: Number(hours),
+          known,
+          targets,
+          done: plan?.done ?? [],
+          notes: plan?.notes ?? {},
+        });
+        router.push("/dashboard");
+      }}
+    >
+      <div>
+        <p className="eyebrow mb-3">Skill analyzer</p>
+        <h1 className="heading">Build your learning plan</h1>
+        <p className="mt-3 text-muted-foreground">
+          Start with a role, then adjust the suggested skills to match your goal.
         </p>
       </div>
-
-      {!result && !isAnalyzing && !isUploading && (
-        <button
-          type="button"
-          onClick={handleUpload}
-          className="w-full border-2 border-dashed border-primary/30 rounded-[40px] p-5 md:p-20 flex flex-col items-center justify-center bg-primary/5 hover:bg-primary/10 transition-all cursor-pointer group relative overflow-hidden"
-        >
-          <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div className="bg-white dark:bg-zinc-900 p-6 rounded-3xl shadow-xl mb-6 group-hover:scale-110 transition-transform relative">
-            <Upload className="w-12 h-12 text-primary" />
-          </div>
-          <h3 className="text-2xl font-bold mb-2">Run sample analysis</h3>
-          <p className="text-muted-foreground mb-8">No file required</p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <span className="flex items-center gap-2 text-xs font-medium bg-secondary px-3 py-1.5 rounded-full">
-              <ShieldCheck className="w-3 h-3" /> Secure & Private
-            </span>
-            <span className="flex items-center gap-2 text-xs font-medium bg-secondary px-3 py-1.5 rounded-full">
-              <BrainCircuit className="w-3 h-3" /> Demo report
-            </span>
-          </div>
-        </button>
-      )}
-
-      {(isUploading || isAnalyzing) && (
-        <div className="glass p-5 md:p-20 rounded-[40px] flex flex-col items-center justify-center text-center">
-          <div className="w-24 h-24 relative mb-8">
-            <div className="absolute inset-0 border-4 border-primary/20 rounded-full"></div>
-            <div className="absolute inset-0 border-4 border-primary rounded-full border-t-transparent animate-spin"></div>
-            <div className="absolute inset-0 flex items-center justify-center">
-              {isUploading ? (
-                <Upload className="w-8 h-8 text-primary" />
-              ) : (
-                <BrainCircuit className="w-8 h-8 text-primary" />
-              )}
+      <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
+        <div className="min-w-0 space-y-5">
+          <section className="panel grid gap-4 sm:grid-cols-[2fr_1fr]">
+            <label className="font-semibold">
+              Target role
+              <select
+                className="field"
+                value={role}
+                onChange={(e) => {
+                  const next = e.target.value as Role;
+                  setRole(next);
+                  setTargets(paths[next]);
+                  setMessage("");
+                }}
+              >
+                {roles.map((r) => (
+                  <option key={r}>{r}</option>
+                ))}
+              </select>
+            </label>
+            <label className="font-semibold">
+              Hours per week
+              <input
+                className="field"
+                type="number"
+                required
+                min={1}
+                max={60}
+                value={hours}
+                onChange={(e) => setHours(e.target.value)}
+              />
+            </label>
+            <p className="hint sm:col-span-2">
+              Changing roles resets the target list. Your checked skills and completed exercises carry over.
+            </p>
+          </section>
+          <section className="panel space-y-4">
+            <h2 className="text-xl font-bold">
+              Find skills in text <span className="hint font-normal">(optional)</span>
+            </h2>
+            <p className="hint">
+              Paste relevant excerpts without personal details. Only selections and progress are saved in this
+              browser. Pasted text stays on this page.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="font-semibold">
+                Résumé or skills
+                <textarea
+                  autoComplete="off"
+                  spellCheck={false}
+                  maxLength={50000}
+                  className="field"
+                  rows={4}
+                  placeholder="I built a React app with JavaScript…"
+                  value={resume}
+                  onChange={(e) => setResume(e.target.value)}
+                />
+              </label>
+              <label className="font-semibold">
+                Job description
+                <textarea
+                  autoComplete="off"
+                  spellCheck={false}
+                  maxLength={50000}
+                  className="field"
+                  rows={4}
+                  placeholder="Experience with SQL and Python…"
+                  value={posting}
+                  onChange={(e) => setPosting(e.target.value)}
+                />
+              </label>
             </div>
-          </div>
-          <h3 className="text-2xl font-bold mb-2">
-            {isUploading ? "Loading sample..." : "Preparing report..."}
-          </h3>
-          <p className="text-muted-foreground">
-            Extracting experience and matching against 10,000+ job requirements.
-          </p>
-        </div>
-      )}
-
-      {result && (
-        <div className="space-y-8 animate-in">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="glass p-8 rounded-3xl text-center md:col-span-1">
-              <p className="text-sm font-medium text-muted-foreground mb-4">Overall Score</p>
-              <div className="relative inline-flex items-center justify-center">
-                <svg className="w-32 h-32 transform -rotate-90">
-                  <circle
-                    className="text-secondary"
-                    strokeWidth="8"
-                    stroke="currentColor"
-                    fill="transparent"
-                    r="58"
-                    cx="64"
-                    cy="64"
-                  />
-                  <circle
-                    className="text-primary"
-                    strokeWidth="8"
-                    strokeDasharray={364}
-                    strokeDashoffset={364 - (364 * result.score) / 100}
-                    strokeLinecap="round"
-                    stroke="currentColor"
-                    fill="transparent"
-                    r="58"
-                    cx="64"
-                    cy="64"
-                  />
-                </svg>
-                <span className="absolute text-3xl font-bold">{result.score}%</span>
-              </div>
-              <p className="mt-4 text-sm font-bold text-green-500">{result.readiness} Level</p>
-            </div>
-
-            <div className="glass p-8 rounded-3xl md:col-span-2">
-              <h3 className="text-xl font-bold mb-4">AI Recommendations</h3>
-              <p className="text-muted-foreground mb-6 leading-relaxed">{result.recommendation}</p>
+            <button
+              type="button"
+              disabled={!resume.trim() && !posting.trim()}
+              className="secondary-action disabled:opacity-50"
+              onClick={scan}
+            >
+              Add detected skills
+            </button>
+            <p className="hint" role="status">
+              {message ||
+                "Keyword matching can miss skills or pick up mentions you haven’t practiced. Review the results before saving."}
+            </p>
+          </section>
+          {(
+            [
+              [
+                "Skills I know",
+                known,
+                setKnown,
+                "Select skills you can demonstrate. Leave blank if you’re starting out.",
+              ],
+              [
+                "Target skills",
+                targets,
+                setTargets,
+                "Add or remove skills to match your job description. Exercises follow the order you select.",
+              ],
+            ] as const
+          ).map(([title, items, set, help]) => (
+            <fieldset key={title} className="panel min-w-0">
+              <legend className="sr-only">{title}</legend>
+              <h2 className="text-xl font-bold">{title}</h2>
+              <p className="hint mt-1 mb-4">{help}</p>
               <div className="flex flex-wrap gap-2">
-                {result.matchedSkills.map((skill: string) => (
-                  <span
+                {skills.map((skill) => (
+                  <button
+                    type="button"
+                    className="chip"
                     key={skill}
-                    className="bg-green-500/10 text-green-600 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1"
+                    aria-pressed={items.includes(skill)}
+                    onClick={() => set(toggle(items, skill))}
                   >
-                    <CheckCircle2 className="w-3 h-3" /> {skill}
-                  </span>
+                    {items.includes(skill) && <Check size={14} />}
+                    {skill}
+                  </button>
                 ))}
               </div>
-            </div>
-          </div>
-
-          <div className="glass p-8 rounded-3xl">
-            <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-amber-500" />
-              Identified Skill Gaps
-            </h3>
-            <div className="space-y-4">
-              {result.missingSkills.map((skill, i) => (
-                <div
-                  key={i}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-secondary/30 rounded-2xl border border-border/50 group hover:border-primary/30 transition-all"
-                >
-                  <div className="mb-4 sm:mb-0">
-                    <div className="flex items-center gap-3 mb-1">
-                      <span className="font-bold">{skill.name}</span>
-                      <span
-                        className={cn(
-                          "text-[10px] px-2 py-0.5 rounded-full font-bold",
-                          skill.importance === "High"
-                            ? "bg-red-100 text-red-600"
-                            : "bg-amber-100 text-amber-600",
-                        )}
-                      >
-                        {skill.importance} Priority
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted-foreground">{skill.resources}</p>
-                  </div>
-                  <Link
-                    href="/roadmap"
-                    className="flex items-center gap-2 text-sm font-bold text-primary hover:gap-3 transition-all"
-                  >
-                    View Roadmap <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex justify-center">
-            <button
-              onClick={() => setResult(null)}
-              className="text-muted-foreground text-sm hover:text-foreground transition-colors"
-            >
-              Reset sample
-            </button>
-          </div>
+              <button
+                type="button"
+                className="mt-4 text-sm font-semibold text-primary"
+                onClick={() => set(title === "Target skills" ? paths[role] : [])}
+              >
+                {title === "Target skills" ? "Restore role suggestions" : "Clear known skills"}
+              </button>
+            </fieldset>
+          ))}
         </div>
-      )}
-    </div>
+        <aside className="panel h-fit space-y-5 lg:sticky lg:top-24">
+          <p className="eyebrow">Plan preview</p>
+          <h2 className="text-2xl font-bold">{role}</h2>
+          <p>
+            {targets.length - missing.length} of {targets.length} target skills marked known
+          </p>
+          <div className="h-2 overflow-hidden rounded-full bg-secondary">
+            <div
+              className="h-full bg-primary"
+              style={{ width: targets.length ? 100 * (1 - missing.length / targets.length) + "%" : "0%" }}
+            />
+          </div>
+          <p className="hint">
+            {!targets.length
+              ? "Select at least one target skill."
+              : !missing.length
+                ? "All targets covered. Try a project to show what you know."
+                : missing.join(" · ")}
+          </p>
+          <p className="font-semibold">
+            {total} practice hours{" "}
+            {Number(hours) > 0 && total > 0 ? "· about " + Math.ceil(total / Number(hours)) + " weeks" : ""}
+          </p>
+          <p className="hint">Estimates cover the full exercise list. You can change your pace anytime.</p>
+          <button className="action w-full" disabled={!targets.length}>
+            {plan ? "Update my plan" : "Create my plan"} →
+          </button>
+        </aside>
+      </div>
+    </form>
   );
 }

@@ -25,6 +25,39 @@ export default function SettingsPage() {
           ))}
         </div>
       </fieldset>
+      <section className="panel mt-8 max-w-xl space-y-4">
+        <h2 className="text-lg font-bold">Saved data</h2>
+        <p className="hint">
+          Plans, notes and portfolio details are stored in this browser. Anyone using this browser profile can
+          see them. Clearing browser data removes them. Save a PDF before resetting.
+        </p>
+        <button
+          className="secondary-action text-red-600"
+          onClick={() => {
+            if (
+              !window.confirm(
+                "Delete your SkillBridge plan, notes and portfolio from this browser? This cannot be undone.",
+              )
+            )
+              return;
+            for (const key of [
+              "skillbridge.plan.v1",
+              "skillbridge.steps",
+              "portfolio.name",
+              "portfolio.title",
+              "portfolio.contact",
+              "portfolio.education",
+              "portfolio.skills",
+              "portfolio.certificates",
+              "portfolio.projects",
+            ])
+              localStorage.removeItem(key);
+            window.location.reload();
+          }}
+        >
+          Delete my plan and portfolio
+        </button>
+      </section>
     </>
   );
 }

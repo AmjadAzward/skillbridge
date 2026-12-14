@@ -9,16 +9,16 @@ export default function LandingPage() {
 
         <div className="inline-flex items-center gap-2 bg-secondary/50 px-4 py-2 rounded-full border mb-8 animate-in">
           <Zap className="w-4 h-4 text-primary" />
-          <span className="text-sm font-medium">Interactive career planning demo</span>
+          <span className="text-sm font-medium">Free to use · No account required</span>
         </div>
 
         <h1
           className="text-4xl sm:text-5xl xl:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1] animate-in"
           style={{ animationDelay: "0.1s" }}
         >
-          Bridge the Gap Between <br />
+          Turn a job description into <br />
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-600 to-indigo-600">
-            Degree & Industry
+            a weekly learning plan
           </span>
         </h1>
 
@@ -26,7 +26,7 @@ export default function LandingPage() {
           className="text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed animate-in"
           style={{ animationDelay: "0.2s" }}
         >
-          Explore a sample résumé report, follow a learning roadmap and find projects to practice new skills.
+          Pick a role, check the skills you already have and get exercises that fit your week.
         </p>
 
         <div
@@ -37,14 +37,14 @@ export default function LandingPage() {
             href="/analyzer"
             className="bg-primary text-white px-4 sm:px-8 py-4 rounded-2xl text-base sm:text-lg font-bold hover:scale-105 transition-all shadow-xl shadow-primary/30 flex items-center gap-2 group"
           >
-            Try Resume Analyzer
+            Build my plan
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Link>
           <Link
-            href="/roadmap"
+            href="/trends"
             className="glass px-4 sm:px-8 py-4 rounded-2xl text-base sm:text-lg font-bold hover:bg-secondary/50 transition-all"
           >
-            View Sample Roadmap
+            Compare job postings
           </Link>
         </div>
       </section>
@@ -53,9 +53,9 @@ export default function LandingPage() {
       <section id="features" className="scroll-mt-16 px-4 sm:px-8 py-32 bg-secondary/30">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">Everything You Need to Succeed</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">From a job posting to a portfolio</h2>
             <p className="text-muted-foreground text-lg">
-              A comprehensive ecosystem designed for the modern career path.
+              Choose your goal, practice a skill and keep evidence of your work.
             </p>
           </div>
 
@@ -64,18 +64,18 @@ export default function LandingPage() {
               {
                 icon: BrainCircuit,
                 title: "Skill Gap Analysis",
-                description: "Compare the skills in a sample résumé with the requirements of a backend role.",
+                description:
+                  "Paste résumé and job excerpts to find matching keywords. Review the suggestions yourself.",
               },
               {
                 icon: Target,
                 title: "Skill Roadmaps",
-                description:
-                  "Follow a sample backend learning path and track your progress through each phase.",
+                description: "Set your weekly hours and track exercises for the skills you want to learn.",
               },
               {
                 icon: BarChart3,
-                title: "Market Trends",
-                description: "Compare skills across sample frontend, backend and mobile job postings.",
+                title: "Job comparison",
+                description: "Count how often each skill appears in job postings you supply.",
               },
             ].map((feature, i) => (
               <div key={i} className="glass p-8 rounded-3xl hover:border-primary/50 transition-all group">
@@ -95,13 +95,13 @@ export default function LandingPage() {
           {[
             [
               "/analyzer",
-              "Review the sample report",
-              "Run the sample analysis to see which skills match the sample role and which need work. No file is required.",
+              "Choose a target role",
+              "Select skills manually or paste text to help identify them. Your selections stay in your browser.",
             ],
             [
               "/roadmap",
-              "Pick a learning goal",
-              "Explore the sample roadmap. Each phase breaks a topic into lessons and a project with time estimates.",
+              "Work through your plan",
+              "Open a weekly exercise, record what you built and mark it complete.",
             ],
             [
               "/projects",
@@ -142,8 +142,8 @@ export default function LandingPage() {
           <article className="glass rounded-3xl p-8">
             <h3 className="mb-4 text-xl font-bold">Ravi turns a lesson into a portfolio demo</h3>
             <p className="leading-relaxed text-muted-foreground">
-              Ravi used the roadmap’s state management exercise to build an undo button for a drawing app. In
-              his portfolio, he showed how the app remembers each brushstroke.
+              Ravi used the JavaScript exercise to build an undo button for a drawing app. In his portfolio,
+              he showed how the app remembers each brushstroke.
             </p>
           </article>
         </div>

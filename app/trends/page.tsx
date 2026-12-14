@@ -1,50 +1,74 @@
 "use client";
-
 import { useState } from "react";
+import { detect, skills } from "@/lib/career";
+import { usePlan } from "@/components/plan";
 import Link from "next/link";
 
-const samples = {
-  Frontend: { TypeScript: 78, React: 72, CSS: 65, Testing: 44 },
-  Backend: { SQL: 82, Docker: 69, "Node.js": 58, Redis: 32 },
-  Mobile: { Kotlin: 61, Swift: 57, "React Native": 39, Flutter: 35 },
-};
-
-export default function TrendsPage() {
-  const [role, setRole] = useState<keyof typeof samples>("Frontend");
+export default function Compare() {
+  const [text, setText] = useState("");
+  const [plan, save] = usePlan();
+  const posts = text
+    .split(/^[ \t]*---+[ \t]*$/m)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map(detect);
+  const counts = skills
+    .map((skill) => ({ skill, count: posts.filter((post) => post.includes(skill)).length }))
+    .filter((s) => s.count)
+    .sort((a, b) => b.count - a.count);
   return (
-    <div className="max-w-3xl space-y-6">
-      <h1 className="text-3xl font-bold">Market Trends</h1>
-      <p className="text-muted-foreground">
-        Compare how often skills appear in fictional job postings. These figures illustrate the demo.
+    <div className="mx-auto max-w-3xl space-y-6">
+      <p className="eyebrow">Job comparison</p>
+      <h1 className="heading">What do these jobs have in common?</h1>
+      <p className="hint">
+        Paste job descriptions separated by a line with three dashes (---). Each skill counts once per
+        posting. Results reflect only your sample. Text is discarded when you leave.
       </p>
-      <div className="flex flex-wrap gap-2">
-        {(Object.keys(samples) as (keyof typeof samples)[]).map((key) => (
-          <button
-            key={key}
-            onClick={() => setRole(key)}
-            aria-pressed={role === key}
-            className="rounded-full border px-4 py-2 text-sm aria-pressed:bg-primary aria-pressed:text-white"
-          >
-            {key}
-          </button>
-        ))}
-      </div>
-      <section className="space-y-6 rounded-3xl border p-6" aria-live="polite">
-        <h2 className="text-xl font-bold">{role} skills</h2>
-        {Object.entries(samples[role]).map(([skill, value]) => (
+      <textarea
+        className="field"
+        aria-label="Job descriptions"
+        rows={7}
+        maxLength={100000}
+        spellCheck={false}
+        autoComplete="off"
+        placeholder={"React, JavaScript and Git\n---\nReact and TypeScript"}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <section className="panel space-y-5">
+        <h2 className="text-xl font-bold">
+          {posts.length} postings · {counts.length} recognized skills
+        </h2>
+        {!counts.length && (
+          <p className="hint">Try including specific tools or skills such as SQL, Figma or React.</p>
+        )}
+        {counts.map(({ skill, count }) => (
           <div key={skill}>
-            <p className="flex justify-between font-medium">
-              {skill}
-              <span>{value}%</span>
-            </p>
-            <div className="mt-2 h-3 rounded-full bg-secondary">
-              <div className="h-full rounded-full bg-primary" style={{ width: value + "%" }} />
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <strong>
+                {skill} · {count}/{posts.length}
+              </strong>
+              {plan && (
+                <button
+                  className="text-sm font-semibold text-primary"
+                  disabled={plan.targets.includes(skill)}
+                  onClick={() => save({ ...plan, targets: [...plan.targets, skill] })}
+                >
+                  {plan.targets.includes(skill) ? "In your plan" : "+ Add to plan"}
+                </button>
+              )}
+            </div>
+            <div className="h-2 rounded-full bg-secondary">
+              <div
+                className="h-full rounded-full bg-primary"
+                style={{ width: (count / posts.length) * 100 + "%" }}
+              />
             </div>
           </div>
         ))}
       </section>
-      <Link className="inline-block font-semibold text-primary" href="/projects">
-        Browse practice projects →
+      <Link className="action" href={plan ? "/roadmap" : "/analyzer"}>
+        {plan ? "See updated roadmap" : "Create a plan"}
       </Link>
     </div>
   );

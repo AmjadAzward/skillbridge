@@ -28,7 +28,7 @@ export function useLocalValue<T>(key: string, initial: T) {
     try {
       window.localStorage.setItem(key, JSON.stringify(next));
     } catch {
-      // Keep changes available for this visit.
+      window.dispatchEvent(new Event("skillbridge-storage-error"));
     }
   }
   return [mounted ? value : initial, save] as const;

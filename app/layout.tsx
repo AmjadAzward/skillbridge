@@ -1,3 +1,4 @@
+import { PlanProvider } from "@/components/plan";
 import { Navbar, PageContent } from "@/components/navbar";
 import Link from "next/link";
 import { BrainCircuit } from "lucide-react";
@@ -10,9 +11,8 @@ import { cn } from "@/lib/utils";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "SkillBridge | AI-Powered Career Skill Gap Analyzer",
-  description:
-    "Bridge the gap between academic education and industry requirements with AI-powered skill analysis and personalized roadmaps.",
+  title: "SkillBridge | Personal learning planner",
+  description: "Compare your skills with a job description and create a weekly practice plan.",
 };
 
 export default function RootLayout({
@@ -26,7 +26,9 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <div className="flex min-h-dvh flex-col">
             <Navbar />
-            <PageContent>{children}</PageContent>
+            <PlanProvider>
+              <PageContent>{children}</PageContent>
+            </PlanProvider>
             <footer className="border-t bg-secondary/30 print:hidden">
               <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-9 sm:px-8 md:flex-row md:items-center md:justify-between">
                 <div>

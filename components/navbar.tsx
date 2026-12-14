@@ -138,7 +138,7 @@ function Navigation({ pathname }: { pathname: string }) {
               href="/dashboard"
               className="ml-3 hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white lg:block"
             >
-              Open Demo
+              Dashboard
             </Link>
           )}
           <button

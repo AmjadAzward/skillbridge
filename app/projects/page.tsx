@@ -1,9 +1,54 @@
 "use client";
+import { usePlan } from "@/components/plan";
 import { useState } from "react";
 
-import { Search, ChevronDown, Code2, Cpu, Globe, Smartphone, Star, Users } from "lucide-react";
+import { Search, ChevronDown, Code2, Cpu, Globe, Smartphone, Star } from "lucide-react";
 
 const projects = [
+  {
+    id: 7,
+    title: "Accessible task board",
+    description:
+      "Create and filter tasks with keyboard controls. Include undo, an empty state and a mobile layout.",
+    category: "Frontend",
+    difficulty: "Beginner",
+    duration: "1 week",
+    tags: ["React", "JavaScript", "CSS", "Accessibility", "HTML"],
+    color: "bg-violet-500",
+  },
+  {
+    id: 8,
+    title: "Order history report",
+    description:
+      "Generate a month of fictional orders. Find your busiest day, check for duplicates and chart a weekly trend.",
+    category: "Data",
+    difficulty: "Beginner",
+    duration: "1 week",
+    tags: ["SQL", "Excel", "Python", "Pandas", "Power BI"],
+    color: "bg-teal-500",
+  },
+  {
+    id: 9,
+    title: "Booking prototype",
+    description:
+      "Design a three-screen booking flow. Test it with two volunteers and document one change based on their feedback.",
+    category: "UI/UX",
+    difficulty: "Beginner",
+    duration: "1 week",
+    tags: ["Figma", "Prototyping", "User research"],
+    color: "bg-pink-500",
+  },
+  {
+    id: 10,
+    title: "Offline reading list",
+    description:
+      "Save article titles and URLs on a phone. Support editing and show the saved list after restarting offline.",
+    category: "Mobile",
+    difficulty: "Beginner",
+    duration: "1 week",
+    tags: ["React Native", "TypeScript", "Testing"],
+    color: "bg-emerald-500",
+  },
   {
     id: 1,
     title: "E-Commerce Microservices",
@@ -12,7 +57,6 @@ const projects = [
     category: "Backend",
     difficulty: "Advanced",
     duration: "4 weeks",
-    applicants: 124,
     tags: ["Node.js", "Docker", "Redis"],
     color: "bg-blue-500",
   },
@@ -23,7 +67,6 @@ const projects = [
     category: "AI/ML",
     difficulty: "Intermediate",
     duration: "2 weeks",
-    applicants: 89,
     tags: ["React", "OpenAI", "Next.js"],
     color: "bg-purple-500",
   },
@@ -34,19 +77,17 @@ const projects = [
     category: "UI/UX",
     difficulty: "Intermediate",
     duration: "2 weeks",
-    applicants: 56,
     tags: ["Tailwind CSS", "Framer Motion", "Recharts"],
     color: "bg-pink-500",
   },
   {
     id: 4,
-    title: "Secure Auth Provider",
-    description: "Implement a custom OAuth2 provider with JWT, MFA, and biometric authentication support.",
-    category: "Cybersecurity",
+    title: "Community events calendar",
+    description: "Build a searchable event calendar. Support recurring events, time zones and cancellations.",
+    category: "Web",
     difficulty: "Advanced",
     duration: "3 weeks",
-    applicants: 42,
-    tags: ["Go", "OAuth2", "JWT"],
+    tags: ["Java", "REST APIs", "SQL"],
     color: "bg-amber-500",
   },
   {
@@ -56,7 +97,6 @@ const projects = [
     category: "Fullstack",
     difficulty: "Expert",
     duration: "6 weeks",
-    applicants: 31,
     tags: ["Next.js", "Prisma", "Stripe"],
     color: "bg-indigo-500",
   },
@@ -67,30 +107,36 @@ const projects = [
     category: "Mobile",
     difficulty: "Beginner",
     duration: "3 weeks",
-    applicants: 156,
     tags: ["Flutter", "Firebase", "Dart"],
     color: "bg-green-500",
   },
 ];
 
 export default function ProjectsPage() {
+  const [plan] = usePlan();
+  const match = (project: (typeof projects)[number]) =>
+    plan?.targets.filter((skill) => project.tags.includes(skill)).length ?? 0;
   const [query, setQuery] = useState("");
   const [difficulty, setDifficulty] = useState("");
-  const results = projects.filter(
-    (project) =>
-      (!difficulty || project.difficulty === difficulty) &&
-      [project.title, project.category, project.description, ...project.tags]
-        .join(" ")
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
-  );
+  const results = projects
+    .filter(
+      (project) =>
+        (!difficulty || project.difficulty === difficulty) &&
+        [project.title, project.category, project.description, ...project.tags]
+          .join(" ")
+          .toLowerCase()
+          .includes(query.trim().toLowerCase()),
+    )
+    .sort((a, b) => match(b) - match(a));
   return (
     <div className="space-y-8">
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-extrabold mb-2">Project Marketplace</h1>
+          <h1 className="text-4xl font-extrabold mb-2">Practice projects</h1>
           <p className="text-muted-foreground">
-            Gain practical experience by working on real-world industry projects.
+            {plan
+              ? "Projects matching more of your target skills appear first."
+              : "Choose a brief and build a project for your portfolio."}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -132,9 +178,11 @@ export default function ProjectsPage() {
             <div className="flex items-center justify-between mb-6">
               <div className="bg-secondary p-3 rounded-2xl group-hover:scale-110 transition-transform">
                 {project.category === "Backend" && <Cpu className="w-6 h-6 text-blue-500" />}
-                {project.category === "AI/ML" && <Code2 className="w-6 h-6 text-purple-500" />}
+                {["AI/ML", "Frontend", "Data"].includes(project.category) && (
+                  <Code2 className="w-6 h-6 text-purple-500" />
+                )}
                 {project.category === "UI/UX" && <Star className="w-6 h-6 text-pink-500" />}
-                {project.category === "Cybersecurity" && <Globe className="w-6 h-6 text-amber-500" />}
+                {project.category === "Web" && <Globe className="w-6 h-6 text-amber-500" />}
                 {project.category === "Fullstack" && <Globe className="w-6 h-6 text-indigo-500" />}
                 {project.category === "Mobile" && <Smartphone className="w-6 h-6 text-green-500" />}
               </div>
@@ -162,7 +210,7 @@ export default function ProjectsPage() {
             <div className="flex items-center justify-between flex-wrap gap-2 border-t pt-6">
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                  <Users className="w-3.5 h-3.5" /> {project.applicants}
+                  {match(project) ? match(project) + " target skills" : project.category}
                 </div>
                 <div className="text-xs font-medium text-muted-foreground">{project.duration}</div>
               </div>

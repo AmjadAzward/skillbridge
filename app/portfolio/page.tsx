@@ -1,136 +1,125 @@
 "use client";
-
-import { useLocalValue } from "@/lib/hooks";
 import { useState } from "react";
+import { usePlan } from "@/components/plan";
+import { useLocalValue } from "@/lib/hooks";
+import Link from "next/link";
 
-import { Mail, MapPin, Download, Award, BookOpen, Briefcase } from "lucide-react";
-
-export default function PortfolioPage() {
-  const [skills, saveSkills] = useLocalValue(
-    "portfolio.skills",
-    "React, Next.js, Node.js, TypeScript, Tailwind CSS, PostgreSQL, Docker, AWS",
-  );
-  const [education, saveEducation] = useLocalValue("portfolio.education", "B.S. in Computer Science");
-  const [projects, saveProjects] = useLocalValue("portfolio.projects", "SkillBridge AI, Crypto Tracker");
-  const [certificates, saveCertificates] = useLocalValue(
-    "portfolio.certificates",
-    "Advanced Backend Systems, Frontend Architecture",
-  );
-  const [editing, setEditing] = useState(false);
+export default function Portfolio() {
+  const [plan] = usePlan();
+  const [name, setName] = useLocalValue("portfolio.name", "");
+  const [contact, setContact] = useLocalValue("portfolio.contact", "");
+  const [title, setTitle] = useLocalValue("portfolio.title", "");
+  const [skills, setSkills] = useLocalValue("portfolio.skills", "");
+  const [education, setEducation] = useLocalValue("portfolio.education", "");
+  const [projects, setProjects] = useLocalValue("portfolio.projects", "");
+  const [certs, setCerts] = useLocalValue("portfolio.certificates", "");
+  const [edit, setEdit] = useState(false);
+  const fields = [
+    ["Name", name, setName],
+    ["Role or headline", title, setTitle],
+    ["Contact or website", contact, setContact],
+    ["Skills", skills, setSkills],
+    ["Projects and links", projects, setProjects],
+    ["Education", education, setEducation],
+    ["Certificates", certs, setCerts],
+  ] as const;
+  const empty = !fields.some(([, value]) => value.trim());
+  const evidence =
+    plan?.done.filter((s) => plan.notes[s]?.trim()).map((s) => s + " — " + plan.notes[s]) ?? [];
   return (
-    <div className="space-y-8 max-w-5xl mx-auto">
-      <div className="flex flex-wrap gap-3 items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold mb-2">My Professional Portfolio</h1>
-          <p className="text-muted-foreground">
-            Edit this sample locally. Export a copy using Print → Save as PDF.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-4 print:hidden">
-          <button
-            onClick={() => window.print()}
-            className="glass px-6 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-secondary transition-all"
-          >
-            <Download className="w-4 h-4" /> Export PDF
+    <div className="mx-auto max-w-3xl space-y-6">
+      <div className="space-y-4 print:hidden">
+        <h1 className="heading">My portfolio</h1>
+        <p className="hint">
+          Only include information you want to share. Edits stay in this browser. Review the preview before
+          using Print → Save as PDF.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <button className="action" onClick={() => setEdit(!edit)}>
+            {edit ? "Done" : "Edit portfolio"}
           </button>
-          <button
-            onClick={() => setEditing(!editing)}
-            className="bg-primary text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-primary/20 hover:opacity-90 transition-all"
-          >
-            {editing ? "Done" : "Edit portfolio"}
+          <button className="secondary-action" disabled={empty} onClick={() => window.print()}>
+            Print / Save PDF
           </button>
         </div>
       </div>
-
-      {editing && (
-        <div className="grid gap-4 rounded-3xl border p-5 print:hidden">
-          <p className="text-sm text-muted-foreground">
-            Separate list items with commas. Changes save in this browser.
-          </p>
-          {(
-            [
-              ["Skills", skills, saveSkills],
-              ["Certificates", certificates, saveCertificates],
-              ["Featured projects", projects, saveProjects],
-              ["Education", education, saveEducation],
-            ] as const
-          ).map(([label, value, save]) => (
-            <label key={label} className="grid gap-2 font-medium">
+      {edit && (
+        <section className="panel space-y-4 print:hidden">
+          {plan && (
+            <div className="space-y-3">
+              <p className="hint">
+                Import selected skills and completed exercise notes. Check that each claim reflects your work.
+              </p>
+              <button
+                className="secondary-action"
+                onClick={() => {
+                  if (!title) setTitle(plan.role);
+                  setSkills(
+                    [
+                      ...new Set([
+                        ...skills
+                          .split(",")
+                          .map((s) => s.trim())
+                          .filter(Boolean),
+                        ...plan.known,
+                        ...plan.done,
+                      ]),
+                    ].join(", "),
+                  );
+                  setProjects(
+                    [projects, ...evidence.filter((note) => !projects.includes(note))]
+                      .filter(Boolean)
+                      .join("\n\n"),
+                  );
+                }}
+              >
+                Import from my plan
+              </button>
+            </div>
+          )}
+          {fields.map(([label, value, save], i) => (
+            <label key={label} className="block font-semibold">
               {label}
-              <input
-                className="min-w-0 rounded-lg border bg-background p-3 font-normal"
+              <textarea
+                rows={i === 4 ? 6 : i < 3 ? 1 : 2}
+                className="field"
                 value={value}
-                onChange={(event) => save(event.target.value)}
+                maxLength={20000}
+                onChange={(e) => save(e.target.value)}
               />
             </label>
           ))}
-        </div>
+        </section>
       )}
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-1 space-y-6">
-          <div className="glass p-8 rounded-[40px] text-center">
-            <div className="relative inline-block mb-6">
-              <div className="w-32 h-32 rounded-full bg-gradient-to-tr from-primary to-purple-600 p-1">
-                <div className="w-full h-full rounded-full bg-white dark:bg-zinc-900 flex items-center justify-center text-4xl font-black">
-                  AJ
-                </div>
-              </div>
-            </div>
-            <h2 className="text-2xl font-bold">Alex Johnson</h2>
-            <p className="text-sm text-muted-foreground mb-6">Fullstack Developer & AI Enthusiast</p>
-
-            <div className="mt-8 pt-8 border-t space-y-4 text-left">
-              <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                <Mail className="w-4 h-4" /> alex.j@university.edu
-              </div>
-              <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                <MapPin className="w-4 h-4" /> San Francisco, CA
-              </div>
-            </div>
+      {empty ? (
+        <section className="panel print:hidden">
+          <h2 className="mb-3 text-xl font-bold">Build a portfolio from your work</h2>
+          <p className="hint">
+            Start with your name, role and one project. Describe the problem, what you built and how you
+            checked the result.
+          </p>
+          <Link className="mt-4 inline-block font-semibold text-primary" href="/projects">
+            Find a project →
+          </Link>
+        </section>
+      ) : (
+        <article className="panel space-y-6 whitespace-pre-wrap print:border-none print:text-black">
+          <div>
+            <h2 className="text-3xl font-bold">{name}</h2>
+            <p className="mt-1 text-xl font-semibold text-primary">{title}</p>
+            <p className="mt-2">{contact}</p>
           </div>
-
-          <div className="glass p-8 rounded-[40px]">
-            <div className="flex flex-wrap gap-3 items-center justify-between mb-6">
-              <h3 className="font-bold">Skills</h3>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {skills.split(",").map(
-                (skill, i) =>
-                  skill.trim() && (
-                    <span key={i} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-medium">
-                      {skill.trim()}
-                    </span>
-                  ),
-              )}
-            </div>
-          </div>
-        </div>
-        <div className="space-y-6 lg:col-span-2">
-          {[
-            { title: "Certificates", icon: Award, items: certificates.split(",") },
-            { title: "Featured Projects", icon: Briefcase, items: projects.split(",") },
-            { title: "Education", icon: BookOpen, items: [education] },
-          ].map(({ title, icon: Icon, items }) => (
-            <section key={title} className="glass rounded-3xl p-8">
-              <h2 className="mb-6 flex items-center gap-2 text-xl font-bold">
-                <Icon className="text-primary" />
-                {title}
-              </h2>
-              <ul className="grid gap-3">
-                {items.map(
-                  (item, i) =>
-                    item.trim() && (
-                      <li key={i} className="rounded-xl bg-secondary/50 p-4">
-                        {item.trim()}
-                      </li>
-                    ),
-                )}
-              </ul>
-            </section>
-          ))}
-        </div>
-      </div>
+          {fields.slice(3).map(
+            ([label, value]) =>
+              value.trim() && (
+                <section className="border-t pt-4" key={label}>
+                  <h3 className="mb-2 text-lg font-bold">{label}</h3>
+                  <p className="leading-relaxed">{value}</p>
+                </section>
+              ),
+          )}
+        </article>
+      )}
     </div>
   );
 }
