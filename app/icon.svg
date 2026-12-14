@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>SkillBridge</title>
+  <rect width="32" height="32" rx="8" fill="#7c3aed"/>
+  <g fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 8a3.6 3.6 0 0 0-7.1-.6Q4 9 5.8 13.5a5 5 0 0 0 .8 8Q7 27 11 27a4 4 0 0 0 4-4Z"/>
+    <path d="M15 11q0 4-4 5m4-6h5l3-4m-8 10h10m-10 6h5l3 4"/>
+  </g>
+  <g fill="white">
+    <circle cx="23" cy="6" r="2.2"/>
+    <circle cx="25" cy="16" r="2.2"/>
+    <circle cx="23" cy="26" r="2.2"/>
+  </g>
+</svg>
