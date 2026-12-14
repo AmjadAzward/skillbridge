@@ -9,7 +9,7 @@ export default function LandingPage() {
 
         <div className="inline-flex items-center gap-2 bg-secondary/50 px-4 py-2 rounded-full border mb-8 animate-in">
           <Zap className="w-4 h-4 text-primary" />
-          <span className="text-sm font-medium">Free to use · No account required</span>
+          <span className="text-sm font-medium">Start as a guest or sync across devices</span>
         </div>
 
         <h1
@@ -44,7 +44,7 @@ export default function LandingPage() {
             href="/trends"
             className="glass px-4 sm:px-8 py-4 rounded-2xl text-base sm:text-lg font-bold hover:bg-secondary/50 transition-all"
           >
-            Compare job postings
+            Explore remote jobs
           </Link>
         </div>
       </section>
@@ -65,7 +65,7 @@ export default function LandingPage() {
                 icon: BrainCircuit,
                 title: "Skill Gap Analysis",
                 description:
-                  "Paste résumé and job excerpts to find matching keywords. Review the suggestions yourself.",
+                  "Read a PDF résumé or paste text to find matching skills. Review the suggestions yourself.",
               },
               {
                 icon: Target,
@@ -74,8 +74,8 @@ export default function LandingPage() {
               },
               {
                 icon: BarChart3,
-                title: "Job comparison",
-                description: "Count how often each skill appears in job postings you supply.",
+                title: "Remote jobs",
+                description: "See openings ranked by your skills and compare job descriptions side by side.",
               },
             ].map((feature, i) => (
               <div key={i} className="glass p-8 rounded-3xl hover:border-primary/50 transition-all group">
@@ -96,7 +96,7 @@ export default function LandingPage() {
             [
               "/analyzer",
               "Choose a target role",
-              "Select skills manually or paste text to help identify them. Your selections stay in your browser.",
+              "Select skills manually or paste text to help identify them. Guest selections stay in your browser.",
             ],
             [
               "/roadmap",
@@ -126,26 +126,23 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="testimonials" className="scroll-mt-16 bg-secondary/30 px-4 sm:px-8 py-24">
-        <h2 className="text-center text-3xl sm:text-4xl font-bold">Success Stories</h2>
-        <p className="mt-4 text-center text-muted-foreground">
-          Fictional examples of how learners could use SkillBridge.
-        </p>
-        <div className="mx-auto mt-12 grid max-w-5xl gap-8 md:grid-cols-2">
-          <article className="glass rounded-3xl p-8">
-            <h3 className="mb-4 text-xl font-bold">Maya builds her first backend</h3>
-            <p className="leading-relaxed text-muted-foreground">
-              Maya knew React but had never used Redis. She took the shopping cart from the e-commerce project
-              and built a small service that kept items in the cart between visits.
-            </p>
-          </article>
-          <article className="glass rounded-3xl p-8">
-            <h3 className="mb-4 text-xl font-bold">Ravi turns a lesson into a portfolio demo</h3>
-            <p className="leading-relaxed text-muted-foreground">
-              Ravi used the JavaScript exercise to build an undo button for a drawing app. In his portfolio,
-              he showed how the app remembers each brushstroke.
-            </p>
-          </article>
+      <section id="resources" className="scroll-mt-16 bg-secondary/30 py-20 px-5">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold mb-8">Learning resources</h2>
+          <div className="grid gap-5 md:grid-cols-3">
+            <Link className="panel hover:border-primary" href="/roadmap">
+              <h3 className="text-xl font-bold">Study by skill</h3>
+              <p className="hint mt-3">Open the guide for each exercise on your roadmap.</p>
+            </Link>
+            <Link className="panel hover:border-primary" href="/mentors">
+              <h3 className="text-xl font-bold">Practice an interview</h3>
+              <p className="hint mt-3">Answer questions about your projects and review your reasoning.</p>
+            </Link>
+            <Link className="panel hover:border-primary" href="/portfolio">
+              <h3 className="text-xl font-bold">Publish your work</h3>
+              <p className="hint mt-3">Build a portfolio, print a PDF or share a public link.</p>
+            </Link>
+          </div>
         </div>
       </section>
     </>

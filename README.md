@@ -18,21 +18,21 @@ SkillBridge turns a target role, a list of skills and a weekly time budget into 
 
 ## Build a plan
 
-1. [Choose a role](https://skillbridge-amjad.vercel.app/analyzer). Pick your skills manually or paste résumé and job excerpts. Review the keyword matches before saving.
-2. [Open your roadmap](https://skillbridge-amjad.vercel.app/roadmap). Expand **How to start**, complete an exercise and save a note or project link.
-3. [Build your portfolio](https://skillbridge-amjad.vercel.app/portfolio). Choose **Edit portfolio**, import your work and use **Print / Save PDF**.
+1. [Choose a role](https://skillbridge-amjad.vercel.app/analyzer). Read a text PDF up to 5 MB and 12 pages, paste a résumé excerpt or pick skills manually. Review suggested keywords before saving.
+2. [Open your roadmap](https://skillbridge-amjad.vercel.app/roadmap). Follow a guide, practice the exercise and record your result. Exercise times are estimates.
+3. [Find remote jobs](https://skillbridge-amjad.vercel.app/trends). SkillBridge ranks [Remotive](https://remotive.com/) listings by skills you know or have practiced. Listings are delayed by at least 24 hours and refresh every seven hours. Use three dashes on their own line to compare pasted descriptions.
+4. [Practice interviews](https://skillbridge-amjad.vercel.app/mentors) and review your answers. The optional AI coach uses [Qwen 2.5](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) locally for résumé and interview feedback. The first download is about 790 MB. It needs a modern browser with sufficient memory. Check generated suggestions for mistakes. Keyword matching works independently.
+5. [Build a portfolio](https://skillbridge-amjad.vercel.app/portfolio). Import your evidence, review the fields and print a PDF. Signed-in users can publish a snapshot and revoke its public link.
 
-[Compare job descriptions](https://skillbridge-amjad.vercel.app/trends) by separating them with a line containing `---`. Browse [practice projects](https://skillbridge-amjad.vercel.app/projects) or rehearse [interview questions](https://skillbridge-amjad.vercel.app/mentors).
+## Accounts and privacy
 
-The analyzer uses a fixed skill catalog. It can miss keywords and cannot verify proficiency. Time estimates cover the exercises only.
+Guests save work in this browser. [Create an account](https://skillbridge-amjad.vercel.app/login) to sync a private plan, notes and portfolio across devices. Use **Import guest workspace** to replace your cloud workspace with the guest copy. Reload on other devices to see changes. Email is a login identifier. Email verification and password resets are unavailable.
 
-## Your data
-
-No account is required. Pasted text is processed in the browser and excluded from saved plans. Plans, notes and portfolio details stay in local storage on this browser profile. Save a PDF before clearing storage or switching devices. [Settings](https://skillbridge-amjad.vercel.app/settings) includes a delete option.
+The app processes PDFs, pasted text and interview answers locally. The AI download contacts Hugging Face. Only publish fields you want anyone with the link to see. Public pages stay unchanged until you republish or revoke the link. Delete the account from **My account** and guest data from **Settings**.
 
 ## Run locally
 
-Use Node.js 24 and npm. No API keys or database setup are required.
+Use Node.js 24 and npm. Guest mode works without a database.
 
 ```bash
 git clone https://github.com/AmjadAzward/skillbridge.git
@@ -41,8 +41,12 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Run `node --test tests/*.test.mjs` to check matching and scheduling. To check the production version, stop the development server and run `npm run lint`, `npm run build` and `npm start`.
+Open [localhost:3000](http://localhost:3000). Run `npm test` to check matching and scheduling. To check the production version, stop the development server and run `npm run lint`, `npm run build` and `npm start`.
 
 ## Deploy
 
-Import the repository into Vercel and use the default Next.js settings. The connected project deploys pushes to `main` automatically.
+Use the default Next.js settings. The build copies the browser workers and WebAssembly runtime into `public/runtime/`.
+
+- For accounts, set the server-only `DATABASE_URL` to a Neon Postgres connection string. Run `node --env-file=.env.local scripts/database.mjs` with that URL in the ignored file to initialize the private schema. Use separate databases for development and production.
+- For optional Google login, create a Google Identity Services web client and authorize the exact site origin. Set `NEXT_PUBLIC_GOOGLE_CLIENT_ID` and rebuild. Google and email credentials create separate identities. Never put a client secret in a public variable.
+- Deploy to Vercel over HTTPS. The connected production project deploys pushes to `main`. Local database testing uses HTTP on localhost.

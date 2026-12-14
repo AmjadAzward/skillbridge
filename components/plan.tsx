@@ -1,12 +1,12 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
-import { useLocalValue } from "@/lib/hooks";
+import { useWorkspaceValue } from "./account";
 import type { Plan } from "@/lib/career";
 
 const Context = createContext<[Plan | null, (plan: Plan | null) => void] | null>(null);
 export function PlanProvider({ children }: { children: React.ReactNode }) {
-  const [plan, save] = useLocalValue<Plan | null>("skillbridge.plan.v1", null);
+  const [plan, save] = useWorkspaceValue<Plan | null>("skillbridge.plan.v1", null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const warn = () => setFailed(true);

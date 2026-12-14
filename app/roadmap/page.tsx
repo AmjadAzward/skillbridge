@@ -1,4 +1,5 @@
 "use client";
+import { guides } from "@/lib/resources";
 import Link from "next/link";
 import { Start, usePlan } from "@/components/plan";
 import { schedule, toggle, tips } from "@/lib/career";
@@ -38,6 +39,14 @@ export default function Roadmap() {
           </p>
           <h2 className="text-2xl font-bold">{skill}</h2>
           <p className="leading-relaxed">{task}</p>
+          <a
+            href={guides[skill][1]}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-block font-semibold text-primary"
+          >
+            {guides[skill][0]} ↗
+          </a>
           <details className="rounded-xl bg-secondary/60 p-4">
             <summary className="cursor-pointer font-semibold">How to start</summary>
             <p className="mt-2 text-sm leading-relaxed">{tips[skill]}</p>

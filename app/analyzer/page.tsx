@@ -1,4 +1,6 @@
 "use client";
+import { Coach } from "@/components/coach";
+import { PdfReader } from "@/components/pdf";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
@@ -102,9 +104,10 @@ function Editor() {
               Find skills in text <span className="hint font-normal">(optional)</span>
             </h2>
             <p className="hint">
-              Paste relevant excerpts without personal details. Only selections and progress are saved in this
-              browser. Pasted text stays on this page.
+              Paste relevant excerpts without personal details. Only selections and progress are saved. Pasted
+              text stays on this page.
             </p>
+            <PdfReader apply={setResume} />
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="font-semibold">
                 Résumé or skills
@@ -145,6 +148,7 @@ function Editor() {
               {message ||
                 "Keyword matching can miss skills or pick up mentions you haven’t practiced. Review the results before saving."}
             </p>
+            <Coach role={role} resume={resume} posting={posting} />
           </section>
           {(
             [

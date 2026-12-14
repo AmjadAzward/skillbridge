@@ -94,7 +94,9 @@ export default function Dashboard() {
           </div>
         </section>
       </div>
-      <p className="hint">Your plan stays in this browser. Print your roadmap to keep a copy.</p>
+      <p className="hint">
+        Print your roadmap to keep a copy or share a finished portfolio from My portfolio.
+      </p>
     </div>
   );
 }

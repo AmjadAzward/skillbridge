@@ -1,4 +1,5 @@
 "use client";
+import { Coach } from "@/components/coach";
 import { useState } from "react";
 import { usePlan } from "@/components/plan";
 import { catalog } from "@/lib/career";
@@ -7,6 +8,7 @@ export default function Practice() {
   const [plan] = usePlan();
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState("");
+  const [followUp, setFollowUp] = useState("");
   const [review, setReview] = useState(false);
   const questions = (plan?.targets ?? []).map((skill) => [
     "Explain a decision you made using " + skill + ". What alternatives did you consider?",
@@ -26,7 +28,8 @@ export default function Practice() {
       "Describe the feedback, the change you made and what you learned.",
     ],
   );
-  const [question, hint] = questions[index];
+  const [baseQuestion, hint] = questions[index];
+  const question = followUp || baseQuestion;
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <h1 className="heading">Interview practice</h1>
@@ -56,12 +59,25 @@ export default function Practice() {
             onClick={() => {
               setAnswer("");
               setReview(false);
+              setFollowUp("");
               setIndex((index + 1) % questions.length);
             }}
           >
             Next question →
           </button>
         </div>
+        <Coach
+          followUp={(text) => {
+            setFollowUp(text);
+            setAnswer("");
+            setReview(false);
+            window.scrollTo(0, 0);
+          }}
+          key={question}
+          role={plan?.role ?? "general"}
+          question={question}
+          answer={answer}
+        />
         {review && (
           <div className="space-y-3 rounded-xl bg-secondary p-4">
             <h3 className="font-bold">
@@ -82,7 +98,7 @@ export default function Practice() {
         )}
       </section>
       <Link className="secondary-action" href="/portfolio">
-        Review portfolio examples
+        Review my portfolio
       </Link>
     </div>
   );

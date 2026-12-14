@@ -1,3 +1,4 @@
+import { AccountProvider } from "@/components/account";
 import { PlanProvider } from "@/components/plan";
 import { Navbar, PageContent } from "@/components/navbar";
 import Link from "next/link";
@@ -26,9 +27,11 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <div className="flex min-h-dvh flex-col">
             <Navbar />
-            <PlanProvider>
-              <PageContent>{children}</PageContent>
-            </PlanProvider>
+            <AccountProvider>
+              <PlanProvider>
+                <PageContent>{children}</PageContent>
+              </PlanProvider>
+            </AccountProvider>
             <footer className="border-t bg-secondary/30 print:hidden">
               <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-9 sm:px-8 md:flex-row md:items-center md:justify-between">
                 <div>
@@ -54,6 +57,9 @@ export default function RootLayout({
                   </Link>
                   <Link className="hover:text-primary" href="/portfolio">
                     Portfolio
+                  </Link>
+                  <Link className="hover:text-primary" href="/login">
+                    Account
                   </Link>
                   <Link className="hover:text-primary" href="/settings">
                     Settings

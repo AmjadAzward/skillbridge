@@ -1,18 +1,19 @@
 "use client";
 import { useState } from "react";
 import { usePlan } from "@/components/plan";
-import { useLocalValue } from "@/lib/hooks";
+import { useWorkspaceValue } from "@/components/account";
+import { Publish } from "@/components/publish";
 import Link from "next/link";
 
 export default function Portfolio() {
   const [plan] = usePlan();
-  const [name, setName] = useLocalValue("portfolio.name", "");
-  const [contact, setContact] = useLocalValue("portfolio.contact", "");
-  const [title, setTitle] = useLocalValue("portfolio.title", "");
-  const [skills, setSkills] = useLocalValue("portfolio.skills", "");
-  const [education, setEducation] = useLocalValue("portfolio.education", "");
-  const [projects, setProjects] = useLocalValue("portfolio.projects", "");
-  const [certs, setCerts] = useLocalValue("portfolio.certificates", "");
+  const [name, setName] = useWorkspaceValue("portfolio.name", "");
+  const [contact, setContact] = useWorkspaceValue("portfolio.contact", "");
+  const [title, setTitle] = useWorkspaceValue("portfolio.title", "");
+  const [skills, setSkills] = useWorkspaceValue("portfolio.skills", "");
+  const [education, setEducation] = useWorkspaceValue("portfolio.education", "");
+  const [projects, setProjects] = useWorkspaceValue("portfolio.projects", "");
+  const [certs, setCerts] = useWorkspaceValue("portfolio.certificates", "");
   const [edit, setEdit] = useState(false);
   const fields = [
     ["Name", name, setName],
@@ -31,8 +32,8 @@ export default function Portfolio() {
       <div className="space-y-4 print:hidden">
         <h1 className="heading">My portfolio</h1>
         <p className="hint">
-          Only include information you want to share. Edits stay in this browser. Review the preview before
-          using Print → Save as PDF.
+          Only include information you want to share. Publishing is optional. Review the preview before using
+          Print → Save as PDF.
         </p>
         <div className="flex flex-wrap gap-3">
           <button className="action" onClick={() => setEdit(!edit)}>
@@ -42,6 +43,9 @@ export default function Portfolio() {
             Print / Save PDF
           </button>
         </div>
+      </div>
+      <div className="print:hidden">
+        <Publish name={name} />
       </div>
       {edit && (
         <section className="panel space-y-4 print:hidden">

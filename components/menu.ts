@@ -15,7 +15,7 @@ export const menuItems = [
   { icon: FileSearch, label: "Resume Analyzer", shortLabel: "Analyzer", href: "/analyzer" },
   { icon: Map, label: "Skill Roadmap", shortLabel: "Roadmap", href: "/roadmap" },
   { icon: Briefcase, label: "Practice Projects", shortLabel: "Projects", href: "/projects" },
-  { icon: TrendingUp, label: "Compare Jobs", shortLabel: "Jobs", href: "/trends" },
+  { icon: TrendingUp, label: "Remote Jobs", shortLabel: "Jobs", href: "/trends" },
   { icon: UserCircle, label: "My Portfolio", shortLabel: "Portfolio", href: "/portfolio" },
   { icon: MessageSquare, label: "Interview Practice", shortLabel: "Interview", href: "/mentors" },
   { icon: Settings, label: "Settings", shortLabel: "Settings", href: "/settings" },

@@ -1,4 +1,5 @@
 "use client";
+import { Jobs } from "@/components/jobs";
 import { useState } from "react";
 import { detect, skills } from "@/lib/career";
 import { usePlan } from "@/components/plan";
@@ -18,8 +19,11 @@ export default function Compare() {
     .sort((a, b) => b.count - a.count);
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <p className="eyebrow">Job comparison</p>
-      <h1 className="heading">What do these jobs have in common?</h1>
+      <Jobs />
+      <p id="compare" className="eyebrow scroll-mt-24">
+        Job comparison
+      </p>
+      <h2 className="heading">What do these jobs have in common?</h2>
       <p className="hint">
         Paste job descriptions separated by a line with three dashes (---). Each skill counts once per
         posting. Results reflect only your sample. Text is discarded when you leave.

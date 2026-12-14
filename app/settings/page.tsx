@@ -1,10 +1,13 @@
 "use client";
 
+import Link from "next/link";
+import { useAccount } from "@/components/account";
 import { useTheme } from "next-themes";
 import { useHasMounted } from "@/lib/hooks";
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
+  const { account } = useAccount();
   const mounted = useHasMounted();
   return (
     <>
@@ -26,17 +29,24 @@ export default function SettingsPage() {
         </div>
       </fieldset>
       <section className="panel mt-8 max-w-xl space-y-4">
-        <h2 className="text-lg font-bold">Saved data</h2>
+        <h2 className="text-lg font-bold">Account and storage</h2>
+        <Link className="action" href="/login">
+          {account ? "Manage account or sign out" : "Sign in or register"}
+        </Link>
         <p className="hint">
-          Plans, notes and portfolio details are stored in this browser. Anyone using this browser profile can
-          see them. Clearing browser data removes them. Save a PDF before resetting.
+          Account data is stored in the cloud. Delete an account in My account, or revoke a public link in My
+          portfolio.
+        </p>
+        <p className="hint">
+          Guest plans, notes and portfolio details are stored in this browser. Anyone using this browser
+          profile can see them. Clearing browser data removes them. Save a PDF before resetting.
         </p>
         <button
           className="secondary-action text-red-600"
           onClick={() => {
             if (
               !window.confirm(
-                "Delete your SkillBridge plan, notes and portfolio from this browser? This cannot be undone.",
+                "Delete this browser’s guest plan and portfolio? Cloud accounts are unaffected. This cannot be undone.",
               )
             )
               return;
@@ -55,7 +65,7 @@ export default function SettingsPage() {
             window.location.reload();
           }}
         >
-          Delete my plan and portfolio
+          Delete guest data
         </button>
       </section>
     </>

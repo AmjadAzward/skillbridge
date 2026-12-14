@@ -11,7 +11,7 @@ import { menuItems } from "./menu";
 const sections = [
   ["#features", "Features"],
   ["#how-it-works", "How it works"],
-  ["#testimonials", "Success Stories"],
+  ["#resources", "Learning resources"],
 ];
 
 export function PageContent({ children }: { children: React.ReactNode }) {
@@ -59,7 +59,7 @@ function Navigation({ pathname }: { pathname: string }) {
         opener.current?.focus();
       }
     }
-    const desktop = matchMedia("(min-width: 1024px)");
+    const desktop = matchMedia("(min-width: 1280px)");
     const close = () => setPanel(null);
     desktop.addEventListener("change", close);
     document.addEventListener("pointerdown", dismiss);
@@ -101,7 +101,7 @@ function Navigation({ pathname }: { pathname: string }) {
         </Link>
         <nav
           aria-label="Main navigation"
-          className="hidden items-center text-sm font-medium lg:flex xl:gap-1"
+          className="hidden items-center text-sm font-medium xl:flex xl:gap-1"
         >
           {home
             ? sectionLinks
@@ -133,6 +133,9 @@ function Navigation({ pathname }: { pathname: string }) {
           >
             {dark ? <Sun size={20} /> : <Moon size={20} />}
           </button>
+          <Link className="hidden sm:inline-block text-sm font-semibold px-1" href="/login">
+            Account
+          </Link>
           {home && (
             <Link
               href="/dashboard"
@@ -142,7 +145,7 @@ function Navigation({ pathname }: { pathname: string }) {
             </Link>
           )}
           <button
-            className={buttonStyle + " lg:hidden"}
+            className={buttonStyle + " xl:hidden"}
             aria-label={panel === "menu" ? "Close menu" : "Open menu"}
             aria-expanded={panel === "menu"}
             aria-controls="mobile-nav"
@@ -169,6 +172,11 @@ function Navigation({ pathname }: { pathname: string }) {
               />
             )}
             {home && panel === "menu" && <div className="mb-2 grid border-b pb-2">{sectionLinks}</div>}
+            {panel === "menu" && (
+              <Link href="/login" onClick={() => setPanel(null)} className={linkStyle}>
+                Account
+              </Link>
+            )}
             {matches.map(({ icon: Icon, href, label }) => (
               <Link
                 key={href}
