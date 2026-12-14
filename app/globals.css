@@ -144,3 +144,15 @@
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
+
+@media print {
+  body:has(#resume-preview), body:has(#resume-preview) main {
+    background: white;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    color-scheme: light;
+  }
+  #resume-preview { font-size: 11pt; line-height: 1.4; }
+  #resume-preview h2, #resume-preview h3 { break-after: avoid; }
+}

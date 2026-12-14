@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
     !req.headers.get("content-type")?.startsWith("application/json")
   )
     return fail("Invalid request", 403);
-  if (Number(req.headers.get("content-length")) > 400000) return fail("Data too large", 413);
+  if (Number(req.headers.get("content-length")) > 1800000) return fail("Data too large", 413);
   try {
     const body = await req.json();
     const { action } = body;

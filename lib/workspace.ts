@@ -1,4 +1,5 @@
 import { roles, skills, type Plan } from "./career";
+import { privateKeys, validTools, type PrivateData } from "./tools";
 export const planKey = "skillbridge.plan.v1";
 export const profile = {
   "portfolio.name": "Name",
@@ -10,7 +11,7 @@ export const profile = {
   "portfolio.certificates": "Certificates",
 };
 export type Snapshot = Partial<Record<keyof typeof profile, string>>;
-export type Workspace = Snapshot & { [planKey]?: Plan | null };
+export type Workspace = Snapshot & PrivateData & { [planKey]?: Plan | null };
 export type Account = {
   id: string;
   email: string;
@@ -21,9 +22,11 @@ export type Account = {
 
 export function valid(work: Workspace) {
   if (!work || typeof work !== "object" || Array.isArray(work)) return false;
+  if (!validTools(work, skills, roles)) return false;
   for (const [key, value] of Object.entries(work)) {
     if (
       key !== planKey &&
+      !privateKeys.some((k) => k === key) &&
       (!Object.hasOwn(profile, key) || typeof value !== "string" || value.length > 20000)
     )
       return false;

@@ -1,10 +1,13 @@
 "use client";
+import { day, type Activity } from "@/lib/tools";
+import { useWorkspaceValue } from "@/components/account";
 import { guides } from "@/lib/resources";
 import Link from "next/link";
 import { Start, usePlan } from "@/components/plan";
 import { schedule, toggle, tips } from "@/lib/career";
 export default function Roadmap() {
   const [plan, save] = usePlan();
+  const [dates, saveDates] = useWorkspaceValue<Activity>("completedOn", {});
   if (!plan) return <Start />;
   const tasks = schedule(plan);
   return (
@@ -17,12 +20,15 @@ export default function Roadmap() {
         Weeks start when you begin the plan. Split longer exercises across sessions. Tick an exercise once you
         can demonstrate the result.
       </p>
-      <div className="grid grid-cols-2 gap-2 max-sm:[&>button]:col-span-2 sm:flex sm:flex-wrap sm:gap-3 print:hidden">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 print:hidden">
         <Link href="/dashboard" className="action">
           See progress
         </Link>
         <Link className="secondary-action" href="/analyzer">
           Edit plan
+        </Link>
+        <Link className="secondary-action" href="/progress">
+          Analytics
         </Link>
         <button className="secondary-action" onClick={() => window.print()}>
           Print / Save PDF
@@ -68,7 +74,13 @@ export default function Roadmap() {
               className="size-5 accent-primary"
               type="checkbox"
               checked={complete}
-              onChange={() => save({ ...plan, done: toggle(plan.done, skill) })}
+              onChange={() => {
+                const updated = { ...dates };
+                if (complete) delete updated[skill];
+                else updated[skill] = day();
+                saveDates(updated);
+                save({ ...plan, done: toggle(plan.done, skill) });
+              }}
             />
             {complete ? "Completed" : "Mark complete"}
           </label>

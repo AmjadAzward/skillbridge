@@ -8,3 +8,17 @@ for (const name of [
   copyFileSync("node_modules/@huggingface/transformers/dist/" + name, "public/runtime/" + name);
 }
 copyFileSync("node_modules/pdfjs-dist/build/pdf.worker.min.mjs", "public/runtime/pdf.worker.min.mjs");
+
+import sharp from "sharp";
+for (const size of [192, 512]) {
+  await sharp("app/icon.svg", { density: 1152 })
+    .resize(size)
+    .png()
+    .toFile("public/runtime/app-" + size + ".png");
+}
+await sharp("app/icon.svg", { density: 1152 })
+  .resize(384)
+  .extend({ top: 64, bottom: 64, left: 64, right: 64, background: "#7c3aed" })
+  .flatten({ background: "#7c3aed" })
+  .png()
+  .toFile("public/runtime/maskable.png");

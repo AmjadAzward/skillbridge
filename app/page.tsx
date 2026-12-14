@@ -1,3 +1,4 @@
+import { ToolLinks } from "@/components/tool-links";
 import Link from "next/link";
 import { BrainCircuit, ArrowRight, Zap, Target, BarChart3 } from "lucide-react";
 
@@ -51,7 +52,9 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Feature Section */}
+      <div className="mx-auto max-w-6xl px-4 pb-12">
+        <ToolLinks />
+      </div>
       <section id="features" className="scroll-mt-16 px-4 sm:px-8 py-12 md:py-24 lg:py-32 bg-secondary/30">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-7 sm:mb-16">

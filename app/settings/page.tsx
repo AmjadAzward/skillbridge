@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useAccount } from "@/components/account";
+import { privateKeys } from "@/lib/tools";
 import { useTheme } from "next-themes";
 import { useHasMounted } from "@/lib/hooks";
 
@@ -38,19 +39,21 @@ export default function SettingsPage() {
           portfolio.
         </p>
         <p className="hint">
-          Guest plans, notes and portfolio details are stored in this browser. Anyone using this browser
-          profile can see them. Clearing browser data removes them. Save a PDF before resetting.
+          Guest plans, notes, résumés, applications, quiz results and portfolio details are stored in this
+          browser. Anyone using this browser profile can see them. Clearing browser data removes them. Save a
+          PDF before resetting.
         </p>
         <button
           className="secondary-action text-red-600"
           onClick={() => {
             if (
               !window.confirm(
-                "Delete this browser’s guest plan and portfolio? Cloud accounts are unaffected. This cannot be undone.",
+                "Delete this browser’s guest workspace including résumé and applications? Cloud accounts are unaffected. This cannot be undone.",
               )
             )
               return;
             for (const key of [
+              ...privateKeys,
               "skillbridge.plan.v1",
               "skillbridge.steps",
               "portfolio.name",

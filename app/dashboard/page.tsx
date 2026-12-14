@@ -1,11 +1,18 @@
 "use client";
 import Link from "next/link";
+import { ToolLinks } from "@/components/tool-links";
 import { Start, usePlan } from "@/components/plan";
 import { schedule } from "@/lib/career";
 import { ArrowRight, CalendarDays, Clock, CheckCircle } from "lucide-react";
 export default function Dashboard() {
   const [plan] = usePlan();
-  if (!plan) return <Start />;
+  if (!plan)
+    return (
+      <div className="space-y-6">
+        <Start />
+        <ToolLinks />
+      </div>
+    );
   const tasks = schedule(plan);
   const pending = tasks.filter((t) => !t.complete);
   const next = pending[0];
@@ -64,6 +71,7 @@ export default function Dashboard() {
           <ArrowRight size={18} />
         </Link>
       </section>
+      <ToolLinks />
       <div className="grid gap-5 md:grid-cols-2">
         <section className="panel space-y-4">
           <h2 className="text-xl font-bold">Skill coverage</h2>

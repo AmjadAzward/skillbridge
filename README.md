@@ -24,11 +24,21 @@ SkillBridge turns a target role, a list of skills and a weekly time budget into 
 4. [Practice interviews](https://skillbridge-amjad.vercel.app/mentors) and review your answers. The optional AI coach uses [Qwen 2.5](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) locally for résumé and interview feedback. The first download is about 790 MB. It needs a modern browser with sufficient memory. Check generated suggestions for mistakes. Keyword matching works independently.
 5. [Build a portfolio](https://skillbridge-amjad.vercel.app/portfolio). Import your evidence, review the fields and print a PDF. Signed-in users can publish a snapshot and revoke its public link.
 
+## Career tools
+
+| Tool | What you can do |
+| --- | --- |
+| [Résumé builder](https://skillbridge-amjad.vercel.app/resume) | Import details into empty fields, edit your draft and choose Print / Save PDF. |
+| [Application tracker](https://skillbridge-amjad.vercel.app/applications) | Save jobs from the feed or add your own. Track up to 100 jobs, add notes and filter follow-ups due today or earlier. Reminders appear in the tracker only. |
+| [Skill quizzes](https://skillbridge-amjad.vercel.app/quiz) | Try five questions per role, check explanations and revisit missed topics. |
+| [Progress](https://skillbridge-amjad.vercel.app/progress) | Review six weeks of dated exercise completions, your last 100 completed quizzes and current application stages. |
+| [Install app](https://skillbridge-amjad.vercel.app/install) | Add the planner to your home screen. Opening the workspace requires an internet connection. Offline navigation shows a reconnect page. |
+
 ## Accounts and privacy
 
-Guests save work in this browser. [Create an account](https://skillbridge-amjad.vercel.app/login) to sync a private plan, notes and portfolio across devices. Use **Import guest workspace** to replace your cloud workspace with the guest copy. Reload on other devices to see changes. Email is a login identifier. Email verification and password resets are unavailable.
+Guests save work in this browser. [Create an account](https://skillbridge-amjad.vercel.app/login) to sync a private plan, résumé, application tracker, quiz history, notes and portfolio across devices. Use **Import guest workspace** to replace your cloud workspace with the guest copy. Reload on other devices to see changes. Email is a login identifier. Email verification and password resets are unavailable.
 
-The app processes PDFs, pasted text and interview answers locally. The AI download contacts Hugging Face. Only publish fields you want anyone with the link to see. Public pages stay unchanged until you republish or revoke the link. Delete the account from **My account** and guest data from **Settings**.
+The app processes PDFs, pasted text and interview answers locally. The AI download contacts Hugging Face. Only portfolio fields are published when you explicitly share a snapshot. Résumé drafts, tracker notes and scores remain private. Public pages stay unchanged until you republish or revoke the link. Delete the account from **My account** and guest data from **Settings**.
 
 ## Run locally
 
@@ -41,7 +51,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Run `npm test` to check matching and scheduling. To check the production version, stop the development server and run `npm run lint`, `npm run build` and `npm start`.
+Open [localhost:3000](http://localhost:3000). Run `npm test` to check planning, assessment content, activity dates and workspace validation. To check the production version, stop the development server and run `npm run lint`, `npm run build` and `npm start`.
 
 ## Deploy
 

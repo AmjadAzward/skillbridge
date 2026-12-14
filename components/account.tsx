@@ -2,6 +2,7 @@
 import { createContext, useContext, useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { privateKeys } from "@/lib/tools";
 import { planKey, profile, valid, type Workspace, type Account } from "@/lib/workspace";
 import { useHasMounted } from "@/lib/hooks";
 
@@ -37,7 +38,7 @@ export function useAccount() {
 }
 export function guestData() {
   const data: Record<string, unknown> = {};
-  for (const key of [planKey, ...Object.keys(profile)]) {
+  for (const key of [planKey, ...privateKeys, ...Object.keys(profile)]) {
     const value = localStorage.getItem(key);
     if (value) data[key] = JSON.parse(value);
   }

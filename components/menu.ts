@@ -8,7 +8,19 @@ import {
   MessageSquare,
   Settings,
   BrainCircuit,
+  FileText,
+  ClipboardList,
+  GraduationCap,
+  ChartColumn,
+  Smartphone,
 } from "lucide-react";
+export const careerTools = [
+  { icon: FileText, label: "Résumé builder", shortLabel: "Résumé", href: "/resume" },
+  { icon: ClipboardList, label: "Application tracker", shortLabel: "Tracker", href: "/applications" },
+  { icon: GraduationCap, label: "Skill quizzes", shortLabel: "Quizzes", href: "/quiz" },
+  { icon: ChartColumn, label: "Progress analytics", shortLabel: "Progress", href: "/progress" },
+  { icon: Smartphone, label: "Install app", shortLabel: "Install", href: "/install" },
+];
 export const menuItems = [
   { icon: BrainCircuit, label: "Home", shortLabel: "Home", href: "/" },
   { icon: LayoutDashboard, label: "Dashboard", shortLabel: "Dashboard", href: "/dashboard" },

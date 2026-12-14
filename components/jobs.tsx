@@ -1,10 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useWorkspaceValue } from "./account";
+import { newApplication, type Application } from "@/lib/tools";
 import { usePlan } from "./plan";
 import type { Skill } from "@/lib/career";
 type Job = { title: string; company: string; url: string; location: string; date: string; skills: Skill[] };
 export function Jobs() {
   const [plan] = usePlan();
+  const [records, saveRecords] = useWorkspaceValue<Application[]>("applications", []);
   const [jobs, setJobs] = useState<Job[] | null>(null);
   const [query, setQuery] = useState("");
   const [count, setCount] = useState(6);
@@ -29,7 +33,12 @@ export function Jobs() {
     .sort((a, b) => matches(b).length - matches(a).length);
   return (
     <section className="space-y-4">
-      <h1 className="heading">Remote jobs</h1>
+      <div className="flex flex-wrap justify-between gap-3">
+        <h1 className="heading">Remote jobs</h1>
+        <Link href="/applications" className="secondary-action">
+          My tracker ({records.length})
+        </Link>
+      </div>
       <p className="hint">
         From{" "}
         <a className="underline" target="_blank" rel="noreferrer" href="https://remotive.com/">
@@ -84,6 +93,26 @@ export function Jobs() {
           >
             View job on Remotive ↗
           </a>
+          <div>
+            {records.some((a) => a.url === job.url) ? (
+              <Link href="/applications" className="secondary-action">
+                Saved · Open tracker
+              </Link>
+            ) : (
+              <button
+                className="secondary-action"
+                disabled={records.length >= 100}
+                onClick={() =>
+                  saveRecords([
+                    newApplication(job.company.trim().slice(0, 150), job.title.trim().slice(0, 150), job.url),
+                    ...records,
+                  ])
+                }
+              >
+                {records.length >= 100 ? "Tracker full" : "Save job"}
+              </button>
+            )}
+          </div>
         </article>
       ))}
       {results.length > count && (

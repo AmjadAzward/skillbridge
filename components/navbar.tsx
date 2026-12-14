@@ -6,7 +6,7 @@ import { BrainCircuit, CircleUser, Menu, Moon, Search, Sun, X } from "lucide-rea
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { useHasMounted } from "@/lib/hooks";
-import { menuItems } from "./menu";
+import { menuItems, careerTools } from "./menu";
 
 const sections = [
   ["#features", "Features"],
@@ -36,13 +36,23 @@ function Navigation({ pathname }: { pathname: string }) {
   const home = pathname === "/";
   const { resolvedTheme, setTheme } = useTheme();
   const dark = useHasMounted() && resolvedTheme === "dark";
-  const [panel, setPanel] = useState<"menu" | "search" | null>(null);
+  const [panel, setPanel] = useState<"menu" | "tools" | "search" | null>(null);
   const [query, setQuery] = useState("");
   const header = useRef<HTMLElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
-  const matches = menuItems.filter((item) => item.label.toLowerCase().includes(query.trim().toLowerCase()));
+  const normalize = (value: string) =>
+    value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  const matches =
+    panel === "tools"
+      ? careerTools
+      : [...menuItems, ...careerTools].filter((item) =>
+          normalize(item.label + " " + item.shortLabel).includes(normalize(query.trim())),
+        );
 
-  function toggle(kind: "menu" | "search", button: HTMLButtonElement) {
+  function toggle(kind: "menu" | "tools" | "search", button: HTMLButtonElement) {
     opener.current = button;
     setQuery("");
     setPanel(panel === kind ? null : kind);
@@ -117,6 +127,17 @@ function Navigation({ pathname }: { pathname: string }) {
                   {item.shortLabel}
                 </Link>
               ))}
+          <button
+            aria-expanded={panel === "tools"}
+            aria-controls="mobile-nav"
+            onClick={(e) => toggle("tools", e.currentTarget)}
+            className={
+              linkStyle +
+              (careerTools.some((item) => item.href === pathname) ? " text-primary bg-primary/10" : "")
+            }
+          >
+            Tools ▾
+          </button>
         </nav>
         <div className="flex items-center shrink-0 sm:gap-1">
           <button
@@ -160,7 +181,9 @@ function Navigation({ pathname }: { pathname: string }) {
         </div>
         {panel && (
           <nav
-            aria-label={panel === "menu" ? "Mobile navigation" : "Page search"}
+            aria-label={
+              panel === "menu" ? "Mobile navigation" : panel === "tools" ? "Career tools" : "Page search"
+            }
             id="mobile-nav"
             className="absolute inset-x-2 top-full mt-1 max-h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-2xl border bg-background p-3 text-sm font-medium shadow-xl sm:left-auto sm:w-96"
           >

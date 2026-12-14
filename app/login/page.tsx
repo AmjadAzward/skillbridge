@@ -50,8 +50,8 @@ export default function Login() {
         <>
           <p>{account.email}</p>
           <p className="hint">
-            Signed-in edits to your plan, notes and portfolio sync automatically. Reload on another device to
-            see saved changes. Guest data stays separate.
+            Your plan, résumé, portfolio, applications and quiz results sync automatically. Reload on another
+            device to see saved changes. Guest data stays separate.
           </p>
           <p role="status">{status || "Saved to cloud"}</p>
           <div className="flex flex-wrap gap-3">
@@ -78,7 +78,7 @@ export default function Login() {
                 }
                 if (
                   confirm(
-                    "Replace all private cloud content with the guest plan and portfolio on this device? The guest copy will remain here.",
+                    "Replace all private cloud content with this device’s guest workspace, including résumé, job tracker and quizzes? The guest copy will remain here.",
                   )
                 ) {
                   setMessage("");
@@ -97,7 +97,7 @@ export default function Login() {
               className="mt-4 text-red-600"
               disabled={busy || !!status}
               onClick={() => {
-                if (confirm("Permanently delete your account, cloud plan, portfolio and public link?"))
+                if (confirm("Permanently delete your account, entire cloud workspace and public link?"))
                   run({ action: "delete", id: account.id, revision: account.revision }, "/");
               }}
             >
