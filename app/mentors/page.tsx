@@ -13,7 +13,7 @@ export default function Practice() {
   const [followUp, setFollowUp] = useState("");
   const [review, setReview] = useState(false);
   const questions = (plan?.targets ?? []).map((skill) => [
-    skill + " · " + t("Explain a decision you made using this skill. What alternatives did you consider?"),
+    t(skill) + " · " + t("Explain a decision you made using this skill. What alternatives did you consider?"),
     catalog[skill][1],
   ]);
   questions.push(
@@ -38,7 +38,7 @@ export default function Practice() {
         <T v={"Interview practice"} />
       </h1>
       <p className="hint">
-        {plan?.role ?? t("General practice")}{" "}
+        {plan ? t(plan.role) : t("General practice")}{" "}
         {t("· Answer in your own words. Drafts are discarded when you change questions or leave this page.")}
       </p>
       <section className="panel space-y-5">
@@ -49,7 +49,7 @@ export default function Practice() {
         <textarea
           className="field"
           rows={6}
-          aria-label="Your answer"
+          aria-label={t("Your answer")}
           placeholder={t("What was the situation? What did you do? What changed?")}
           value={answer}
           onChange={(e) => setAnswer(e.target.value)}

@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/components/language";
+import { useLanguage, T } from "@/components/language";
 import { useState } from "react";
 import { usePlan } from "@/components/plan";
 import { useWorkspaceValue } from "@/components/account";
@@ -7,6 +7,8 @@ import { Publish } from "@/components/publish";
 import Link from "next/link";
 
 export default function Portfolio() {
+  const { t } = useLanguage();
+
   const [plan] = usePlan();
   const [name, setName] = useWorkspaceValue("portfolio.name", "");
   const [contact, setContact] = useWorkspaceValue("portfolio.contact", "");
@@ -35,12 +37,13 @@ export default function Portfolio() {
           <T v={"My portfolio"} />
         </h1>
         <p className="hint">
-          Only include information you want to share. Publishing is optional. Review the preview before using
-          Print → Save as PDF.
+          {t(
+            "Only include information you want to share. Publishing is optional. Review the preview before using Print → Save as PDF.",
+          )}
         </p>
         <div className="grid gap-2 min-[370px]:grid-cols-2 sm:flex sm:flex-wrap sm:gap-3">
           <button className="action" onClick={() => setEdit(!edit)}>
-            {edit ? "Done" : "Edit portfolio"}
+            {edit ? t("Done") : t("Edit portfolio")}
           </button>
           <button className="secondary-action" disabled={empty} onClick={() => window.print()}>
             <T v={"Print / Save PDF"} />
@@ -55,7 +58,9 @@ export default function Portfolio() {
           {plan && (
             <div className="space-y-3">
               <p className="hint">
-                Import selected skills and completed exercise notes. Check that each claim reflects your work.
+                {t(
+                  "Import selected skills and completed exercise notes. Check that each claim reflects your work.",
+                )}
               </p>
               <button
                 className="secondary-action"
@@ -80,13 +85,13 @@ export default function Portfolio() {
                   );
                 }}
               >
-                Import from my plan
+                {t("Import from my plan")}
               </button>
             </div>
           )}
           {fields.map(([label, value, save], i) => (
             <label key={label} className="block font-semibold">
-              {label}
+              {t(label)}
               <textarea
                 rows={i === 4 ? 6 : i < 3 ? 1 : 2}
                 className="field"
@@ -100,13 +105,14 @@ export default function Portfolio() {
       )}
       {empty ? (
         <section className="panel print:hidden">
-          <h2 className="mb-3 text-xl font-bold">Build a portfolio from your work</h2>
+          <h2 className="mb-3 text-xl font-bold">{t("Build a portfolio from your work")}</h2>
           <p className="hint">
-            Start with your name, role and one project. Describe the problem, what you built and how you
-            checked the result.
+            {t(
+              "Start with your name, role and one project. Describe the problem, what you built and how you checked the result.",
+            )}
           </p>
           <Link className="mt-4 inline-block font-semibold text-primary" href="/projects">
-            Find a project →
+            {t("Find a project →")}
           </Link>
         </section>
       ) : (
@@ -120,7 +126,7 @@ export default function Portfolio() {
             ([label, value]) =>
               value.trim() && (
                 <section className="border-t pt-4" key={label}>
-                  <h3 className="mb-2 text-lg font-bold">{label}</h3>
+                  <h3 className="mb-2 text-lg font-bold">{t(label)}</h3>
                   <p className="leading-relaxed">{value}</p>
                 </section>
               ),

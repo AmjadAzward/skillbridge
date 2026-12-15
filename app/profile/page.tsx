@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/components/language";
+import { useLanguage, T } from "@/components/language";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useWorkspaceValue } from "@/components/account";
@@ -11,6 +11,8 @@ export default function Profile() {
   return useHasMounted() ? <Setup /> : null;
 }
 function Setup() {
+  const { t } = useLanguage();
+
   const [plan, save] = usePlan();
   const [profile, update] = useWorkspaceValue<Learner>("learner", { name: "", goal: "", color: accents[0] });
   const [draft, set] = useState(profile);
@@ -63,7 +65,7 @@ function Setup() {
           <button
             key={color}
             type="button"
-            aria-label={["Indigo", "Green", "Pink", "Blue"][i]}
+            aria-label={t(["Indigo", "Green", "Pink", "Blue"][i])}
             aria-pressed={draft.color === color}
             style={{ background: color }}
             className="size-9 rounded-full aria-pressed:ring-2 ring-offset-2"
@@ -75,7 +77,7 @@ function Setup() {
         <T v={"My goal"} />
         <input
           className="field"
-          placeholder="Land my first internship"
+          placeholder={t("Land my first internship")}
           maxLength={200}
           value={draft.goal}
           onChange={(e) => set({ ...draft, goal: e.target.value })}
@@ -86,7 +88,9 @@ function Setup() {
           <T v={"Target role"} />
           <select className="field" value={role} onChange={(e) => choose(e.target.value as Role)}>
             {roles.map((r) => (
-              <option key={r}>{r}</option>
+              <option value={r} key={r}>
+                {t(r)}
+              </option>
             ))}
           </select>
         </label>
@@ -116,13 +120,15 @@ function Setup() {
               aria-pressed={known.includes(s)}
               onClick={() => select(toggle(known, s))}
             >
-              {s}
+              {t(s)}
             </button>
           ))}
         </div>
       </fieldset>
       {plan && role !== plan.role && (
-        <p className="hint">Changing roles replaces your target list. Completed skills and notes are kept.</p>
+        <p className="hint">
+          {t("Changing roles replaces your target list. Completed skills and notes are kept.")}
+        </p>
       )}
       <button className="action">
         <T v={"Save and open dashboard"} />

@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/components/language";
+import { useLanguage, T } from "@/components/language";
 import { useState } from "react";
 import { Download, FileText } from "lucide-react";
 import { useWorkspaceValue, guestData, useAccount } from "@/components/account";
@@ -21,6 +21,8 @@ const hints: Resume = {
   certificates: "Certificate · Issuer · Year",
 };
 export default function ResumeBuilder() {
+  const { t } = useLanguage();
+
   const [style, choose] = useWorkspaceValue<(typeof styles)[number]>("resumeStyle", "Classic");
   const [resume, save] = useWorkspaceValue<Resume>("resume", {});
   const [plan] = usePlan();
@@ -60,8 +62,9 @@ export default function ResumeBuilder() {
           <T v={"Résumé builder"} />
         </h1>
         <p className="hint">
-          Your draft is private. Use a single-column layout with standard headings and selectable text. Blank
-          sections are omitted.
+          {t(
+            "Your draft is private. Use a single-column layout with standard headings and selectable text. Blank sections are omitted.",
+          )}
         </p>
         <div className="flex flex-wrap gap-2">
           <button className="action" disabled={!filled} onClick={() => window.print()}>
@@ -69,14 +72,15 @@ export default function ResumeBuilder() {
             <T v="Print / Save PDF" />
           </button>
           <button className="secondary-action" onClick={importDetails}>
-            Import plan & portfolio
+            {t("Import plan & portfolio")}
           </button>
           <a className="secondary-action lg:hidden" href="#resume-preview">
-            Preview ↓
+            {t("Preview ↓")}
           </a>
         </div>
         <p className="hint" role="status">
-          {message || "Choose Save as PDF in the print dialog and turn off browser headers and footers."}
+          {t(message) ||
+            t("Choose Save as PDF in the print dialog and turn off browser headers and footers.")}
         </p>
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] print:block">
@@ -85,7 +89,9 @@ export default function ResumeBuilder() {
             <T v={"Template"} />
             <select className="field" value={style} onChange={(e) => choose(e.target.value as typeof style)}>
               {styles.map((s) => (
-                <option key={s}>{s}</option>
+                <option value={s} key={s}>
+                  {t(s)}
+                </option>
               ))}
             </select>
           </label>
@@ -96,11 +102,11 @@ export default function ResumeBuilder() {
           />
           {keys.map((key, i) => (
             <label key={key} className="block text-sm font-semibold">
-              <T v={resumeLabels[key]} />
+              {t(resumeLabels[key])}
               <textarea
                 className="field"
                 rows={i < 2 ? 1 : key === "experience" ? 7 : key === "projects" ? 5 : 3}
-                placeholder={hints[key]}
+                placeholder={t(hints[key] ?? "")}
                 maxLength={5000}
                 value={resume[key] ?? ""}
                 onChange={(e) => {
@@ -112,13 +118,13 @@ export default function ResumeBuilder() {
           ))}
           <div className="flex flex-wrap gap-3">
             <a href="#resume-preview" className="action lg:hidden">
-              Preview résumé
+              {t("Preview résumé")}
             </a>
             <button
               className="secondary-action"
               disabled={!filled}
               onClick={() => {
-                if (confirm("Clear the private résumé draft? Your portfolio stays unchanged.")) {
+                if (confirm(t("Clear the private résumé draft? Your portfolio stays unchanged."))) {
                   save({});
                   setMessage("");
                 }
@@ -136,7 +142,7 @@ export default function ResumeBuilder() {
           {!filled && (
             <div className="py-12 text-center text-slate-500">
               <FileText className="mx-auto mb-4" size={36} />
-              Your résumé will appear here as you type.
+              {t("Your résumé will appear here as you type.")}
             </div>
           )}
           <h2 className="text-3xl font-bold tracking-tight">{resume.name}</h2>
@@ -150,7 +156,7 @@ export default function ResumeBuilder() {
               resume[key]?.trim() && (
                 <section className="mt-5" key={key}>
                   <h3 className="mb-2 break-after-avoid border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider">
-                    {resumeLabels[key]}
+                    {t(resumeLabels[key])}
                   </h3>
                   {resume[key].split(/\n\s*\n/).map((para, i) => (
                     <p key={i} className="mb-2 break-inside-avoid">
@@ -164,10 +170,10 @@ export default function ResumeBuilder() {
       </div>
       <div className="flex flex-wrap gap-2 print:hidden">
         <button disabled={!filled} className="action" onClick={() => window.print()}>
-          Export résumé PDF
+          {t("Export résumé PDF")}
         </button>
         <Link href="/applications" className="secondary-action">
-          Track applications →
+          {t("Track applications →")}
         </Link>
       </div>
     </div>

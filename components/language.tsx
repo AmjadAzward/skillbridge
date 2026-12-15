@@ -1,4 +1,5 @@
 "use client";
+import ui from "@/lib/interface.json";
 import learning from "@/lib/learning.json";
 import { useSyncExternalStore } from "react";
 const entries = new Map(
@@ -137,9 +138,13 @@ Delete guest data|අමුත්තාගේ දත්ත මකන්න|வ�
     }),
 );
 for (const [key, pair] of Object.entries(learning)) if (!entries.has(key)) entries.set(key, pair);
+for (const [key, pair] of Object.entries(ui)) entries.set(key, pair);
+let temporary: string | undefined;
 function read() {
+  if (temporary) return temporary;
   try {
-    return localStorage.getItem("language") || "en";
+    const value = localStorage.getItem("language");
+    return value === "si" || value === "ta" ? value : "en";
   } catch {
     return "en";
   }
@@ -150,21 +155,32 @@ function subscribe(fn: () => void) {
 }
 export function useLanguage() {
   const lang = useSyncExternalStore(subscribe, read, () => "en");
-  const t = (key: string) => entries.get(key.trim())?.[lang === "si" ? 0 : lang === "ta" ? 1 : 2] ?? key;
+  const t = (key: string) => {
+    if (lang === "en") return key;
+    const translated = (entries.get(key.trim()) ?? entries.get(key.trim().replace(/\s+/g, " ")))?.[
+      lang === "si" ? 0 : 1
+    ];
+    return translated ? key.replace(key.trim(), () => translated) : key;
+  };
   return { lang, t };
 }
 export function T({ v }: { v: string }) {
   return useLanguage().t(v);
 }
 export function Language() {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   return (
     <select
-      aria-label="Language"
+      aria-label={t("Language")}
       className="rounded-xl border bg-background p-2 text-sm"
       value={lang}
       onChange={(e) => {
-        localStorage.setItem("language", e.target.value);
+        try {
+          localStorage.setItem("language", e.target.value);
+          temporary = undefined;
+        } catch {
+          temporary = e.target.value;
+        }
         window.dispatchEvent(new Event("storage"));
       }}
     >

@@ -157,7 +157,7 @@ export default function ProjectsPage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
               type="search"
-              aria-label="Search projects"
+              aria-label={t("Search projects")}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t("Search projects...")}
@@ -165,7 +165,7 @@ export default function ProjectsPage() {
             />
           </div>
           <select
-            aria-label="Difficulty"
+            aria-label={t("Difficulty")}
             value={difficulty}
             onChange={(event) => setDifficulty(event.target.value)}
             className="min-h-11 rounded-xl border bg-background p-2 text-base sm:text-sm"
@@ -217,7 +217,7 @@ export default function ProjectsPage() {
                   key={tag}
                   className="text-xs font-semibold bg-primary/5 text-primary px-2 py-1 rounded-md"
                 >
-                  {tag}
+                  {t(tag)}
                 </span>
               ))}
             </div>
@@ -225,7 +225,7 @@ export default function ProjectsPage() {
             <div className="flex items-center justify-between flex-wrap gap-2 border-t pt-6">
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                  {match(project) ? match(project) + " " + t("target skills") : project.category}
+                  {match(project) ? match(project) + " " + t("target skills") : t(project.category)}
                 </div>
                 <div className="text-xs font-medium text-muted-foreground">{t(project.duration)}</div>
               </div>
@@ -237,7 +237,7 @@ export default function ProjectsPage() {
                   {t(
                     "Build a working prototype. Include setup instructions, a demo of the main workflow and one test case.",
                   )}{" "}
-                  {project.tags.join(", ")}
+                  {project.tags.map(t).join(", ")}
                 </p>
               </details>
             </div>

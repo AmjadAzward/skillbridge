@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/components/language";
+import { useLanguage, T } from "@/components/language";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Script from "next/script";
@@ -11,6 +11,8 @@ type Gsi = {
   renderButton: (element: HTMLElement, options: object) => void;
 };
 export default function Login() {
+  const { t, lang } = useLanguage();
+
   const { account, status, enabled, replace } = useAccount();
   const [register, setRegister] = useState(false);
   const [message, setMessage] = useState("");
@@ -35,8 +37,9 @@ export default function Login() {
       client_id: client,
       callback: ({ credential }) => run({ action: "google", credential }, "/login"),
     });
-    g.renderButton(target.current, { theme: "outline", size: "large" });
-  }, [loaded]);
+    target.current.replaceChildren();
+    g.renderButton(target.current, { locale: lang, theme: "outline", size: "large" });
+  }, [lang, loaded]);
   return (
     <div className="panel mx-auto max-w-lg space-y-5">
       <h1 className="heading">
@@ -44,7 +47,7 @@ export default function Login() {
       </h1>
       {!enabled ? (
         <p>
-          Cloud accounts are unavailable here.{" "}
+          {t("Cloud accounts are unavailable here.")}{" "}
           <Link href="/dashboard" className="text-primary">
             <T v={"Continue as guest"} />
           </Link>
@@ -52,22 +55,23 @@ export default function Login() {
       ) : account ? (
         <>
           <p>{account.email}</p>
-          <p>{account.verified ? "Verified email" : "Email not yet verified"}</p>
+          <p>{account.verified ? t("Verified email") : t("Email not yet verified")}</p>
           {account.provider === "email" && !account.verified && (
             <a className="secondary-action" href="/recover#verify">
-              Verify email
+              {t("Verify email")}
             </a>
           )}
           {account.admin && (
             <Link className="action" href="/admin">
-              Admin dashboard
+              {t("Admin dashboard")}
             </Link>
           )}
           <p className="hint">
-            Your plan, résumé, portfolio, applications and quiz results sync automatically. Reload on another
-            device to see saved changes. Guest data stays separate.
+            {t(
+              "Your plan, résumé, portfolio, applications and quiz results sync automatically. Reload on another device to see saved changes. Guest data stays separate.",
+            )}
           </p>
-          <p role="status">{status || "Saved to cloud"}</p>
+          <p role="status">{t(status) || t("Saved to cloud")}</p>
           <div className="flex flex-wrap gap-3">
             <Link href="/dashboard" className="action">
               <T v={"Dashboard"} />
@@ -92,7 +96,9 @@ export default function Login() {
                 }
                 if (
                   confirm(
-                    "Replace all private cloud content with this device’s guest workspace, including résumé, job tracker and quizzes? The guest copy will remain here.",
+                    t(
+                      "Replace all private cloud content with this device’s guest workspace, including résumé, job tracker and quizzes? The guest copy will remain here.",
+                    ),
                   )
                 ) {
                   setMessage("");
@@ -103,27 +109,28 @@ export default function Login() {
               }
             }}
           >
-            Import guest workspace
+            {t("Import guest workspace")}
           </button>
           <details className="border-t pt-4">
-            <summary className="cursor-pointer">Delete account</summary>
+            <summary className="cursor-pointer">{t("Delete account")}</summary>
             <button
               className="mt-4 text-red-600"
               disabled={busy || !!status}
               onClick={() => {
-                if (confirm("Permanently delete your account, entire cloud workspace and public link?"))
+                if (confirm(t("Permanently delete your account, entire cloud workspace and public link?")))
                   run({ action: "delete", id: account.id, revision: account.revision }, "/");
               }}
             >
-              Delete account and cloud data
+              {t("Delete account and cloud data")}
             </button>
           </details>
         </>
       ) : (
         <>
           <p className="hint">
-            Sync your plan across devices. Guest work stays separate until you choose to import it. Password
-            and Google sign-ins keep separate workspaces.
+            {t(
+              "Sync your plan across devices. Guest work stays separate until you choose to import it. Password and Google sign-ins keep separate workspaces.",
+            )}
           </p>
           <form
             className="space-y-4"
@@ -160,7 +167,7 @@ export default function Login() {
                 name="password"
                 minLength={12}
                 maxLength={128}
-                placeholder="12–128 characters"
+                placeholder={t("12–128 characters")}
                 autoComplete={register ? "new-password" : "current-password"}
               />
             </label>
@@ -179,7 +186,7 @@ export default function Login() {
           </button>
           {!register && (
             <Link className="block font-semibold text-primary" href="/recover">
-              Forgot password?
+              {t("Forgot password?")}
             </Link>
           )}
           {client && (
@@ -189,11 +196,11 @@ export default function Login() {
             </>
           )}
           <Link href="/dashboard" className="block hint">
-            Continue as guest →
+            {t("Continue as guest →")}
           </Link>
         </>
       )}
-      {message && <p role="alert">{message}</p>}
+      {message && <p role="alert">{t(message)}</p>}
     </div>
   );
 }

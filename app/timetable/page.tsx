@@ -14,12 +14,13 @@ export default function Timetable() {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <p className="eyebrow">
-        {plan.role} · {plan.hours} hours per week
+        {t(plan.role)} · {plan.hours} {t("hours per week")}
       </p>
       <h1 className="heading">{t("Weekly timetable")}</h1>
       <p>
-        Choose your study days. Week 1 starts with your next study week. Completing exercises recalculates the
-        remaining schedule.
+        {t(
+          "Choose your study days. Week 1 starts with your next study week. Completing exercises recalculates the remaining schedule.",
+        )}
       </p>
       <div className="flex flex-wrap gap-2 print:hidden">
         {days.map((name, i) => (
@@ -35,21 +36,21 @@ export default function Timetable() {
       </div>
       <div className="flex flex-wrap gap-2 print:hidden">
         <Link href="/profile" className="secondary-action">
-          Change weekly hours
+          {t("Change weekly hours")}
         </Link>
         <button className="secondary-action" onClick={() => window.print()}>
-          Print / Save PDF
+          {t("Print / Save PDF")}
         </button>
       </div>
       {!selected.length ? (
-        <p>Select at least one day.</p>
+        <p>{t("Select at least one day.")}</p>
       ) : !sessions.length ? (
-        <Link href="/projects">All exercises covered. Try a project.</Link>
+        <Link href="/projects">{t("All exercises covered. Try a project.")}</Link>
       ) : (
         sessions.map((s) => (
           <section key={s.week + "-" + s.day} className="panel break-inside-avoid space-y-2">
             <p className="eyebrow">
-              {t("Week")} {s.week} · {s.minutes} min
+              {t("Week")} {s.week} · {s.minutes} {t("min")}
             </p>
             <h2 className="text-xl font-bold">{t(days[s.day])}</h2>
             {s.parts.map((p) => (
@@ -58,7 +59,7 @@ export default function Timetable() {
                 key={p.skill}
                 href={"/roadmap#task-" + schedule(plan).findIndex((a) => a.skill === p.skill)}
               >
-                {p.skill} · {p.minutes} min
+                {t(p.skill)} · {p.minutes} {t("min")}
               </Link>
             ))}
           </section>

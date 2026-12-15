@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/components/language";
+import { useLanguage, T } from "@/components/language";
 import Link from "next/link";
 import { useWorkspaceValue } from "@/components/account";
 import { usePlan } from "@/components/plan";
@@ -22,6 +22,8 @@ function Bar({ label, value, total }: { label: string; value: number; total: num
   );
 }
 export default function Progress() {
+  const { t } = useLanguage();
+
   const [days] = useWorkspaceValue<string[]>("challengeDays", []);
   const [plan] = usePlan();
   const [attempts] = useWorkspaceValue<Attempt[]>("attempts", []);
@@ -40,27 +42,27 @@ export default function Progress() {
         <T v={"My progress"} />
       </h1>
       <p>
-        Daily challenges · {days.length} completed · {streak(days).current} day streak · Best{" "}
-        {streak(days).best}
+        {t("Daily challenges ·")} {days.length} {t("completed ·")} {streak(days).current}{" "}
+        {t("day streak · Best")} {streak(days).best}
       </p>
       <Link className="secondary-action" href="/certificates">
-        View certificates
+        {t("View certificates")}
       </Link>
       <div className="grid gap-3 sm:grid-cols-3">
         {[
-          ["Current plan", plan ? completed.length + " / " + tasks.length + " exercises" : "No plan yet"],
+          ["Current plan", plan ? completed.length + " / " + tasks.length + t(" exercises") : "No plan yet"],
           ["Quiz average", average === null ? "No quizzes yet" : average + "%"],
           ["Tracked jobs", jobs.length],
         ].map(([label, value]) => (
           <section key={label} className="panel">
-            <p className="hint">{label}</p>
-            <p className="mt-1 text-2xl font-bold">{value}</p>
+            <p className="hint">{t(String(label))}</p>
+            <p className="mt-1 text-2xl font-bold">{t(String(value))}</p>
           </section>
         ))}
       </div>
       <div className="grid items-start gap-5 md:grid-cols-2">
         <section className="panel space-y-5">
-          <h2 className="text-xl font-bold">Weekly completions</h2>
+          <h2 className="text-xl font-bold">{t("Weekly completions")}</h2>
           <div className="grid grid-cols-6 gap-2">
             {weeks.map((w) => (
               <div key={w.from} className="text-center">
@@ -76,43 +78,45 @@ export default function Progress() {
             ))}
           </div>
           <p className="hint">
-            Exercises completed across all plans, by week starting Monday. Earlier completions without a date
-            only count in plan totals.
+            {t(
+              "Exercises completed across all plans, by week starting Monday. Earlier completions without a date only count in plan totals.",
+            )}
           </p>
           <Link className="secondary-action" href={plan ? "/roadmap" : "/analyzer"}>
-            {plan ? "Open roadmap" : "Create a plan"}
+            {plan ? t("Open roadmap") : t("Create a plan")}
           </Link>
         </section>
         <section className="panel space-y-4">
-          <h2 className="text-xl font-bold">Application stages</h2>
+          <h2 className="text-xl font-bold">{t("Application stages")}</h2>
           {stages.map((stage) => (
             <Bar
               key={stage}
-              label={stage}
+              label={t(stage)}
               value={jobs.filter((j) => j.stage === stage).length}
               total={jobs.length}
             />
           ))}
           <Link className="secondary-action" href="/applications">
-            Track jobs
+            {t("Track jobs")}
           </Link>
         </section>
       </div>
       <section className="panel space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-bold">Quiz history</h2>
+          <h2 className="text-xl font-bold">{t("Quiz history")}</h2>
           <Link href="/quiz" className="action">
-            Take a quiz
+            {t("Take a quiz")}
           </Link>
         </div>
         <p className="hint">
-          Includes your last 100 finished attempts. Scores reflect these practice questions only.
+          {t("Includes your last 100 finished attempts. Scores reflect these practice questions only.")}
         </p>
         {attempts.map((a, i) => (
           <article key={i} className="space-y-2 border-t pt-4">
-            <Bar label={a.date + " · " + a.role} value={a.score} total={5} />
+            <Bar label={a.date + " · " + t(a.role)} value={a.score} total={5} />
             <p className="hint">
-              {a.score} of 5 correct{a.missed.length ? " · Review " + [...new Set(a.missed)].join(", ") : ""}
+              {a.score} {t("of 5 correct")}
+              {a.missed.length ? t(" · Review ") + [...new Set(a.missed)].map(t).join(", ") : ""}
             </p>
           </article>
         ))}

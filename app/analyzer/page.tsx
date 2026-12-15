@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/components/language";
+import { useLanguage, T } from "@/components/language";
 import { Ats } from "@/components/ats";
 import { Coach } from "@/components/coach";
 import { PdfReader } from "@/components/pdf";
@@ -17,6 +17,8 @@ export default function Analyzer() {
 }
 
 function Editor() {
+  const { t } = useLanguage();
+
   const [plan, save] = usePlan();
   const router = useRouter();
   const [role, setRole] = useState<Role>(plan?.role ?? roles[0]);
@@ -34,11 +36,14 @@ function Editor() {
     setKnown([...new Set([...known, ...found])]);
     setTargets([...new Set([...targets, ...requested])]);
     setMessage(
-      "Added matches to your selections. Résumé: " +
-        (found.join(", ") || "no matches") +
-        ". Job: " +
-        (requested.join(", ") || "no matches") +
-        ". Review each selection below.",
+      t("Added matches to your selections. Résumé: ") +
+        (found.map(t).join(", ") || t("no matches")) +
+        ". " +
+        t("Job") +
+        " · " +
+        (requested.map(t).join(", ") || t("no matches")) +
+        ". " +
+        t("Review each selection below."),
     );
   }
   return (
@@ -59,32 +64,32 @@ function Editor() {
       }}
     >
       <div>
-        <p className="eyebrow mb-3">Skill analyzer</p>
+        <p className="eyebrow mb-3">{t("Skill analyzer")}</p>
         <h1 className="heading">
           <T v="Build your learning plan" />
         </h1>
         <p className="mt-3 text-muted-foreground">
-          Start with a role, then adjust the suggested skills to match your goal.
+          {t("Start with a role, then adjust the suggested skills to match your goal.")}
         </p>
       </div>
       <nav
-        aria-label="Plan sections"
+        aria-label={t("Plan sections")}
         className="grid grid-cols-3 gap-1 rounded-2xl bg-secondary p-1 text-center text-sm font-medium lg:hidden"
       >
         <a className="flex min-h-11 items-center justify-center rounded-xl hover:bg-background" href="#known">
-          My skills
+          {t("My skills")}
         </a>
         <a
           className="flex min-h-11 items-center justify-center rounded-xl hover:bg-background"
           href="#targets"
         >
-          Targets
+          {t("Targets")}
         </a>
         <a
           className="flex min-h-11 items-center justify-center rounded-xl bg-background text-primary shadow-sm"
           href="#preview"
         >
-          Preview ↓
+          {t("Preview ↓")}
         </a>
       </nav>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -103,7 +108,9 @@ function Editor() {
                 }}
               >
                 {roles.map((r) => (
-                  <option key={r}>{r}</option>
+                  <option value={r} key={r}>
+                    {t(r)}
+                  </option>
                 ))}
               </select>
             </label>
@@ -120,28 +127,31 @@ function Editor() {
               />
             </label>
             <p className="hint sm:col-span-2">
-              Changing roles resets the target list. Your checked skills and completed exercises carry over.
+              {t(
+                "Changing roles resets the target list. Your checked skills and completed exercises carry over.",
+              )}
             </p>
           </section>
           <section className="panel space-y-4">
             <h2 className="text-xl font-bold">
-              Find skills in text <span className="hint font-normal">(optional)</span>
+              {t("Find skills in text")} <span className="hint font-normal">{t("(optional)")}</span>
             </h2>
             <p className="hint">
-              Paste relevant excerpts without personal details. Only selections and progress are saved. Pasted
-              text stays on this page.
+              {t(
+                "Paste relevant excerpts without personal details. Only selections and progress are saved. Pasted text stays on this page.",
+              )}
             </p>
             <PdfReader apply={setResume} />
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="font-semibold">
-                Résumé or skills
+                {t("Résumé or skills")}
                 <textarea
                   autoComplete="off"
                   spellCheck={false}
                   maxLength={50000}
                   className="field"
                   rows={4}
-                  placeholder="I built a React app with JavaScript…"
+                  placeholder={t("I built a React app with JavaScript…")}
                   value={resume}
                   onChange={(e) => setResume(e.target.value)}
                 />
@@ -154,7 +164,7 @@ function Editor() {
                   maxLength={50000}
                   className="field"
                   rows={4}
-                  placeholder="Experience with SQL and Python…"
+                  placeholder={t("Experience with SQL and Python…")}
                   value={posting}
                   onChange={(e) => setPosting(e.target.value)}
                 />
@@ -169,8 +179,10 @@ function Editor() {
               <T v={"Add detected skills"} />
             </button>
             <p className="hint" role="status">
-              {message ||
-                "Keyword matching can miss skills or pick up mentions you haven’t practiced. Review the results before saving."}
+              {t(message) ||
+                t(
+                  "Keyword matching can miss skills or pick up mentions you haven’t practiced. Review the results before saving.",
+                )}
             </p>
             <Ats text={resume} posting={posting} />
             <Coach role={role} resume={resume} posting={posting} />
@@ -196,9 +208,9 @@ function Editor() {
               id={title === "Skills I know" ? "known" : "targets"}
               className="panel min-w-0 scroll-mt-20"
             >
-              <legend className="sr-only">{title}</legend>
-              <h2 className="text-xl font-bold">{title}</h2>
-              <p className="hint mt-1 mb-4">{help}</p>
+              <legend className="sr-only">{t(title)}</legend>
+              <h2 className="text-xl font-bold">{t(title)}</h2>
+              <p className="hint mt-1 mb-4">{t(help)}</p>
               <div className="flex flex-wrap gap-2">
                 {skills.map((skill) => (
                   <button
@@ -209,7 +221,7 @@ function Editor() {
                     onClick={() => set(toggle(items, skill))}
                   >
                     <Check size={14} className={items.includes(skill) ? "" : "invisible"} />
-                    {skill}
+                    {t(skill)}
                   </button>
                 ))}
               </div>
@@ -218,16 +230,16 @@ function Editor() {
                 className="mt-3 min-h-11 text-sm font-semibold text-primary"
                 onClick={() => set(title === "Target skills" ? paths[role] : [])}
               >
-                {title === "Target skills" ? "Restore role suggestions" : "Clear known skills"}
+                {title === "Target skills" ? t("Restore role suggestions") : t("Clear known skills")}
               </button>
             </fieldset>
           ))}
         </div>
         <aside id="preview" className="panel scroll-mt-20 h-fit space-y-5 lg:sticky lg:top-24">
-          <p className="eyebrow">Plan preview</p>
-          <h2 className="text-2xl font-bold">{role}</h2>
+          <p className="eyebrow">{t("Plan preview")}</p>
+          <h2 className="text-2xl font-bold">{t(role)}</h2>
           <p>
-            {targets.length - missing.length} of {targets.length} target skills marked known
+            {targets.length - missing.length} {t("of")} {targets.length} {t("target skills marked known")}
           </p>
           <div className="h-2 overflow-hidden rounded-full bg-secondary">
             <div
@@ -237,16 +249,20 @@ function Editor() {
           </div>
           <p className="hint">
             {!targets.length
-              ? "Select at least one target skill."
+              ? t("Select at least one target skill.")
               : !missing.length
-                ? "All targets covered. Try a project to show what you know."
+                ? t("All targets covered. Try a project to show what you know.")
                 : missing.join(" · ")}
           </p>
           <p className="font-semibold">
-            {total} practice hours{" "}
-            {Number(hours) > 0 && total > 0 ? "· about " + Math.ceil(total / Number(hours)) + " weeks" : ""}
+            {total} {t("practice hours")}{" "}
+            {Number(hours) > 0 && total > 0
+              ? t("· about ") + Math.ceil(total / Number(hours)) + t(" weeks")
+              : ""}
           </p>
-          <p className="hint">Estimates cover the full exercise list. You can change your pace anytime.</p>
+          <p className="hint">
+            {t("Estimates cover the full exercise list. You can change your pace anytime.")}
+          </p>
           <button className="action w-full" disabled={!targets.length}>
             <T v={plan ? "Update my plan" : "Create my plan"} /> →
           </button>

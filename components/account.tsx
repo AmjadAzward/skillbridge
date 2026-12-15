@@ -1,5 +1,5 @@
 "use client";
-import { T } from "./language";
+import { useLanguage, T } from "./language";
 import { createContext, useContext, useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -49,6 +49,8 @@ export function guestData() {
 }
 
 export function AccountProvider({ children }: { children: React.ReactNode }) {
+  const { t } = useLanguage();
+
   const [account, setAccount] = useState<Account | null>(null);
   const [mailReady, setMailReady] = useState(false);
   const [phase, setPhase] = useState("loading");
@@ -145,13 +147,13 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     <Context.Provider value={store}>
       {!skip && phase === "failed" ? (
         <p className="panel m-6">
-          Account check failed.{" "}
+          {t("Account check failed.")}{" "}
           <button className="secondary-action" onClick={() => location.reload()}>
-            Retry
+            {t("Retry")}
           </button>
         </p>
       ) : !skip && phase === "loading" ? (
-        <p className="mx-auto p-10 hint">Loading workspace…</p>
+        <p className="mx-auto p-10 hint">{t("Loading workspace…")}</p>
       ) : (
         <>
           {!skip && pathname !== "/login" && (
@@ -159,14 +161,14 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
               {account ? (
                 <>
                   <span role="status" className="hint">
-                    {status || "Saved to cloud"}
+                    {t(status) || t("Saved to cloud")}
                   </span>
-                  {status && status !== "Saving…" && <button onClick={flush}>Retry save</button>}
+                  {status && status !== "Saving…" && <button onClick={flush}>{t("Retry save")}</button>}
                 </>
               ) : (
                 <span className="hint">
-                  <span className="sm:hidden">Guest · on device</span>
-                  <span className="hidden sm:inline">Guest · saved on this device</span>
+                  <span className="sm:hidden">{t("Guest · on device")}</span>
+                  <span className="hidden sm:inline">{t("Guest · saved on this device")}</span>
                 </span>
               )}
               <Link className="inline-flex items-center min-h-11 font-semibold text-primary" href="/login">

@@ -1,5 +1,5 @@
 // Only public learning material and the offline screen are cached.
-const cacheName = "skillbridge-offline-v2";
+const cacheName = "skillbridge-offline-v3";
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches

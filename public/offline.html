@@ -10,5 +10,15 @@ main{background:white;max-width:23rem;border-radius:1.5rem;padding:2rem}b{color:
 button{background:#6d28d9;color:white;border:0;border-radius:.75rem;padding:1rem 1.5rem;font:inherit;cursor:pointer}
 </style>
 </head>
-<body><main><b>SkillBridge</b><h1>You’re offline</h1><p>Reconnect to open your workspace. Check that recent changes synced before switching devices.</p><p><a href="/offline-study">Open offline lessons</a></p><button onclick="location.reload()">Try again</button></main></body>
+<body><main><b>SkillBridge</b><h1>You’re offline</h1><p>Reconnect to open your workspace. Check that recent changes synced before switching devices.</p><p><a href="/offline-study">Open offline lessons</a></p><button onclick="location.reload()">Try again</button></main><script>
+try {
+const lang=localStorage.getItem("language")
+const copy={si:["ඔබ නොබැඳිව සිටී","වැඩබිම විවෘත කිරීමට නැවත සම්බන්ධ වන්න. උපාංග මාරු කිරීමට පෙර වෙනස්කම් සමමුහුර්ත වී ඇත්දැයි බලන්න.","නොබැඳි පාඩම් විවෘත කරන්න","යළි උත්සාහ කරන්න"],ta:["இணைய இணைப்பு இல்லை","பணியிடத்தைத் திறக்க மீண்டும் இணையுங்கள். சாதனம் மாற்றும் முன் மாற்றங்கள் ஒத்திசைந்ததா பாருங்கள்.","இணையமில்லா பாடங்களைத் திற","மீண்டும் முயல்"]}[lang]
+if(Array.isArray(copy)){
+document.documentElement.lang=lang
+document.title=copy[0]+" · SkillBridge"
+;["h1","p","a","button"].forEach((tag,i)=>document.querySelector(tag).textContent=copy[i])
+}
+} catch {}
+</script></body>
 </html>

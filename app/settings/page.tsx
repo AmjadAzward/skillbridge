@@ -1,5 +1,5 @@
 "use client";
-import { T, Language } from "@/components/language";
+import { useLanguage, T, Language } from "@/components/language";
 
 import Link from "next/link";
 import { useAccount } from "@/components/account";
@@ -8,6 +8,8 @@ import { useTheme } from "next-themes";
 import { useHasMounted } from "@/lib/hooks";
 
 export default function SettingsPage() {
+  const { t } = useLanguage();
+
   const { theme, setTheme } = useTheme();
   const { account } = useAccount();
   const mounted = useHasMounted();
@@ -18,8 +20,8 @@ export default function SettingsPage() {
       </h1>
       <Language />
       <fieldset className="mt-8 max-w-xl rounded-3xl border p-6">
-        <legend className="px-2 text-lg font-bold">Appearance</legend>
-        <p className="mb-5 text-sm text-muted-foreground">Your theme is saved in this browser.</p>
+        <legend className="px-2 text-lg font-bold">{t("Appearance")}</legend>
+        <p className="mb-5 text-sm text-muted-foreground">{t("Your theme is saved in this browser.")}</p>
         <div className="flex flex-wrap gap-2">
           {["system", "light", "dark"].map((mode) => (
             <button
@@ -28,24 +30,25 @@ export default function SettingsPage() {
               onClick={() => setTheme(mode)}
               className="rounded-xl border px-4 py-3 font-medium capitalize aria-pressed:bg-primary aria-pressed:text-white"
             >
-              {mode}
+              {t(mode)}
             </button>
           ))}
         </div>
       </fieldset>
       <section className="panel mt-8 max-w-xl space-y-4">
-        <h2 className="text-lg font-bold">Account and storage</h2>
+        <h2 className="text-lg font-bold">{t("Account and storage")}</h2>
         <Link className="action" href="/login">
-          {account ? "Manage account or sign out" : "Sign in or register"}
+          {account ? t("Manage account or sign out") : t("Sign in or register")}
         </Link>
         <p className="hint">
-          Account data is stored in the cloud. Delete an account in My account, or revoke a public link in My
-          portfolio.
+          {t(
+            "Account data is stored in the cloud. Delete an account in My account, or revoke a public link in My portfolio.",
+          )}
         </p>
         <p className="hint">
-          Guest plans, notes, résumés, applications, quiz results and portfolio details are stored in this
-          browser. Anyone using this browser profile can see them. Clearing browser data removes them. Save a
-          PDF before resetting.
+          {t(
+            "Guest plans, notes, résumés, applications, quiz results and portfolio details are stored in this browser. Anyone using this browser profile can see them. Clearing browser data removes them. Save a PDF before resetting.",
+          )}
         </p>
         <button
           className="secondary-action text-red-600"

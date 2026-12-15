@@ -66,10 +66,10 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-7 sm:mb-16">
             <h2 className="text-2xl text-balance sm:text-4xl font-bold mb-4">
-              From a job posting to a portfolio
+              <T v={"From a job posting to a portfolio"} />
             </h2>
             <p className="text-muted-foreground text-lg">
-              Choose your goal, practice a skill and keep evidence of your work.
+              <T v={"Choose your goal, practice a skill and keep evidence of your work."} />
             </p>
           </div>
 
@@ -99,8 +99,12 @@ export default function LandingPage() {
                 <div className="bg-primary/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                   <feature.icon className="w-8 h-8 text-primary" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4">{feature.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
+                <h3 className="text-2xl font-bold mb-4">
+                  <T v={feature.title} />
+                </h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  <T v={feature.description} />
+                </p>
               </div>
             ))}
           </div>
@@ -133,9 +137,15 @@ export default function LandingPage() {
               href={href}
               className="group rounded-3xl border p-8 transition-colors hover:border-primary"
             >
-              <span className="font-bold text-primary">Step {index + 1}</span>
-              <h3 className="my-4 text-xl font-bold">{title}</h3>
-              <p className="leading-relaxed text-muted-foreground">{detail}</p>
+              <span className="font-bold text-primary">
+                <T v={"Step"} /> {index + 1}
+              </span>
+              <h3 className="my-4 text-xl font-bold">
+                <T v={title} />
+              </h3>
+              <p className="leading-relaxed text-muted-foreground">
+                <T v={detail} />
+              </p>
               <ArrowRight
                 aria-hidden="true"
                 className="mt-6 text-primary transition-transform group-hover:translate-x-1"
@@ -152,16 +162,28 @@ export default function LandingPage() {
           </h2>
           <div className="grid gap-5 md:grid-cols-3">
             <Link className="panel hover:border-primary" href="/roadmap">
-              <h3 className="text-xl font-bold">Study by skill</h3>
-              <p className="hint mt-3">Open the guide for each exercise on your roadmap.</p>
+              <h3 className="text-xl font-bold">
+                <T v={"Study by skill"} />
+              </h3>
+              <p className="hint mt-3">
+                <T v={"Open the guide for each exercise on your roadmap."} />
+              </p>
             </Link>
             <Link className="panel hover:border-primary" href="/mentors">
-              <h3 className="text-xl font-bold">Practice an interview</h3>
-              <p className="hint mt-3">Answer questions about your projects and review your reasoning.</p>
+              <h3 className="text-xl font-bold">
+                <T v={"Practice an interview"} />
+              </h3>
+              <p className="hint mt-3">
+                <T v={"Answer questions about your projects and review your reasoning."} />
+              </p>
             </Link>
             <Link className="panel hover:border-primary" href="/portfolio">
-              <h3 className="text-xl font-bold">Publish your work</h3>
-              <p className="hint mt-3">Build a portfolio, print a PDF or share a public link.</p>
+              <h3 className="text-xl font-bold">
+                <T v={"Publish your work"} />
+              </h3>
+              <p className="hint mt-3">
+                <T v={"Build a portfolio, print a PDF or share a public link."} />
+              </p>
             </Link>
           </div>
         </div>

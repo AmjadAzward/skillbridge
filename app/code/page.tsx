@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/components/language";
 import { useState, useRef, useEffect } from "react";
 import { useWorkspaceValue } from "@/components/account";
 import { T } from "@/components/language";
@@ -87,6 +88,8 @@ const challenges: { name: string; task: string; cases: [unknown, unknown][]; hin
 ];
 const initial = "function solve(input) {\n  return input;\n}";
 export default function Code() {
+  const { t } = useLanguage();
+
   const [solved, save] = useWorkspaceValue<number[]>("solved", []);
   const [index, choose] = useState(0);
   const [drafts, set] = useState<Record<number, string>>({});
@@ -126,7 +129,9 @@ export default function Code() {
   }
   return (
     <div className="space-y-5">
-      <p className="eyebrow">JavaScript · {solved.length} / 6 solved</p>
+      <p className="eyebrow">
+        JavaScript · {solved.length} {t("/ 6 solved")}
+      </p>
       <h1 className="heading">
         <T v="Coding challenges" />
       </h1>
@@ -142,17 +147,17 @@ export default function Code() {
               warn("");
             }}
           >
-            {c.name}
-            {solved.includes(i) ? " · Solved" : ""}
+            {t(c.name)}
+            {solved.includes(i) ? t(" · Solved") : ""}
           </button>
         ))}
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <section className="panel space-y-4">
-          <h2 className="text-xl font-bold">{task.name}</h2>
-          <p>{task.task}</p>
+          <h2 className="text-xl font-bold">{t(task.name)}</h2>
+          <p>{t(task.task)}</p>
           <textarea
-            aria-label="JavaScript solution"
+            aria-label={t("JavaScript solution")}
             disabled={busy}
             spellCheck={false}
             className="w-full rounded-xl bg-slate-950 text-teal-200 p-4 font-mono text-sm"
@@ -166,17 +171,19 @@ export default function Code() {
             }}
           />
           <button className="action" disabled={busy} onClick={test}>
-            {busy ? "Running…" : "Run tests"}
+            {busy ? t("Running…") : t("Run tests")}
           </button>
-          <p className="hint">Runs in an isolated browser worker. Only solved challenge numbers are saved.</p>
+          <p className="hint">
+            {t("Runs in an isolated browser worker. Only solved challenge numbers are saved.")}
+          </p>
           <details key={index}>
-            <summary>Hint</summary>
-            {task.hint}
+            <summary>{t("Hint")}</summary>
+            {t(task.hint)}
           </details>
         </section>
         <section className="panel space-y-4" aria-live="polite">
-          <h2 className="font-bold">Test cases</h2>
-          {error && <p role="alert">{error}</p>}
+          <h2 className="font-bold">{t("Test cases")}</h2>
+          {error && <p role="alert">{t(error)}</p>}
           {task.cases.map(([input, expected], i) => (
             <div key={i} className="border-t pt-3">
               <code>
@@ -184,7 +191,7 @@ export default function Code() {
               </code>
               {results.length > 0 && (
                 <p className="font-bold text-primary">
-                  {results[i] === JSON.stringify(expected) ? "Passed" : "Received " + results[i]}
+                  {results[i] === JSON.stringify(expected) ? t("Passed") : t("Received ") + results[i]}
                 </p>
               )}
             </div>

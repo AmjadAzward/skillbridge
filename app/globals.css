@@ -161,3 +161,19 @@
 #resume-preview[data-style="Editorial"] h3 {border-bottom:1px solid #701a45;color:#701a45;letter-spacing:.12em}
 #resume-preview[data-style="Technical"] h2 {color:#075985;border-left:5px solid;padding-left:12px}
 #resume-preview[data-style="Technical"] h3 {font-family:monospace;color:#075985;border-top:2px solid;padding-top:6px}
+
+html:is([lang="si"], [lang="ta"]) :is(main, footer, nav) {
+  overflow-wrap: anywhere;
+}
+html:is([lang="si"], [lang="ta"]) :is(.action, .secondary-action, .chip, select, button) {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.6;
+}
+html:is([lang="si"], [lang="ta"]) :is(h1, h2, h3, .eyebrow, .tracking-widest) {
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+html:is([lang="si"], [lang="ta"]) :is(p, label, summary) {
+  line-height: 1.75;
+}

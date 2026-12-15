@@ -15,7 +15,7 @@ export default function Roadmap() {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <p className="eyebrow">
-        {plan.role} · {plan.hours} {t("hours per week")}
+        {t(plan.role)} · {plan.hours} {t("hours per week")}
       </p>
       <h1 className="heading">
         <T v={"Your practice roadmap"} />
@@ -27,10 +27,10 @@ export default function Roadmap() {
       </p>
       <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 print:hidden">
         <Link className="secondary-action" href="/timetable">
-          Weekly timetable
+          {t("Weekly timetable")}
         </Link>
         <a className="secondary-action" href="/offline-study">
-          Offline lessons
+          {t("Offline lessons")}
         </a>
         <Link href="/dashboard" className="action">
           {t("See progress")}
@@ -54,7 +54,7 @@ export default function Roadmap() {
           <p className="eyebrow">
             {week.replace(/^Weeks?/, (w) => t(w))} · {hours} {t("hours")}
           </p>
-          <h2 className="text-2xl font-bold">{skill}</h2>
+          <h2 className="text-2xl font-bold">{t(skill)}</h2>
           <p className="leading-relaxed">{t(task)}</p>
           <a
             href={guides[skill][1]}

@@ -1,7 +1,7 @@
 "use client";
 import { T, useLanguage } from "@/components/language";
 import { useState } from "react";
-import {useSearchParams} from "next/navigation"
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useWorkspaceValue } from "@/components/account";
 import { usePlan } from "@/components/plan";
@@ -12,8 +12,10 @@ import { guides } from "@/lib/resources";
 export default function Quiz() {
   const { t } = useLanguage();
   const [plan] = usePlan();
-  const query=useSearchParams()
-  const [role, setRole] = useState<Role>(() => roles.find(r=>r===query.get("role"))??plan?.role??roles[0])
+  const query = useSearchParams();
+  const [role, setRole] = useState<Role>(
+    () => roles.find((r) => r === query.get("role")) ?? plan?.role ?? roles[0],
+  );
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [history, save] = useWorkspaceValue<Attempt[]>("attempts", []);
@@ -58,14 +60,16 @@ export default function Quiz() {
           }}
         >
           {roles.map((r) => (
-            <option key={r}>{r}</option>
+            <option value={r} key={r}>
+              {t(r)}
+            </option>
           ))}
         </select>
       </label>
       {index < quiz.length ? (
         <section className="panel space-y-5" key={role + index}>
           <p className="eyebrow">
-            {t("Question")} {index + 1} {t("of")} {quiz.length} · {quiz[index][0]}
+            {t("Question")} {index + 1} {t("of")} {quiz.length} · {t(quiz[index][0])}
           </p>
           <div className="flex gap-2">
             {quiz.map((q, i) => (
@@ -146,7 +150,7 @@ export default function Quiz() {
             <p>{t("Try a practice project to apply these skills.")}</p>
           )}
           <Link className="secondary-action" href="/certificates">
-            View certificates
+            {t("View certificates")}
           </Link>
           <div className="flex flex-wrap gap-3">
             <button className="secondary-action" onClick={reset}>

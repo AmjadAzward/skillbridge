@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/components/language";
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import Link from "next/link";
@@ -13,6 +14,8 @@ export default function Recover() {
   return useHasMounted() ? <Form /> : null;
 }
 function Form() {
+  const { t, lang } = useLanguage();
+
   const { account, enabled, mailReady } = useAccount();
   const [fragment] = useState(() => new URLSearchParams(location.hash.slice(1)));
   const verify = fragment.has("verify");
@@ -35,9 +38,10 @@ function Form() {
           show("Google account selected. Confirm below to continue.");
         },
       });
-      g.renderButton(target.current, { theme: "outline", size: "large" });
+      target.current.replaceChildren();
+      g.renderButton(target.current, { locale: lang, theme: "outline", size: "large" });
     }
-  }, [loaded, token]);
+  }, [lang, loaded, token]);
   async function send(link: boolean, password?: string) {
     wait(true);
     show("");
@@ -70,22 +74,23 @@ function Form() {
   }
   return (
     <section className="panel mx-auto max-w-lg space-y-5">
-      <h1 className="heading">{verify ? "Verify email" : "Reset password"}</h1>
+      <h1 className="heading">{verify ? t("Verify email") : t("Reset password")}</h1>
       {!enabled ? (
-        <p>Account service unavailable.</p>
+        <p>{t("Account service unavailable.")}</p>
       ) : verify && account?.provider !== "email" ? (
-        <p>Sign in to your password account and reopen your verification link.</p>
+        <p>{t("Sign in to your password account and reopen your verification link.")}</p>
       ) : (
         !done && (
           <>
             {!token && (
               <>
                 <p>
-                  Use the same Gmail or Google Workspace address as your password account. This confirms
-                  ownership without switching workspaces.
+                  {t(
+                    "Use the same Gmail or Google Workspace address as your password account. This confirms ownership without switching workspaces.",
+                  )}
                 </p>
                 <label className="block">
-                  Password account email
+                  {t("Password account email")}
                   <input
                     className="field"
                     type="email"
@@ -111,12 +116,13 @@ function Form() {
                 )}
                 {mailReady ? (
                   <button className="secondary-action" disabled={busy || !email} onClick={() => send(true)}>
-                    Email a secure link
+                    {t("Email a secure link")}
                   </button>
                 ) : (
                   <p className="hint">
-                    Email links are unavailable. Other email providers cannot use this method. For a
-                    Google-only account, use Google sign-in.
+                    {t(
+                      "Email links are unavailable. Other email providers cannot use this method. For a Google-only account, use Google sign-in.",
+                    )}
                   </p>
                 )}
               </>
@@ -137,7 +143,7 @@ function Form() {
                 {!verify && (
                   <>
                     <label className="block">
-                      New password (12–128 characters)
+                      {t("New password (12–128 characters)")}
                       <input
                         className="field"
                         name="password"
@@ -149,7 +155,7 @@ function Form() {
                       />
                     </label>
                     <label className="block">
-                      Repeat new password
+                      {t("Repeat new password")}
                       <input
                         className="field"
                         name="repeat"
@@ -163,20 +169,20 @@ function Form() {
                   </>
                 )}
                 <button className="action" disabled={busy || (!token && !email)}>
-                  {verify ? "Confirm email" : "Update password"}
+                  {verify ? t("Confirm email") : t("Update password")}
                 </button>
               </form>
             )}
           </>
         )
       )}
-      <p role="status">{message}</p>
+      <p role="status">{t(message)}</p>
       <a href="/login" className="secondary-action">
-        Back to account
+        {t("Back to account")}
       </a>
       {!verify && !done && (
         <Link href="/privacy" className="block hint">
-          Privacy
+          {t("Privacy")}
         </Link>
       )}
     </section>

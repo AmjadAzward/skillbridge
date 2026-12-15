@@ -16,7 +16,7 @@ SkillBridge turns a target role, a list of skills and a weekly time budget into 
 
 [![Example dashboard showing completed exercises, remaining practice time and the next task](docs/dashboard.png)](https://skillbridge-amjad.vercel.app/dashboard)
 
-[Guided setup](https://skillbridge-amjad.vercel.app/profile) saves a private display name, avatar colour, goal, role, skills and weekly hours. The dashboard offers daily challenges and tracks consecutive days. Switch common controls between English, Sinhala and Tamil on the home page or in Settings. Sinhala and Tamil practice exercises, hints, projects, interview prompts and quizzes use bundled machine translations. Code and technical names retain their original spelling. Third-party resources and generated coaching may be in English.
+[Guided setup](https://skillbridge-amjad.vercel.app/profile) saves a private display name, avatar colour, goal, role, skills and weekly hours. The dashboard offers daily challenges and tracks consecutive days. Choose English, Sinhala or Tamil on the home page, in Settings or in the footer. Offline lessons share the same preference. Switching languages preserves saved work and translates interface labels, forms, practice material and new letter templates. Some bundled learning text is machine-translated. External job listings, technical names and user-entered text retain their original wording. The optional coach requests the selected language, but model output can vary.
 
 ## Build a plan
 

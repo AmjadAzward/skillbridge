@@ -1,8 +1,10 @@
 "use client";
-import { T } from "@/components/language";
+import { useLanguage, T } from "@/components/language";
 import { useState } from "react";
 import Link from "next/link";
 export default function Feedback() {
+  const { t } = useLanguage();
+
   const [busy, set] = useState(false);
   const [status, show] = useState("");
   return (
@@ -25,7 +27,7 @@ export default function Feedback() {
             return;
           }
           form.reset();
-          show("Thank you. Reference " + data.id);
+          show(t("Thank you. Reference ") + data.id);
         } catch {
           show("Could not send feedback. Check your connection and try again.");
         } finally {
@@ -37,14 +39,16 @@ export default function Feedback() {
         <T v={"Feedback"} />
       </h1>
       <p>
-        Tell us what happened or what would help you. Leave out contact details, passwords and résumé content.
+        {t(
+          "Tell us what happened or what would help you. Leave out contact details, passwords and résumé content.",
+        )}
       </p>
       <label className="block">
         <T v={"Category"} />
         <select name="category" className="field">
-          <option>Bug</option>
-          <option>Idea</option>
-          <option>Other</option>
+          <option value="Bug">{t("Bug")}</option>
+          <option value="Idea">{t("Idea")}</option>
+          <option value="Other">{t("Other")}</option>
         </select>
       </label>
       <label className="block">
@@ -52,7 +56,7 @@ export default function Feedback() {
         <textarea name="message" required minLength={10} maxLength={1500} rows={6} className="field" />
       </label>
       <p className="hint">
-        10–1500 characters. Stored separately from accounts.{" "}
+        {t("10–1500 characters. Stored separately from accounts.")}{" "}
         <Link className="underline" href="/privacy">
           <T v={"Privacy"} />
         </Link>
@@ -60,7 +64,7 @@ export default function Feedback() {
       <button className="action" disabled={busy}>
         <T v={"Send feedback"} />
       </button>
-      <p role="status">{status}</p>
+      <p role="status">{t(status)}</p>
     </form>
   );
 }

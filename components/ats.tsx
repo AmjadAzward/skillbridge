@@ -64,9 +64,13 @@ export function Ats({ text, posting }: { text: string; posting?: string }) {
                   {" "}
                   {required.length - missing.length}/{required.length}
                   <br />
-                  {t("Found")} · {required.filter((s) => skills.includes(s)).join(", ") || "—"}
+                  {t("Found")} ·{" "}
+                  {required
+                    .filter((s) => skills.includes(s))
+                    .map(t)
+                    .join(", ") || "—"}
                   <br />
-                  {t("Missing")} · {missing.join(", ") || "—"}
+                  {t("Missing")} · {missing.map(t).join(", ") || "—"}
                 </p>
                 <p className="hint">
                   {t(
@@ -75,7 +79,7 @@ export function Ats({ text, posting }: { text: string; posting?: string }) {
                 </p>
                 {results.map(({ skill, found, example }) => (
                   <div key={skill} className="border-t pt-2">
-                    <b>{skill}</b>
+                    <b>{t(skill)}</b>
                     <p className="break-words">
                       {example ||
                         t(

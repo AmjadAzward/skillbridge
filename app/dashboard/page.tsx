@@ -29,7 +29,7 @@ export default function Dashboard() {
           <p className="eyebrow mb-3">
             <T v={"My dashboard"} />
           </p>
-          <h1 className="heading">{plan.role}</h1>
+          <h1 className="heading">{t(plan.role)}</h1>
         </div>
         <Link href="/analyzer" className="secondary-action">
           <T v={"Edit my plan"} />
@@ -68,7 +68,7 @@ export default function Dashboard() {
         <p className="text-sm font-medium text-violet-100">
           {next ? t("Next exercise ·") + " " + next.hours + " " + t("hours") : t("Project practice")}
         </p>
-        <h2 className="mt-3 text-3xl font-bold">{next?.skill ?? t("Put your skills to work")}</h2>
+        <h2 className="mt-3 text-3xl font-bold">{next ? t(next.skill) : t("Put your skills to work")}</h2>
         <p className="my-5 max-w-2xl leading-relaxed">
           {t(next?.task ?? "Choose a project, build a working version and add the result to your portfolio.")}
         </p>

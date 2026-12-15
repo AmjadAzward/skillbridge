@@ -1,15 +1,18 @@
 "use client";
+import { useLanguage } from "@/components/language";
 import { useState } from "react";
 import { request, useAccount } from "./account";
 import Link from "next/link";
 export function Publish({ name }: { name: string }) {
+  const { t } = useLanguage();
+
   const { account, status, publish } = useAccount();
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   if (!account)
     return (
       <Link href="/login" className="inline-block font-semibold text-primary">
-        Sign in to publish a portfolio →
+        {t("Sign in to publish a portfolio →")}
       </Link>
     );
   const url = account.public_id ? location.origin + "/p/" + account.public_id : "";
@@ -37,8 +40,9 @@ export function Publish({ name }: { name: string }) {
   return (
     <div className="rounded-xl border p-4 space-y-3">
       <p className="hint">
-        Publishing shares a snapshot of all portfolio fields. Private roadmap notes are excluded unless
-        imported into the portfolio. Later edits stay private until you republish.
+        {t(
+          "Publishing shares a snapshot of all portfolio fields. Private roadmap notes are excluded unless imported into the portfolio. Later edits stay private until you republish.",
+        )}
       </p>
       {url && (
         <a className="block underline" href={url} target="_blank" rel="noreferrer">
@@ -51,7 +55,7 @@ export function Publish({ name }: { name: string }) {
           className="action"
           onClick={() => send("publish")}
         >
-          {url ? "Update public copy" : "Publish portfolio"}
+          {url ? t("Update public copy") : t("Publish portfolio")}
         </button>
         {url && (
           <>
@@ -64,20 +68,20 @@ export function Publish({ name }: { name: string }) {
                 )
               }
             >
-              Copy link
+              {t("Copy link")}
             </button>
             <button
               disabled={busy || !!status}
               className="secondary-action"
               onClick={() => send("unpublish")}
             >
-              Revoke link
+              {t("Revoke link")}
             </button>
           </>
         )}
       </div>
-      {!name.trim() && <p className="hint">Add a name to publish.</p>}
-      <p role="status">{message}</p>
+      {!name.trim() && <p className="hint">{t("Add a name to publish.")}</p>}
+      <p role="status">{t(message)}</p>
     </div>
   );
 }

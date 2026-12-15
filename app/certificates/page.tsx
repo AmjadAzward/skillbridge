@@ -1,10 +1,11 @@
 "use client";
+import { useLanguage } from "@/components/language";
 import { useState } from "react";
 import Link from "next/link";
 import { useWorkspaceValue } from "@/components/account";
 import { type Attempt, type Learner } from "@/lib/tools";
 import { roles } from "@/lib/career";
-async function download(name: string, a: Attempt) {
+async function download(name: string, a: Attempt, t: (value: string) => string) {
   const { PDFDocument } = await import("pdf-lib");
   const canvas = document.createElement("canvas");
   canvas.width = 1684;
@@ -22,12 +23,12 @@ async function download(name: string, a: Attempt) {
     ctx.fillText(text, 842, y, 1430);
   }
   line("SkillBridge", 215, 52, "#6436bc");
-  line("Certificate of completion", 366, 90);
-  line("Presented to", 502, 36);
+  line(t("Certificate of completion"), 366, 90);
+  line(t("Presented to"), 502, 36);
   line(name, 637, 84, "#0f766e");
-  line("For completing the " + a.role + " practice quiz", 760, 46);
-  line(a.score + " / 5 correct    ·    " + a.date, 864, 42);
-  line("Self-directed practice record   ·   Identity and results are not independently verified", 1030, 28);
+  line(t("For completing the ") + t(a.role) + t(" practice quiz"), 760, 46);
+  line(a.score + t(" / 5 correct · ") + a.date, 864, 42);
+  line(t("Self-directed practice record · Identity and results are not independently verified"), 1030, 28);
   const pdf = await PDFDocument.create();
   const image = await pdf.embedPng(canvas.toDataURL());
   pdf.addPage([842, 595]).drawImage(image, { x: 0, y: 0, width: 842, height: 595 });
@@ -38,6 +39,8 @@ async function download(name: string, a: Attempt) {
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
 export default function Certificates() {
+  const { t } = useLanguage();
+
   const [history] = useWorkspaceValue<Attempt[]>("attempts", []);
   const [learner] = useWorkspaceValue<Learner | null>("learner", null);
   const [edited, set] = useState<string>();
@@ -45,36 +48,37 @@ export default function Certificates() {
   const name = edited ?? learner?.name ?? "";
   return (
     <div className="space-y-5">
-      <h1 className="heading">Certificates</h1>
+      <h1 className="heading">{t("Certificates")}</h1>
       <p>
-        Score at least 4 out of 5 on a role quiz to unlock a personal PDF. These self-reported practice
-        records use the best result in your last 100 attempts. Keep downloaded copies.
+        {t(
+          "Score at least 4 out of 5 on a role quiz to unlock a personal PDF. These self-reported practice records use the best result in your last 100 attempts. Keep downloaded copies.",
+        )}
       </p>
       <label className="block max-w-lg">
-        Name on certificate
+        {t("Name on certificate")}
         <input className="field" maxLength={70} value={name} onChange={(e) => set(e.target.value)} />
       </label>
-      <p role="status">{message}</p>
+      <p role="status">{t(message)}</p>
       <div className="grid gap-4 sm:grid-cols-2">
         {roles.map((role) => {
           const a = history.filter((a) => a.role === role).sort((a, b) => b.score - a.score)[0];
           return (
             <section key={role} className="panel space-y-3">
-              <p className="eyebrow">{a ? a.score + " / 5 · " + a.date : "No attempt yet"}</p>
-              <h2 className="text-xl font-bold">{role}</h2>
+              <p className="eyebrow">{a ? a.score + " / 5 · " + a.date : t("No attempt yet")}</p>
+              <h2 className="text-xl font-bold">{t(role)}</h2>
               {a && a.score >= 4 ? (
                 <button
                   disabled={!name.trim()}
                   className="action"
                   onClick={() =>
-                    download(name.trim(), a).catch(() => show("Unable to create PDF. Please retry."))
+                    download(name.trim(), a, t).catch(() => show("Unable to create PDF. Please retry."))
                   }
                 >
-                  Download PDF
+                  {t("Download PDF")}
                 </button>
               ) : (
                 <Link className="secondary-action" href={"/quiz?role=" + encodeURIComponent(role)}>
-                  Practice this role
+                  {t("Practice this role")}
                 </Link>
               )}
             </section>

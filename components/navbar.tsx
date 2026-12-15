@@ -118,7 +118,7 @@ function Navigation({ pathname }: { pathname: string }) {
           SkillBridge
         </Link>
         <nav
-          aria-label="Main navigation"
+          aria-label={t("Main navigation")}
           className={lang === "en" ? "hidden items-center text-sm font-medium xl:flex xl:gap-1" : "hidden"}
         >
           {home
@@ -147,9 +147,14 @@ function Navigation({ pathname }: { pathname: string }) {
           </button>
         </nav>
         <div className="flex items-center shrink-0 sm:gap-1">
+          {lang !== "en" && (
+            <div className="hidden sm:block">
+              <Language />
+            </div>
+          )}
           <button
             className={buttonStyle}
-            aria-label="Find a page"
+            aria-label={t("Find a page")}
             aria-expanded={panel === "search"}
             onClick={(event) => toggle("search", event.currentTarget)}
           >
@@ -157,7 +162,7 @@ function Navigation({ pathname }: { pathname: string }) {
           </button>
           <button
             className={buttonStyle}
-            aria-label="Toggle theme"
+            aria-label={t("Toggle theme")}
             onClick={() => setTheme(dark ? "light" : "dark")}
           >
             {dark ? <Sun size={20} /> : <Moon size={20} />}
@@ -178,7 +183,7 @@ function Navigation({ pathname }: { pathname: string }) {
           )}
           <button
             className={buttonStyle + (lang === "en" ? " xl:hidden" : "")}
-            aria-label={panel === "menu" ? "Close menu" : "Open menu"}
+            aria-label={panel === "menu" ? t("Close menu") : t("Open menu")}
             aria-expanded={panel === "menu"}
             aria-controls="mobile-nav"
             onClick={(event) => toggle("menu", event.currentTarget)}
@@ -189,7 +194,11 @@ function Navigation({ pathname }: { pathname: string }) {
         {panel && (
           <nav
             aria-label={
-              panel === "menu" ? "Mobile navigation" : panel === "tools" ? "Career tools" : "Page search"
+              panel === "menu"
+                ? t("Mobile navigation")
+                : panel === "tools"
+                  ? t("Career tools")
+                  : t("Page search")
             }
             id="mobile-nav"
             className="absolute inset-x-2 top-full mt-1 max-h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-2xl border bg-background p-3 text-sm font-medium shadow-xl sm:left-auto sm:w-96"
@@ -197,9 +206,9 @@ function Navigation({ pathname }: { pathname: string }) {
             {panel === "search" && (
               <input
                 type="search"
-                aria-label="Search pages"
+                aria-label={t("Search pages")}
                 autoFocus
-                placeholder="Find a page"
+                placeholder={t("Find a page")}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 className="mb-2 w-full rounded-xl border bg-secondary/50 p-3 text-base"
@@ -234,7 +243,7 @@ function Navigation({ pathname }: { pathname: string }) {
                 </Link>
               )}
             </div>
-            {!matches.length && <p className="p-3 text-muted-foreground">No pages found</p>}
+            {!matches.length && <p className="p-3 text-muted-foreground">{t("No pages found")}</p>}
           </nav>
         )}
       </div>

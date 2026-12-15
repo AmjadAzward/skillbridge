@@ -7,61 +7,92 @@ export default function Privacy() {
       <h1 className="heading">
         <T v={"Privacy"} />
       </h1>
-      <h2>On this device</h2>
+      <h2>
+        <T v={"On this device"} />
+      </h2>
       <p>
-        Guest plans, profile details, challenge dates, quizzes, applications, portfolio and résumé drafts stay
-        in browser storage until cleared. Use{" "}
+        <T
+          v={
+            "Guest plans, profile details, challenge dates, quizzes, applications, portfolio and résumé drafts stay in browser storage until cleared. Use"
+          }
+        />{" "}
         <Link className="underline" href="/settings">
           <T v={"Settings"} />
         </Link>{" "}
-        to clear guest work. Theme and language preferences can be removed through browser site settings.
-        Other people using the same browser profile may see guest work.
+        <T
+          v={
+            "to clear guest work. Theme and language preferences can be removed through browser site settings. Other people using the same browser profile may see guest work."
+          }
+        />
       </p>
-      <h2>When you sign in</h2>
+      <h2>
+        <T v={"When you sign in"} />
+      </h2>
       <p>
-        SkillBridge stores your email, password hash for password accounts, session records and synced
-        workspace in Neon Postgres. A session cookie keeps you signed in. Importing guest work copies it to
-        the account. Sign out on shared devices. Account deletion removes the account, synced work and hosted
-        portfolio from the active database. Clear local copies separately.
-      </p>
-      <p>
-        Google sign-in uses Google Identity Services. A matching Gmail or Google Workspace account can confirm
-        ownership for password recovery. When email links are enabled, Resend processes the destination and
-        message. SkillBridge stores a hash of each single-use link, which expires after 20 minutes.
-      </p>
-      <p>
-        The designated administrator can view account addresses, sign-in methods, registration dates, session
-        status and feedback, and end sessions. The dashboard omits private workspace content.
+        <T
+          v={
+            "SkillBridge stores your email, password hash for password accounts, session records and synced workspace in Neon Postgres. A session cookie keeps you signed in. Importing guest work copies it to the account. Sign out on shared devices. Account deletion removes the account, synced work and hosted portfolio from the active database. Clear local copies separately."
+          }
+        />
       </p>
       <p>
-        Offline lessons cache public exercises and hints. Bookmarks stay on this device. Your cover letter,
-        selected days and solved challenge numbers follow your workspace storage choice. Practice code runs in
-        the browser. Save downloaded certificates privately.
-      </p>
-      <h2>Documents and sharing</h2>
-      <p>
-        PDF extraction and résumé checks run in your browser. The optional local coach downloads model files
-        from an external host. Text saved in a signed-in workspace syncs to the server. Publishing creates a
-        snapshot of portfolio fields, including contact details you enter. Anyone with the link can read and
-        copy it. Unpublishing disables the link but cannot recall copies.
+        <T
+          v={
+            "Google sign-in uses Google Identity Services. A matching Gmail or Google Workspace account can confirm ownership for password recovery. When email links are enabled, Resend processes the destination and message. SkillBridge stores a hash of each single-use link, which expires after 20 minutes."
+          }
+        />
       </p>
       <p>
-        Calendar downloads include company names, job titles and reminder dates. Importing one shares those
-        details with your chosen calendar provider. Remove imported events separately.
-      </p>
-      <h2>Hosting and feedback</h2>
-      <p>
-        Vercel serves the site and processes request information such as IP addresses. Hashed identifiers help
-        limit repeated requests in ten-minute windows. Linked job and learning sites have their own privacy
-        practices.
+        <T
+          v={
+            "The designated administrator can view account addresses, sign-in methods, registration dates, session status and feedback, and end sessions. The dashboard omits private workspace content."
+          }
+        />
       </p>
       <p>
-        Feedback is stored privately with a category, message, reference and timestamp until manually removed.
-        It has no account link and survives account deletion. Keep your reference to request removal via{" "}
+        <T
+          v={
+            "Offline lessons cache public exercises and hints. Bookmarks stay on this device. Your cover letter, selected days and solved challenge numbers follow your workspace storage choice. Practice code runs in the browser. Save downloaded certificates privately."
+          }
+        />
+      </p>
+      <h2>
+        <T v={"Documents and sharing"} />
+      </h2>
+      <p>
+        <T
+          v={
+            "PDF extraction and résumé checks run in your browser. The optional local coach downloads model files from an external host. Text saved in a signed-in workspace syncs to the server. Publishing creates a snapshot of portfolio fields, including contact details you enter. Anyone with the link can read and copy it. Unpublishing disables the link but cannot recall copies."
+          }
+        />
+      </p>
+      <p>
+        <T
+          v={
+            "Calendar downloads include company names, job titles and reminder dates. Importing one shares those details with your chosen calendar provider. Remove imported events separately."
+          }
+        />
+      </p>
+      <h2>
+        <T v={"Hosting and feedback"} />
+      </h2>
+      <p>
+        <T
+          v={
+            "Vercel serves the site and processes request information such as IP addresses. Hashed identifiers help limit repeated requests in ten-minute windows. Linked job and learning sites have their own privacy practices."
+          }
+        />
+      </p>
+      <p>
+        <T
+          v={
+            "Feedback is stored privately with a category, message, reference and timestamp until manually removed. It has no account link and survives account deletion. Keep your reference to request removal via"
+          }
+        />{" "}
         <Link className="underline" href="/feedback">
           <T v={"Feedback"} />
         </Link>
-        . Do not include sensitive data.
+        <T v={". Do not include sensitive data."} />
       </p>
     </article>
   );

@@ -58,7 +58,9 @@ export function Daily() {
         <p className="eyebrow">
           <T v={"Daily challenge"} />
         </p>
-        <h2 className="text-xl font-bold">{skill}</h2>
+        <h2 className="text-xl font-bold">
+          <T v={skill} />
+        </h2>
         <p>
           <T
             v={

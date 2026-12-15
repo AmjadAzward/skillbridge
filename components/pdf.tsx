@@ -1,6 +1,9 @@
 "use client";
+import { useLanguage } from "@/components/language";
 import { useState } from "react";
 export function PdfReader({ apply }: { apply: (text: string) => void }) {
+  const { t } = useLanguage();
+
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   async function load(file: File) {
@@ -38,10 +41,10 @@ export function PdfReader({ apply }: { apply: (text: string) => void }) {
         }
         apply(value.slice(0, 50000));
         setStatus(
-          "Extracted " +
+          t("Extracted ") +
             doc.numPages +
-            " page(s). Review the text before adding skills." +
-            (value.length > 50000 ? " Limited to 50,000 characters." : ""),
+            t(" page(s). Review the text before adding skills.") +
+            (value.length > 50000 ? t(" Limited to 50,000 characters.") : ""),
         );
       } finally {
         await task.destroy();
@@ -55,7 +58,7 @@ export function PdfReader({ apply }: { apply: (text: string) => void }) {
   return (
     <div>
       <label className="text-sm font-semibold">
-        Read résumé PDF (up to 5 MB)
+        {t("Read résumé PDF (up to 5 MB)")}
         <input
           type="file"
           className="field file:mr-2 file:text-primary"
@@ -69,7 +72,7 @@ export function PdfReader({ apply }: { apply: (text: string) => void }) {
         />
       </label>
       <p role="status" className="hint">
-        {status}
+        {t(status)}
       </p>
     </div>
   );

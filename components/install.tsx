@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/components/language";
 import { createContext, useContext, useEffect, useState } from "react";
 type PromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 const InstallContext = createContext<{ event: PromptEvent | null; installed: boolean }>({
@@ -34,12 +35,16 @@ export function InstallProvider({ children }: { children: React.ReactNode }) {
   return <InstallContext.Provider value={{ event, installed }}>{children}</InstallContext.Provider>;
 }
 export function InstallButton() {
+  const { t } = useLanguage();
+
   const { event, installed } = useContext(InstallContext);
   const [used, setUsed] = useState<PromptEvent | null>(null);
-  if (installed) return <p className="font-semibold text-primary">SkillBridge is installed.</p>;
+  if (installed) return <p className="font-semibold text-primary">{t("SkillBridge is installed.")}</p>;
   if (!event || used === event)
     return (
-      <p className="hint">Use your browser’s installation menu if a direct install button isn’t available.</p>
+      <p className="hint">
+        {t("Use your browser’s installation menu if a direct install button isn’t available.")}
+      </p>
     );
   return (
     <button
@@ -54,7 +59,7 @@ export function InstallButton() {
         }
       }}
     >
-      Install SkillBridge
+      {t("Install SkillBridge")}
     </button>
   );
 }
