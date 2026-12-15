@@ -2,54 +2,73 @@
 
 ![SkillBridge — Explore skill gaps and plan your next project](docs/banner.svg)
 
-[![Live demo](https://img.shields.io/badge/Live_site-7037D9?style=for-the-badge&logo=vercel&logoColor=white)](https://skillbridge-amjad.vercel.app)
+[![Live site](https://img.shields.io/badge/Live_site-7037D9?style=for-the-badge&logo=vercel&logoColor=white)](https://skillbridge-amjad.vercel.app/)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-242043?style=for-the-badge&logo=nextdotjs)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19-0369A1?style=for-the-badge&logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F766E?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-0F766E?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-[Open dashboard](https://skillbridge-amjad.vercel.app/dashboard) · [Run locally](#run-locally) · [Deploy](#deploy)
+**English · සිංහල · தமிழ்**
+
+[Try SkillBridge](https://skillbridge-amjad.vercel.app/profile) · [Career tools](#career-tools) · [Run locally](#run-locally) · [Project structure](#project-structure) · [Deploy](#deploy)
 
 </div>
 
-SkillBridge turns a target role, a list of skills and a weekly time budget into a personal practice plan.
+SkillBridge turns a target job and the hours you have each week into a practice plan. Compare your skills with a vacancy, work through exercises, and use what you build in a portfolio, résumé or cover letter.
 
-[![Example dashboard showing completed exercises, remaining practice time and the next task](docs/dashboard.png)](https://skillbridge-amjad.vercel.app/dashboard)
+## Dashboard preview
 
-[Guided setup](https://skillbridge-amjad.vercel.app/profile) saves a private display name, avatar colour, goal, role, skills and weekly hours. The dashboard offers daily challenges and tracks consecutive days. Choose English, Sinhala or Tamil on the home page, in Settings or in the footer. Offline lessons share the same preference. Switching languages preserves saved work and translates interface labels, forms, practice material and new letter templates. Some bundled learning text is machine-translated. External job listings, technical names and user-entered text retain their original wording. The optional coach requests the selected language, but model output can vary.
+[![Sample frontend developer dashboard showing a daily challenge, two completed exercises and the next TypeScript task](docs/dashboard.png)](https://skillbridge-amjad.vercel.app/dashboard)
 
-## Build a plan
+## Try it as a guest
 
-1. [Choose a role](https://skillbridge-amjad.vercel.app/analyzer). Read a text PDF up to 5 MB and 12 pages, paste a résumé excerpt or pick skills manually. Review suggested keywords before saving.
-2. [Open your roadmap](https://skillbridge-amjad.vercel.app/roadmap). Follow a guide, practice the exercise and record your result. Exercise times are estimates.
-3. [Find remote jobs](https://skillbridge-amjad.vercel.app/trends). The match percentage is the share of recognized posting skills marked known or practiced. SkillBridge ranks [Remotive](https://remotive.com/) listings by skills you know or have practiced. Listings are delayed by at least 24 hours and refresh every seven hours. Use three dashes on their own line to compare pasted descriptions.
-4. [Practice interviews](https://skillbridge-amjad.vercel.app/mentors) and review your answers. The optional AI coach uses [Qwen 2.5](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) locally for résumé and interview feedback. The first download is about 790 MB. It needs a modern browser with sufficient memory. Check generated suggestions for mistakes. Keyword matching works independently.
-5. [Build a portfolio](https://skillbridge-amjad.vercel.app/portfolio). Import your evidence, review the fields and print a PDF. Signed-in users can publish a snapshot and revoke its public link.
+1. **Choose a goal.** In [guided setup](https://skillbridge-amjad.vercel.app/profile), pick a role, set your weekly hours and select skills you already know. For example, choose **Frontend developer**, **5 hours**, **HTML** and **CSS**.
+2. **Find the gaps.** In the [analyzer](https://skillbridge-amjad.vercel.app/analyzer), paste a job description and add a résumé excerpt or a text-based PDF of up to 5 MB and 12 pages. Review the suggested skills before saving.
+3. **Plan your week.** Pick study days in the [timetable](https://skillbridge-amjad.vercel.app/timetable). Open an exercise on the [roadmap](https://skillbridge-amjad.vercel.app/roadmap), record what you built and mark it complete. The timetable adjusts as you finish.
+4. **Show your work.** Import your notes into a [portfolio](https://skillbridge-amjad.vercel.app/portfolio). Review the fields before printing a PDF or signing in to publish a shareable snapshot.
 
 ## Career tools
 
-| Tool | What you can do |
+| Goal | What to try |
 | --- | --- |
-| [Résumé builder](https://skillbridge-amjad.vercel.app/resume) | Choose Classic, Editorial or Technical. Check headings and job keywords, then export a PDF. Review the percentage of recognized job skills matched and example lines containing English action verbs. This checklist cannot predict hiring outcomes. |
-| [Application tracker](https://skillbridge-amjad.vercel.app/applications) | Save jobs from the feed or add your own. Track up to 100 jobs, add notes and filter follow-ups due today or earlier. The dashboard shows overdue and upcoming reminders for seven days. Application deadlines apply to saved jobs. Download the calendar file and import it into a private calendar for alerts outside the app. It includes job titles and companies. Check that your calendar honors imported alerts. Replacing or deleting a job does not update an imported copy. |
-| [Skill quizzes](https://skillbridge-amjad.vercel.app/quiz) | Try five questions per role, check explanations and revisit missed topics. |
-| [Progress](https://skillbridge-amjad.vercel.app/progress) | Review six weeks of dated exercise completions, your last 100 completed quizzes and current application stages. |
-| [Cover letters](https://skillbridge-amjad.vercel.app/letter) | Turn an application, relevant skills and your own example into an editable draft. Copy or print it. |
-| [Coding challenges](https://skillbridge-amjad.vercel.app/code) | Practice six JavaScript exercises with automatic tests in an isolated QuickJS worker. Only completion is saved. |
-| [Weekly timetable](https://skillbridge-amjad.vercel.app/timetable) | Distribute unfinished exercises across your chosen weekdays and weekly hours. |
-| [Certificates](https://skillbridge-amjad.vercel.app/certificates) | Download a personal practice PDF after scoring at least 4/5 on a role quiz. SkillBridge does not accredit qualifications. |
-| [Offline lessons](https://skillbridge-amjad.vercel.app/offline-study) | Open while connected and wait for the saved confirmation. Reopen exercises, hints and browser bookmarks offline. |
-| [Install app](https://skillbridge-amjad.vercel.app/install) | Add the planner to your home screen. Opening the workspace requires an internet connection. The offline screen links to cached lessons. |
+| Build a habit | Complete a [daily challenge](https://skillbridge-amjad.vercel.app/dashboard), track your streak and review six weeks of activity in [Progress](https://skillbridge-amjad.vercel.app/progress). |
+| Practice a skill | Choose a [project brief](https://skillbridge-amjad.vercel.app/projects) or run six [JavaScript challenges](https://skillbridge-amjad.vercel.app/code) with automatic tests in an isolated QuickJS browser worker. |
+| Check your knowledge | Take a five-question [role quiz](https://skillbridge-amjad.vercel.app/quiz). A score of 4/5 or higher unlocks a [PDF certificate](https://skillbridge-amjad.vercel.app/certificates) documenting personal practice. It carries no formal accreditation. |
+| Find vacancies | Browse [remote jobs](https://skillbridge-amjad.vercel.app/trends) from [Remotive](https://remotive.com/) or compare pasted descriptions separated by `---` on its own line. |
+| Prepare documents | Choose Classic, Editorial or Technical in the [résumé builder](https://skillbridge-amjad.vercel.app/resume). Check headings and keywords, then draft a [cover letter](https://skillbridge-amjad.vercel.app/letter) using your own examples. |
+| Rehearse an interview | Answer [practice questions](https://skillbridge-amjad.vercel.app/mentors) about your projects and review your reasoning. |
+| Track applications | Save up to 100 jobs in the [tracker](https://skillbridge-amjad.vercel.app/applications). Add deadlines and follow-ups to see overdue items and the next seven days on your dashboard. |
+
+**How matching works.** If a listing contains four recognized skills and you have marked three as known or practiced, the job match is 75%. The résumé checker compares the text of your draft with the posting. Both depend on recognized keywords and cannot predict hiring decisions. Remotive listings are delayed by at least 24 hours. Check the original posting before applying.
+
+**Calendar reminders.** Download the calendar file and import it into a private calendar that supports alerts. It includes company names, job titles and dates. Changes in SkillBridge do not update events already imported.
+
+**Optional AI coaching.** Résumé and interview feedback can run in your browser using [Qwen 2.5](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct). The first download is about 790 MB. The keyword checks and practice exercises work without it.
+
+## Languages and offline use
+
+Choose **English**, **සිංහල** or **தமிழ்** on the home page, in [Settings](https://skillbridge-amjad.vercel.app/settings) or in the footer. Switching languages preserves saved work. New cover letters use the selected language. Existing drafts, external job listings and technical names retain their original wording. Some learning material uses machine translation, and AI responses may vary.
+
+To study without a connection, open [Offline lessons](https://skillbridge-amjad.vercel.app/offline-study) while online and wait for the saved confirmation. Exercises, hints and bookmarks remain available in that browser. The full workspace requires a connection. You can also [install SkillBridge](https://skillbridge-amjad.vercel.app/install) on your home screen.
 
 ## Accounts and privacy
 
-Guests save work in this browser. [Create an account](https://skillbridge-amjad.vercel.app/login) to sync a private plan, résumé, application tracker, quiz history, notes and portfolio across devices. Use **Import guest workspace** to replace your cloud workspace with the guest copy. Reload on other devices to see changes. Choose **Verify email** after signing in or [reset a password](https://skillbridge-amjad.vercel.app/recover) with a matching Gmail or Google Workspace account. These actions leave Google and password accounts separate. Other addresses require the email delivery configuration below. Resetting ends active password-account sessions.
+| Mode | Where your work goes |
+| --- | --- |
+| Guest | Work stays in the current browser. Clearing site data removes it. Anyone using that browser profile may see it. |
+| [Email and password or Google](https://skillbridge-amjad.vercel.app/login) | Your private workspace syncs across devices. Google and password sign-ins have separate workspaces, even with the same email address. |
+| Published portfolio | Anyone with the link can read the published fields, including contact details. Later edits stay private until you republish. Revoking the link cannot remove copies others saved. |
 
-The app processes PDFs, pasted text and interview answers locally. The AI download contacts Hugging Face. Only portfolio fields are published when you explicitly share a snapshot. Résumé drafts, tracker notes and scores remain private. Public pages stay unchanged until you republish or revoke the link. Delete the account from **My account** and guest data from **Settings**.
+> [!IMPORTANT]
+> **Import guest workspace** replaces the signed-in workspace with this browser’s guest data. It keeps the local copy. Save anything you want to keep from the cloud account first.
+
+For password accounts, use **Verify email** or [reset your password](https://skillbridge-amjad.vercel.app/recover) with a matching Gmail or Google Workspace account. Other addresses require email delivery to be configured. A password reset ends existing sessions for that password account.
+
+Read the [privacy notice](https://skillbridge-amjad.vercel.app/privacy) or [send feedback](https://skillbridge-amjad.vercel.app/feedback). Feedback is stored separately from accounts. Keep your submission reference and leave out personal details.
 
 ## Run locally
 
-Use Node.js 24 and npm. Guest mode works without a database.
+Use Node.js 24 and npm. Guest mode works without a database or API keys.
 
 ```bash
 git clone https://github.com/AmjadAzward/skillbridge.git
@@ -58,22 +77,42 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Run `npm test` to check planning, assessment content, activity dates and workspace validation. To check the production version, stop the development server and run `npm run lint`, `npm run build` and `npm start`.
+Open [localhost:3000](http://localhost:3000) or the address printed by Next.js. The development and build scripts prepare browser workers, icons and WebAssembly files in `public/runtime/`.
 
-## Feedback and privacy
+To test the production build and offline behavior, stop the development server and run the following commands.
 
-Read the [privacy notice](https://skillbridge-amjad.vercel.app/privacy). [Feedback](https://skillbridge-amjad.vercel.app/feedback) requires the database. Owners can review submissions in the private Neon SQL console with `SELECT id, created_at, category, message FROM skillbridge.feedback ORDER BY created_at DESC LIMIT 50`. There is no public inbox.
+```bash
+npm run lint
+npm test
+npm run build
+npm start
+```
 
-## Administration and recovery
+## Project structure
 
-Run the database migration on upgrades as well as new installations. Set the server-only variable `ADMIN_GOOGLE_EMAIL` to the designated Gmail or Google Workspace account. Redeploy and sign in again with Google to access the [admin dashboard](https://skillbridge-amjad.vercel.app/admin). The dashboard shows account metadata and feedback, lets the administrator end member sessions and resolve or reopen feedback. An unset variable keeps access locked.
-
-Optional email links require server-only `RESEND_API_KEY` and `EMAIL_FROM` with a verified sender. Links use the deployed SkillBridge origin, expire after 20 minutes and work once. Configure the destination in the account route before deploying under a different domain. Keep credentials out of Git.
+| Path | Purpose |
+| --- | --- |
+| [app/](app/) | Next.js pages, navigation layout and web app manifest |
+| [app/api/account/](app/api/account/) | Authentication, workspace sync, portfolio sharing, feedback and admin access |
+| [app/api/jobs/](app/api/jobs/) | Cached Remotive listings and skill detection |
+| [components/](components/) | Shared interface, language controls, account state and browser tools |
+| [lib/](lib/) | Career paths, quizzes, scheduling, translations and workspace validation |
+| [public/sw.js](public/sw.js) and [app/offline-study/](app/offline-study/) | Offline fallback and public lesson reader |
+| [scripts/](scripts/) | Runtime assets and database initialization |
+| [tests/](tests/) | Automated checks for planning, scoring, translations, reminders and stored data |
 
 ## Deploy
 
-Use the default Next.js settings. The build copies the browser workers and WebAssembly runtime into `public/runtime/`.
+Import the repository into Vercel using the Next.js defaults. The hosted project deploys pushes to `main`. Enable only the integrations your deployment needs.
 
-- For accounts, set the server-only `DATABASE_URL` to a Neon Postgres connection string. Run `node --env-file=.env.local scripts/database.mjs` with that URL in the ignored file to initialize the private schema. Use separate databases for development and production.
-- For optional Google login, create a Google Identity Services web client and authorize the JavaScript origin `https://skillbridge-amjad.vercel.app` in [Google Cloud](https://console.cloud.google.com/auth/clients). Set `NEXT_PUBLIC_GOOGLE_CLIENT_ID` and rebuild. Google and email credentials create separate identities. Never put a client secret in a public variable.
-- Deploy to Vercel over HTTPS. The connected production project deploys pushes to `main`. Local database testing uses HTTP on localhost.
+| Environment variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Server-only Neon Postgres connection for accounts, sync, sharing and feedback |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Public Google web client ID for Google sign-in and matching-account recovery |
+| `RESEND_API_KEY` and `EMAIL_FROM` | Server-only Resend credentials and verified sender for single-use email links |
+| `ADMIN_GOOGLE_EMAIL` | Server-only address of the designated Gmail or Google Workspace administrator |
+
+1. **Initialize storage.** Put the target database URL in an untracked `.env.local` file. Run `node --env-file=.env.local scripts/database.mjs` for each new database and on schema upgrades. Use separate development and production databases.
+2. **Configure sign-in.** In [Google Cloud](https://console.cloud.google.com/auth/clients), authorize the exact JavaScript origin for each environment, including scheme and port. Only the public client ID belongs in the browser bundle.
+3. **Check the domain.** If deploying under a different domain, update the recovery link in [the account route](app/api/account/route.ts) and the site URLs in [layout.tsx](app/layout.tsx), [robots.ts](app/robots.ts) and [sitemap.ts](app/sitemap.ts). Email links expire after 20 minutes.
+4. **Redeploy and verify.** Test sign-in, sync and offline lessons over HTTPS. To use the [admin dashboard](https://skillbridge-amjad.vercel.app/admin), sign in again with the designated Google account. Leaving `ADMIN_GOOGLE_EMAIL` unset keeps the dashboard locked.
